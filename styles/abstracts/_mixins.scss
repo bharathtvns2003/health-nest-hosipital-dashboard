@@ -1,0 +1,157 @@
+@use "sass:map";
+@use "variables" as *;
+@use "functions" as *;
+
+/// Min-width media query: @include respond-to(md) { ... }
+@mixin respond-to($breakpoint) {
+  @if not map.has-key($breakpoints, $breakpoint) {
+    @error "Unknown breakpoint `#{$breakpoint}`. Use one of: #{map.keys($breakpoints)}";
+  }
+  @media (min-width: map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}
+
+/// White card on the app background (Admin_Web stat/panel cards).
+@mixin card {
+  background: $color-bg-surface;
+  border: 1px solid $color-border-primary;
+  border-radius: $radius;
+  padding: spacing(5);
+}
+
+/// Card that lifts on hover.
+@mixin card-interactive {
+  @include card;
+  transition:
+    transform duration(base),
+    box-shadow duration(base),
+    border-color duration(base);
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: shadow(lg);
+  }
+}
+
+/// Focus ring used on inputs and buttons.
+@mixin focus-ring {
+  outline: none;
+  border-color: $color-primary;
+  box-shadow: 0 0 0 3px $color-focus-ring;
+}
+
+/// Pill badge: @include badge(success)  -> soft background, solid text.
+/// $intent: primary | secondary | success | warning | danger | info | highlight
+@mixin badge($intent: primary) {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1);
+  padding: 3px 8px;
+  border-radius: radius(sm);
+  font-size: font-size(xs);
+  font-weight: font-weight(bold);
+  background: var(--color-#{$intent}-soft);
+  color: var(--color-#{$intent});
+}
+
+/// Uppercase section label (sidebar sections, table heads).
+@mixin eyebrow {
+  font-size: font-size("2xs");
+  font-weight: font-weight(semibold);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+/// Base button. Pair with button-variant().
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing(2);
+  padding: 10px 20px;
+  border: 1.5px solid transparent;
+  border-radius: radius(md);
+  font-family: inherit;
+  font-size: font-size(base);
+  font-weight: font-weight(bold);
+  cursor: pointer;
+  transition:
+    background duration(base),
+    border-color duration(base),
+    color duration(base),
+    transform duration(fast);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    background: $color-bg-disabled;
+    border-color: transparent;
+    color: $color-text-disabled;
+    cursor: not-allowed;
+  }
+}
+
+/// $variant: primary | secondary | danger | outline | ghost
+@mixin button-variant($variant: primary) {
+  @if $variant == outline {
+    background: transparent;
+    border-color: $color-border-primary;
+    color: $color-text-secondary;
+
+    &:hover:not(:disabled) {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+  } @else if $variant == ghost {
+    background: transparent;
+    color: $color-primary;
+
+    &:hover:not(:disabled) {
+      background: $color-primary-subtle;
+    }
+  } @else {
+    background: var(--color-#{$variant});
+    color: var(--color-on-#{$variant});
+
+    &:hover:not(:disabled) {
+      background: var(--color-#{$variant}-hover);
+    }
+  }
+}
+
+/// Text input / select styling.
+@mixin input {
+  width: 100%;
+  padding: 10px 14px;
+  background: $color-bg-surface;
+  border: 1.5px solid $color-border-primary;
+  border-radius: radius(lg);
+  font-family: inherit;
+  font-size: font-size(base);
+  color: $color-text-primary;
+  transition: border-color duration(base), box-shadow duration(base);
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:focus {
+    @include focus-ring;
+  }
+}
+
+@mixin truncate {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,28 @@
+@use "abstracts" as *;
+
+.message {
+  margin-top: spacing(6);
+}
+
+.error {
+  margin-top: spacing(6);
+  color: $color-danger;
+}
+
+.list {
+  margin-top: spacing(6);
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  padding: spacing(3) 0;
+
+  & + & {
+    border-top: 1px solid $color-border-primary;
+  }
+}
+
+.ward {
+  color: $color-text-secondary;
+}

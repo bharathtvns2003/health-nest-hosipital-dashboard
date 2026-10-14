@@ -1,0 +1,6 @@
+{
+  // Lets Cmd+click / hover resolve `@use "abstracts"` the same way
+  // next.config.ts does (sassOptions.loadPaths).
+  "somesass.workspace.loadPaths": ["styles/"],
+  "editor.colorDecorators": true
+}

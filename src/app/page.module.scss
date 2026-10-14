@@ -1,0 +1,35 @@
+@use "abstracts" as *;
+
+.page {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: spacing(8);
+}
+
+.title {
+  font-size: font-size("3xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: -0.5px;
+  color: $color-primary;
+}
+
+.subtitle {
+  margin-top: spacing(2);
+  color: $color-text-secondary;
+}
+
+.error {
+  margin-top: spacing(8);
+  color: $color-danger;
+}
+
+.grid {
+  display: grid;
+  gap: spacing(4);
+  margin-top: spacing(8);
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

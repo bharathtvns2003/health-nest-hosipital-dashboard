@@ -1,0 +1,85 @@
+// Raw design tokens, taken from the Admin_Web design language.
+//
+// Non-color scales. Colors live in _variables.scss (the default theme) and
+// styles/themes/ (module overrides).
+
+// ---------------------------------------------------------------------------
+// Typography
+// ---------------------------------------------------------------------------
+
+$font-family-sans: var(--font-inter), -apple-system, BlinkMacSystemFont,
+  "Segoe UI", sans-serif;
+$font-family-mono: var(--font-mono), "Courier New", monospace;
+
+$font-sizes: (
+  "2xs": 0.625rem, // 10px: table heads, tiny labels
+  "xs": 0.6875rem, // 11px: badges, meta
+  "sm": 0.75rem, // 12px: secondary text
+  "base": 0.8125rem, // 13px: body copy (Admin_Web default)
+  "md": 0.875rem, // 14px
+  "lg": 0.9375rem, // 15px: buttons
+  "xl": 1.125rem, // 18px: card titles
+  "2xl": 1.25rem, // 20px: page titles
+  "3xl": 1.5rem, // 24px: stats / hero numbers
+);
+
+$font-weights: (
+  "regular": 400,
+  "medium": 500,
+  "semibold": 600,
+  "bold": 700,
+  "extrabold": 800,
+);
+
+$line-heights: (
+  "none": 1,
+  "tight": 1.2,
+  "normal": 1.5,
+);
+
+$letter-spacings: (
+  "tight": -0.3px,
+  "normal": 0,
+  "wide": 0.5px,
+  "caps": 0.8px, // uppercase section labels
+);
+
+// ---------------------------------------------------------------------------
+// Shape, depth, motion
+// ---------------------------------------------------------------------------
+
+$radii: (
+  "xs": 4px,
+  "sm": 6px,
+  "md": 8px,
+  "lg": 10px,
+  "xl": 14px,
+  "2xl": 20px,
+  "pill": 999px,
+  "round": 50%,
+);
+
+$shadows: (
+  "sm": 0 2px 10px rgba(13, 31, 26, 0.06),
+  "md": 0 4px 24px rgba(13, 31, 26, 0.08),
+  "lg": 0 8px 24px rgba(0, 0, 0, 0.08),
+  "xl": 0 24px 80px rgba(5, 18, 13, 0.22),
+);
+
+$durations: (
+  "fast": 0.12s,
+  "base": 0.15s,
+  "slow": 0.25s,
+);
+
+$easings: (
+  "standard": ease,
+  "spring": cubic-bezier(0.34, 1.56, 0.64, 1),
+);
+
+$z-indexes: (
+  "sticky": 20,
+  "dropdown": 100,
+  "modal": 1000,
+  "toast": 1100,
+);

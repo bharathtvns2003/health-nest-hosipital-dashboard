@@ -1,0 +1,33 @@
+// Emits the CSS custom properties for every theme.
+//
+// The default theme applies everywhere. A module theme applies inside any
+// element with `data-module="<id>"` (DashboardTemplate sets this), so a
+// module's pages pick up its overrides automatically.
+//
+// To re-theme a module: edit its map in the matching file below; only list
+// the keys you want to change. Everything else inherits from the default.
+@use "sass:list";
+@use "../abstracts" as *;
+@use "doctor";
+@use "nurse";
+@use "frontdesk";
+@use "admin";
+
+$module-themes: (
+  "doctor": doctor.$theme,
+  "nurse": nurse.$theme,
+  "frontdesk": frontdesk.$theme,
+  "admin": admin.$theme,
+);
+
+:root {
+  @include theme;
+}
+
+@each $module, $overrides in $module-themes {
+  @if list.length($overrides) > 0 {
+    [data-module="#{$module}"] {
+      @include theme($overrides);
+    }
+  }
+}

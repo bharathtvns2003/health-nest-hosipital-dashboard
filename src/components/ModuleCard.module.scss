@@ -1,0 +1,21 @@
+@use "abstracts" as *;
+
+.card {
+  @include card-interactive;
+  display: block;
+
+  &:hover {
+    border-color: $color-secondary;
+  }
+}
+
+.name {
+  font-size: font-size(lg);
+  font-weight: font-weight(bold);
+}
+
+.description {
+  margin-top: spacing(1);
+  font-size: font-size(base);
+  color: $color-text-secondary;
+}

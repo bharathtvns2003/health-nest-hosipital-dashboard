@@ -1,0 +1,18 @@
+@use "abstracts" as *;
+
+.dashboard {
+  flex: 1;
+  padding: spacing(6);
+  background: $color-bg-app;
+  color: $color-text-primary;
+
+  @include respond-to(md) {
+    padding: spacing(6) spacing(7);
+  }
+}
+
+.title {
+  font-size: font-size("2xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: -0.3px;
+}

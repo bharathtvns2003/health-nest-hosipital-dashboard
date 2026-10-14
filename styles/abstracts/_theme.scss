@@ -1,0 +1,121 @@
+@use "sass:color";
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:string";
+@use "variables";
+
+// The default theme is read straight out of _variables.scss: every
+// `$color-x: var(--color-x, #hex)` line contributes ("x": #hex). That keeps
+// the hex next to the variable components use (one Cmd+click away) without
+// writing it twice.
+
+$_hex-digits: "0123456789abcdef";
+
+@function _hex-to-color($hex) {
+  $hex: string.to-lower-case(string.slice($hex, 2));
+  @if string.length($hex) != 6 {
+    @error "Theme defaults must be 6-digit hex colors, got `##{$hex}`.";
+  }
+  $channels: ();
+  @for $i from 0 to 3 {
+    $hi: string.index($_hex-digits, string.slice($hex, $i * 2 + 1, $i * 2 + 1));
+    $lo: string.index($_hex-digits, string.slice($hex, $i * 2 + 2, $i * 2 + 2));
+    $channels: list.append($channels, ($hi - 1) * 16 + ($lo - 1));
+  }
+  @return rgb(list.nth($channels, 1), list.nth($channels, 2), list.nth($channels, 3));
+}
+
+@function _defaults-from-variables() {
+  $defaults: ();
+  @each $name, $value in meta.module-variables("variables") {
+    $str: meta.inspect($value);
+    $comma: string.index($str, ", #");
+    @if string.index($str, "var(--color-") == 1 and $comma {
+      $key: string.slice($str, 13, $comma - 1);
+      $hex: string.slice($str, $comma + 2, -2);
+      $defaults: map.merge($defaults, ($key: _hex-to-color($hex)));
+    }
+  }
+  @return $defaults;
+}
+
+$theme-default: _defaults-from-variables();
+
+/// Prints opaque colors as #rrggbb so devtools match _variables.scss.
+@function _css-value($c) {
+  @if color.alpha($c) < 1 {
+    @return $c;
+  }
+  $out: "#";
+  @each $ch in "red", "green", "blue" {
+    $n: math.round(color.channel($c, $ch, $space: rgb));
+    $out: $out + string.slice($_hex-digits, math.div($n - $n % 16, 16) + 1, math.div($n - $n % 16, 16) + 1) + string.slice($_hex-digits, $n % 16 + 1, $n % 16 + 1);
+  }
+  @return string.unquote($out);
+}
+
+// Colors that get -hover / -soft / -subtle variants derived from them.
+$_intent-keys: "primary", "secondary", "success", "warning", "danger", "info",
+  "highlight";
+
+/// Fills in derived variants for any key the theme did not set explicitly.
+@function _with-derived($theme) {
+  $derived: ();
+
+  @each $key in $_intent-keys {
+    $base: map.get($theme, $key);
+    $derived: map.merge(
+      $derived,
+      (
+        "#{$key}-hover": color.scale($base, $lightness: -12%),
+        "#{$key}-soft": color.change($base, $alpha: 0.15),
+        "#{$key}-subtle": color.change($base, $alpha: 0.08),
+      )
+    );
+  }
+
+  $ink: map.get($theme, "text-primary");
+  $derived: map.merge(
+    $derived,
+    (
+      "text-secondary": color.change($ink, $alpha: 0.7),
+      "text-tertiary": color.change($ink, $alpha: 0.5),
+      "text-muted": color.change($ink, $alpha: 0.4),
+      "bg-hover": color.change($ink, $alpha: 0.02),
+      "bg-pressed": color.change($ink, $alpha: 0.05),
+      "border-hover": color.change($ink, $alpha: 0.3),
+      "border-divider": color.change($ink, $alpha: 0.04),
+      "focus-ring": color.change(map.get($theme, "primary"), $alpha: 0.1),
+    )
+  );
+
+  // Explicit theme values always win over derived ones.
+  @return map.merge($derived, $theme);
+}
+
+/// Resolves a theme: the default merged with `$overrides`, plus derived keys.
+/// Use `$base` to build on another theme instead of the default.
+@function resolve-theme($overrides: (), $base: $theme-default) {
+  $known: map.keys(_with-derived($theme-default));
+  @each $key, $value in $overrides {
+    @if not list.index($known, $key) {
+      @error "Unknown theme key `#{$key}`. Known keys: #{$known}";
+    }
+    @if meta.type-of($value) != "color" {
+      @error "Theme key `#{$key}` must be a color, got `#{$value}`.";
+    }
+  }
+  @return _with-derived(map.merge($base, $overrides));
+}
+
+/// Emits a theme as CSS custom properties in the current selector.
+///
+///   :root { @include theme; }                                  // default
+///   [data-module="nurse"] { @include theme(("primary": #3d5fc7)); }
+@mixin theme($overrides: (), $base: $theme-default) {
+  @each $key, $value in resolve-theme($overrides, $base) {
+    --color-#{$key}: #{_css-value($value)};
+  }
+}

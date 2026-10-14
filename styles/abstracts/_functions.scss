@@ -1,0 +1,54 @@
+@use "sass:map";
+@use "variables" as *;
+@use "tokens" as *;
+
+@function _lookup($scale, $name, $key) {
+  @if not map.has-key($scale, $key) {
+    @error "Unknown #{$name} `#{$key}`. Use one of: #{map.keys($scale)}";
+  }
+  @return map.get($scale, $key);
+}
+
+/// Spacing scale: spacing(4) == 1rem.
+@function spacing($n) {
+  @return $n * $spacing-unit;
+}
+
+/// font-size: font-size(base)
+@function font-size($key) {
+  @return _lookup($font-sizes, "font size", $key);
+}
+
+/// font-weight: font-weight(semibold)
+@function font-weight($key) {
+  @return _lookup($font-weights, "font weight", $key);
+}
+
+/// border-radius: radius(lg)
+@function radius($key) {
+  @return _lookup($radii, "radius", $key);
+}
+
+/// box-shadow: shadow(md)
+@function shadow($key) {
+  @return _lookup($shadows, "shadow", $key);
+}
+
+/// transition: color duration(base)
+@function duration($key) {
+  @return _lookup($durations, "duration", $key);
+}
+
+@function easing($key) {
+  @return _lookup($easings, "easing", $key);
+}
+
+@function z($key) {
+  @return _lookup($z-indexes, "z-index", $key);
+}
+
+/// Theme-aware translucent color: alpha($color-primary, 30%).
+/// Works with the var()-based $color-* variables, so it follows module themes.
+@function alpha($color, $amount) {
+  @return color-mix(in srgb, #{$color} #{$amount}, transparent);
+}

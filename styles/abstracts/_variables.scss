@@ -1,0 +1,82 @@
+// Public design API for component styles. Import with:  @use "abstracts" as *;
+//
+// COLORS: this file is the single source of the default theme.
+//   - Lines with a hex fallback, e.g.  var(--color-primary, #1a6b54),
+//     ARE the default values. Cmd+click a $color-* in any component to land
+//     here; edit the hex (or use VS Code's color picker) to change the default.
+//   - Lines without a fallback are derived automatically from their base
+//     color (hover = darker, soft = 15% tint, ...). See _theme.scss.
+//   - Module themes (styles/themes/_<module>.scss) override these at runtime
+//     inside [data-module="<module>"].
+// Never hard-code hex values in components; add a role here instead.
+@use "sass:map";
+@use "tokens" as *;
+
+// ---- Brand -----------------------------------------------------------------
+$color-primary: var(--color-primary, #1a6b54); // forest green: active tabs, links, focus
+$color-primary-strong: var(--color-primary-strong, #0d3d2e); // gradient end, pressed
+$color-on-primary: var(--color-on-primary, #ffffff); // text on primary fills
+$color-primary-hover: var(--color-primary-hover); // derived
+$color-primary-soft: var(--color-primary-soft); // derived
+$color-primary-subtle: var(--color-primary-subtle); // derived
+
+$color-secondary: var(--color-secondary, #4ecda0); // mint: CTAs, active nav item
+$color-on-secondary: var(--color-on-secondary, #05120d); // text on mint fills
+$color-secondary-hover: var(--color-secondary-hover); // derived
+$color-secondary-soft: var(--color-secondary-soft); // derived
+$color-secondary-subtle: var(--color-secondary-subtle); // derived
+
+// ---- Status ----------------------------------------------------------------
+$color-success: var(--color-success, #4ecda0);
+$color-success-soft: var(--color-success-soft); // derived
+$color-warning: var(--color-warning, #e8a83a);
+$color-warning-soft: var(--color-warning-soft); // derived
+$color-danger: var(--color-danger, #e05c7a); // also badges, critical, logout
+$color-on-danger: var(--color-on-danger, #ffffff);
+$color-danger-hover: var(--color-danger-hover); // derived
+$color-danger-soft: var(--color-danger-soft); // derived
+$color-info: var(--color-info, #5b7fe8);
+$color-info-soft: var(--color-info-soft); // derived
+$color-highlight: var(--color-highlight, #9b59b6);
+$color-highlight-soft: var(--color-highlight-soft); // derived
+
+// ---- Backgrounds -----------------------------------------------------------
+$color-bg-app: var(--color-bg-app, #f5f7f6); // main page background
+$color-bg-surface: var(--color-bg-surface, #ffffff); // cards, panels, inputs
+$color-bg-surface-muted: var(--color-bg-surface-muted, #f7faf9); // table heads, insets
+$color-bg-nav: var(--color-bg-nav, #0b2119); // dark sidebar
+$color-bg-disabled: var(--color-bg-disabled, #b8cec9); // disabled buttons
+$color-bg-hover: var(--color-bg-hover); // derived: text-primary @ 2%, row hover
+$color-bg-pressed: var(--color-bg-pressed); // derived: text-primary @ 5%, selected row
+
+// ---- Text ------------------------------------------------------------------
+$color-text-primary: var(--color-text-primary, #0d1f1a); // headings, values, body
+$color-text-label: var(--color-text-label, #3a5550); // form labels
+$color-text-on-nav: var(--color-text-on-nav, #ffffff); // sidebar text
+$color-text-disabled: var(--color-text-disabled, #7a9c95);
+$color-text-secondary: var(--color-text-secondary); // derived: text-primary @ 70%
+$color-text-tertiary: var(--color-text-tertiary); // derived: text-primary @ 50%
+$color-text-muted: var(--color-text-muted); // derived: text-primary @ 40%
+
+// ---- Borders ---------------------------------------------------------------
+$color-border-primary: var(--color-border-primary, #e0e6e4); // cards, inputs
+$color-border-strong: var(--color-border-strong, #b8cec9);
+$color-border-hover: var(--color-border-hover); // derived: text-primary @ 30%
+$color-border-divider: var(--color-border-divider); // derived: text-primary @ 4%
+$color-focus-ring: var(--color-focus-ring); // derived: primary @ 10%
+
+// ---- Typography ------------------------------------------------------------
+$font-sans: $font-family-sans;
+$font-mono: $font-family-mono;
+
+// ---- Layout ----------------------------------------------------------------
+$spacing-unit: 0.25rem;
+$radius: map.get($radii, "xl"); // default card radius
+$sidebar-width: 240px;
+
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+);

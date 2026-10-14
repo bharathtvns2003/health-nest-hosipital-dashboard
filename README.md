@@ -1,5 +1,71 @@
 # Care Context Web Page
 
+## Modules
+
+The app is split into modules (`doctor`, `nurse`, `frontdesk`, `admin`). The `ENABLED_MODULES` env var decides which ones an instance serves:
+
+```bash
+ENABLED_MODULES=doctor            # only /doctor; / redirects there
+ENABLED_MODULES=doctor,nurse      # several modules in one instance
+ENABLED_MODULES=all               # everything (also the default when unset)
+```
+
+Set it in `.env.local` (see `.env.example`) or inline. Disabled modules return 404. The value is read at request time, so one build can run as many instances as you like:
+
+```bash
+npm run build
+npm run start:modules -- doctor:3001 nurse,frontdesk:3002
+```
+
+To add a module: add it to `src/constants/modules.ts`, build its UI in `src/features/<module>/`, and add a route in `src/app/<module>/page.tsx`.
+
+## State management
+
+Redux + redux-saga. Components use `useAppDispatch` / `useAppSelector` from `src/hooks/store.hooks.ts`; all API calls go through sagas using `apiClient` (`src/utils/api.utils.ts`). Set `NEXT_PUBLIC_API_BASE_URL` to point at the backend (defaults to this app's `/api`).
+
+Adding async data, e.g. appointments:
+
+```ts
+// store/actions/appointments.actions.ts
+export const fetchAppointments = createAsyncActions<void, Appointment[]>("appointments/fetch");
+
+// store/reducers/appointments.reducer.ts  (+ register in reducers/index.ts)
+export const appointmentsReducer = createAsyncReducer(fetchAppointments, [] as Appointment[]);
+
+// store/sagas/appointments.saga.ts        (+ fork in sagas/index.ts)
+yield takeLatest(fetchAppointments.request.type,
+  createApiSaga(fetchAppointments, () => apiClient.get<Appointment[]>(ENDPOINTS.appointments)));
+```
+
+For plain sync state use `createAction` and `createReducer` from `src/utils/store.utils.ts`.
+
+## Styling
+
+Styles are SCSS only:
+
+- `styles/globals.scss`: CSS variables (light/dark colors), reset and base styles.
+- `styles/abstracts/`: SCSS variables, mixins and functions. Use them in any `.scss` file with `@use "abstracts" as *;` (resolved through `sassOptions.loadPaths`).
+- Component styles: `Component.module.scss` next to the component, imported as `import styles from "./Component.module.scss"`.
+
+## Project structure
+
+```
+src/
+  app/          Next.js routes only (thin pages that render features)
+  components/   Shared, reusable UI
+  features/     One folder per module (doctor, nurse, frontdesk, admin)
+  store/        store.ts + actions/, reducers/, sagas/
+  hooks/        Shared React hooks
+  utils/        Pure helper functions
+  constants/    Static values (module definitions, etc.)
+  config/       Environment-driven config (ENABLED_MODULES)
+  templates/    Page layouts shared across features
+  proxy.ts      Blocks routes of disabled modules
+styles/         globals.scss, abstracts/ (SCSS vars & mixins)
+public/         Static assets
+scripts/        Build and utility scripts
+```
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
