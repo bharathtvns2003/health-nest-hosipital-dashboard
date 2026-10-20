@@ -12,6 +12,7 @@ $font-family-sans: var(--font-inter), -apple-system, BlinkMacSystemFont,
 $font-family-mono: var(--font-mono), "Courier New", monospace;
 
 $font-sizes: (
+  "3xs": 0.5625rem, // 9px: brand role under the logo
   "2xs": 0.625rem, // 10px: table heads, tiny labels
   "xs": 0.6875rem, // 11px: badges, meta
   "sm": 0.75rem, // 12px: secondary text
@@ -21,6 +22,8 @@ $font-sizes: (
   "xl": 1.125rem, // 18px: card titles
   "2xl": 1.25rem, // 20px: page titles
   "3xl": 1.5rem, // 24px: stats / hero numbers
+  "4xl": 1.875rem, // 30px: KPI values
+  "title": 1rem, // 16px: card titles, brand name
 );
 
 $font-weights: (
@@ -34,14 +37,20 @@ $font-weights: (
 $line-heights: (
   "none": 1,
   "tight": 1.2,
+  "snug": 1.25, // stacked name + meta lines
   "normal": 1.5,
+  "relaxed": 1.6, // callouts
 );
 
 $letter-spacings: (
+  "display": -0.025em, // large headings and numbers
   "tight": -0.3px,
   "normal": 0,
   "wide": 0.5px,
   "caps": 0.8px, // uppercase section labels
+  "heading": 0.025em, // uppercase table heads
+  "wider": 0.15em, // sidebar section labels
+  "widest": 0.25em, // brand role
 );
 
 // ---------------------------------------------------------------------------

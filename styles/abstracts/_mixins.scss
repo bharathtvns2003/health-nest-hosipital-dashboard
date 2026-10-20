@@ -27,6 +27,15 @@
   padding: spacing(5);
 }
 
+/// Doctor-style panel: larger radius and a soft shadow.
+@mixin panel {
+  padding: spacing(6);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(card);
+  background: $color-bg-surface;
+  box-shadow: shadow(soft);
+}
+
 /// Card that lifts on hover.
 @mixin card-interactive {
   @include card;

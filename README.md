@@ -23,19 +23,7 @@ To add a module: add it to `src/constants/modules.ts`, build its UI in `src/feat
 
 Redux + redux-saga. Components use `useAppDispatch` / `useAppSelector` from `src/hooks/store.hooks.ts`; all API calls go through sagas using `apiClient` (`src/utils/api.utils.ts`). Set `NEXT_PUBLIC_API_BASE_URL` to point at the backend (defaults to this app's `/api`).
 
-Adding async data, e.g. appointments:
-
-```ts
-// store/actions/appointments.actions.ts
-export const fetchAppointments = createAsyncActions<void, Appointment[]>("appointments/fetch");
-
-// store/reducers/appointments.reducer.ts  (+ register in reducers/index.ts)
-export const appointmentsReducer = createAsyncReducer(fetchAppointments, [] as Appointment[]);
-
-// store/sagas/appointments.saga.ts        (+ fork in sagas/index.ts)
-yield takeLatest(fetchAppointments.request.type,
-  createApiSaga(fetchAppointments, () => apiClient.get<Appointment[]>(ENDPOINTS.appointments)));
-```
+Each feature defines its own actions, reducer, saga and hook in `src/features/<module>/<feature>/<feature>.logic.ts`, then registers the reducer in `src/store/reducers/index.ts` and forks the saga in `src/store/sagas/index.ts`. See `src/features/doctor/schedule/schedule.logic.ts` for a complete example.
 
 For plain sync state use `createAction` and `createReducer` from `src/utils/store.utils.ts`.
 
@@ -91,19 +79,21 @@ Install the recommended **Some Sass** extension and open this folder (not a pare
 
 ## Project structure
 
+Coding conventions (folder layout, config, styling and state rules) are in [`AGENTS.md`](AGENTS.md); `CLAUDE.md` imports it so AI tools follow the same rules.
+
 ```
 src/
-  app/          Next.js routes only (thin pages that render features)
-  components/   Shared, reusable UI
-  features/     One folder per module (doctor, nurse, frontdesk, admin)
-  store/        store.ts + actions/, reducers/, sagas/
+  app/          Next.js routes only (thin pages that render features) + mock api/ handlers
+  features/     <module>/<feature>/: UI, <feature>.logic.ts, styles, feature-only components/
+  components/   Shared UI: <Name>/ across modules, <module>/<Name>/ within one module
+  config/       All literals: <module>/<feature>.config.ts, <module>/endpoints.config.ts, env config
+  constants/    Module definitions and cross-module endpoints
+  store/        store.ts + reducer/saga registration
   hooks/        Shared React hooks
-  utils/        Pure helper functions
-  constants/    Static values (module definitions, etc.)
-  config/       Environment-driven config (ENABLED_MODULES)
+  utils/        Shared logic (<topic>.utils.ts)
   templates/    Page layouts shared across features
   proxy.ts      Blocks routes of disabled modules
-styles/         globals.scss, abstracts/ (SCSS vars & mixins)
+styles/         globals.scss, abstracts/ (tokens, functions, mixins), themes/
 public/         Static assets
 scripts/        Build and utility scripts
 ```

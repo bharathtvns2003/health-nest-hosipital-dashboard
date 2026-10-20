@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { LogoMark } from "@/components/LogoMark";
+import { LogoMark } from "@/components/LogoMark/LogoMark";
 import {
   IconBell,
   IconCalendar,
@@ -10,69 +10,69 @@ import {
   IconSearch,
   IconVideo,
 } from "@/components/icons";
+import {
+  DOCTOR_SHELL_CONFIG,
+  type DoctorNavId,
+  type DoctorNavItem,
+} from "@/config/doctor/shell.config";
+import { initials } from "@/utils/string.utils";
 import styles from "./DoctorShell.module.scss";
 
-type NavId = "dashboard" | "online" | "schedule" | "analytics";
-
-const NAV: { id: NavId; label: string; Icon: typeof IconGrid; href?: string; badge?: number }[] = [
-  { id: "dashboard", label: "Dashboard", Icon: IconGrid, href: "/doctor" },
-  { id: "online", label: "Online consults", Icon: IconVideo, badge: 2 },
-  { id: "schedule", label: "Schedule", Icon: IconCalendar },
-  { id: "analytics", label: "Analytics", Icon: IconChart },
-];
+const NAV_ICONS: Record<DoctorNavItem["icon"], typeof IconGrid> = {
+  grid: IconGrid,
+  video: IconVideo,
+  calendar: IconCalendar,
+  chart: IconChart,
+};
 
 type DoctorShellProps = {
   title: string;
-  active?: NavId;
+  active?: DoctorNavId;
   doctorName?: string;
   specialty?: string;
   children: ReactNode;
 };
 
-/** "Dr. Riya Nair" -> "RN" */
-function initials(name: string) {
-  const parts = name.replace(/^dr\.?\s+/i, "").trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "Dr";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-}
-
 /** Sidebar + header layout for the doctor module. Sets the doctor theme. */
 export function DoctorShell({
   title,
   active = "dashboard",
-  doctorName = "Dr. R. Nair",
-  specialty = "Cardiology",
+  doctorName = DOCTOR_SHELL_CONFIG.defaultProfile.name,
+  specialty = DOCTOR_SHELL_CONFIG.defaultProfile.specialty,
   children,
 }: DoctorShellProps) {
+  const config = DOCTOR_SHELL_CONFIG;
+
   return (
     <div className={styles.shell} data-module="doctor">
       <aside className={styles.sidebar}>
         <div className={styles.brand}>
-          <LogoMark size={38} />
+          <LogoMark size={config.logoSize} />
           <div>
-            <div className={styles.brandName}>CareContext</div>
-            <div className={styles.brandRole}>Doctor</div>
+            <div className={styles.brandName}>{config.brandName}</div>
+            <div className={styles.brandRole}>{config.roleLabel}</div>
           </div>
         </div>
 
-        <div className={styles.section}>Clinical</div>
+        <div className={styles.section}>{config.navSection}</div>
         <nav className={styles.nav}>
-          {NAV.map(({ id, label, Icon, href, badge }) => {
+          {config.nav.map((item) => {
+            const Icon = NAV_ICONS[item.icon];
+            const badge = "badge" in item ? item.badge : undefined;
             const content = (
               <>
                 <Icon className={styles.navIcon} />
-                <span className={styles.navLabel}>{label}</span>
+                <span className={styles.navLabel}>{item.label}</span>
                 {badge != null && badge > 0 && <span className={styles.navBadge}>{badge}</span>}
               </>
             );
-            const className = `${styles.navItem} ${active === id ? styles.navItemActive : ""}`;
-            return href ? (
-              <Link key={id} href={href} className={className}>
+            const className = `${styles.navItem} ${active === item.id ? styles.navItemActive : ""}`;
+            return "href" in item ? (
+              <Link key={item.id} href={item.href} className={className}>
                 {content}
               </Link>
             ) : (
-              <button key={id} type="button" className={className}>
+              <button key={item.id} type="button" className={className}>
                 {content}
               </button>
             );
@@ -85,7 +85,7 @@ export function DoctorShell({
             <div className={styles.profileName}>{doctorName}</div>
             <div className={styles.profileSpecialty}>{specialty}</div>
           </div>
-          <Link href="/" className={styles.iconButtonDark} title="Sign out">
+          <Link href={config.signOutHref} className={styles.iconButtonDark} title={config.signOutLabel}>
             <IconLogout className={styles.logoutIcon} />
           </Link>
         </div>
@@ -97,9 +97,9 @@ export function DoctorShell({
           <div className={styles.headerActions}>
             <div className={styles.search}>
               <IconSearch className={styles.searchIcon} />
-              <span>Search patients, ABHA ID…</span>
+              <span>{config.searchPlaceholder}</span>
             </div>
-            <button type="button" className={styles.bell} aria-label="Notifications">
+            <button type="button" className={styles.bell} aria-label={config.notificationsLabel}>
               <IconBell className={styles.navIcon} />
             </button>
           </div>

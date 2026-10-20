@@ -6,7 +6,7 @@ import {
   IconUsers,
   IconVideo,
 } from "@/components/icons";
-import { DoctorShell } from "./DoctorShell";
+import { DoctorShell } from "@/components/doctor/DoctorShell/DoctorShell";
 import { KPIS, WEEK, type Kpi } from "./dashboard.data";
 import { LiveQueue } from "./LiveQueue";
 import { Avatar } from "./Pill";

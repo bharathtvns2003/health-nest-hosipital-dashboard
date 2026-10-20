@@ -24,6 +24,16 @@
   @return _lookup($font-weights, "font weight", $key);
 }
 
+/// line-height: line-height(tight)
+@function line-height($key) {
+  @return _lookup($line-heights, "line height", $key);
+}
+
+/// letter-spacing: letter-spacing(caps)
+@function letter-spacing($key) {
+  @return _lookup($letter-spacings, "letter spacing", $key);
+}
+
 /// border-radius: radius(lg)
 @function radius($key) {
   @return _lookup($radii, "radius", $key);

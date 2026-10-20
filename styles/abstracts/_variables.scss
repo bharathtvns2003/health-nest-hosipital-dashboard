@@ -383,6 +383,12 @@ $font-mono: $font-family-mono;
 $spacing-unit: 0.25rem;
 $radius: map.get($radii, "xl"); // default card radius
 $sidebar-width: 240px;
+$border-width: 1px; // hairline borders on cards, inputs, dividers
+$content-max-width: 1100px; // centred page content (schedule, settings)
+$aside-width: 300px; // right-hand summary column
+$aside-width-wide: 340px; // dashboard right column
+$doctor-sidebar-width: 256px;
+$table-min-width: 640px; // tables scroll horizontally below this
 
 $breakpoints: (
   sm: 640px,

@@ -1,0 +1,48 @@
+@use "abstracts" as *;
+
+.toast {
+  position: fixed;
+  bottom: spacing(7);
+  left: 50%;
+  z-index: z(toast);
+  opacity: 0;
+  transform: translate(-50%, spacing(4));
+  pointer-events: none;
+  transition:
+    opacity duration(slow) easing(standard),
+    transform duration(slow) easing(standard);
+}
+
+.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.body {
+  display: flex;
+  align-items: center;
+  gap: spacing(2.5);
+  padding: spacing(3) spacing(5);
+  border-radius: radius(pill);
+  background: $color-primary-strong;
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-on-primary;
+  box-shadow: shadow(card);
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: spacing(5);
+  height: spacing(5);
+  border-radius: radius(round);
+  background: $color-secondary;
+  color: $color-on-secondary;
+}
+
+.checkIcon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}

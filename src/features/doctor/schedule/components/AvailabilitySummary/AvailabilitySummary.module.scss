@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+.panel {
+  @include panel;
+}
+
+.title {
+  @include eyebrow;
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: spacing(3) 0;
+  border-top: $border-width solid $color-border-primary;
+
+  &:first-of-type {
+    padding-top: spacing(4);
+    border-top: 0;
+  }
+}
+
+.label {
+  font-size: font-size(md);
+  color: $color-text-secondary;
+}
+
+.value {
+  font-size: font-size("3xl");
+  font-weight: font-weight(extrabold);
+}
+
+.available {
+  color: $color-primary;
+}
+
+.booked {
+  color: $color-warning;
+}
+
+.blocked {
+  color: $color-text-muted;
+}

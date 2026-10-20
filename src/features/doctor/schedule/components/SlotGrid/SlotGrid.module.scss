@@ -1,0 +1,160 @@
+@use "abstracts" as *;
+
+.panel {
+  @include panel;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(3);
+  margin-bottom: spacing(4);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+  font-size: font-size(xl);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.titleIcon {
+  width: spacing(5);
+  height: spacing(5);
+  color: $color-primary;
+}
+
+// ---- Working-day switch ----------------------------------------------------
+
+.switchButton {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+  border: 0;
+  background: transparent;
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-secondary;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  width: spacing(11);
+  height: spacing(6);
+  border-radius: radius(pill);
+  background: $color-border-strong;
+  transition: background duration(base);
+}
+
+.trackOn {
+  background: $color-secondary;
+}
+
+.knob {
+  position: absolute;
+  top: spacing(0.5);
+  left: spacing(0.5);
+  width: spacing(5);
+  height: spacing(5);
+  border-radius: radius(round);
+  background: $color-bg-surface;
+  box-shadow: shadow(sm);
+  transition: transform duration(base) easing(standard);
+
+  .trackOn & {
+    transform: translateX(spacing(5));
+  }
+}
+
+// ---- Slots -----------------------------------------------------------------
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: spacing(2.5);
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.slot {
+  padding: spacing(3) spacing(2);
+  border: $border-width solid transparent;
+  border-radius: radius(xl);
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  cursor: pointer;
+  transition: background duration(base);
+}
+
+.available {
+  border-color: alpha($color-primary, 25%);
+  background: $color-primary-soft;
+  color: $color-primary-hover;
+
+  &:hover {
+    background: alpha($color-primary, 15%);
+  }
+}
+
+.booked {
+  border-color: alpha($color-warning, 25%);
+  background: $color-warning-soft;
+  color: $color-warning;
+  cursor: not-allowed;
+}
+
+.blocked {
+  border-color: $color-border-primary;
+  background: $color-bg-surface-muted;
+  color: $color-text-muted;
+  text-decoration: line-through;
+}
+
+.slotStatus {
+  margin-top: spacing(0.5);
+  font-size: font-size("2xs");
+  font-weight: font-weight(medium);
+  opacity: 0.8;
+}
+
+// ---- Day off ---------------------------------------------------------------
+
+.empty {
+  display: grid;
+  place-items: center;
+  padding: spacing(12) 0;
+  border: $border-width dashed $color-border-primary;
+  border-radius: radius(xl);
+  text-align: center;
+}
+
+.emptyIcon {
+  width: spacing(8);
+  height: spacing(8);
+  color: $color-text-muted;
+}
+
+.emptyText {
+  margin-top: spacing(2);
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+}
+
+.tip {
+  margin-top: spacing(4);
+  font-size: font-size(base);
+  color: $color-text-muted;
+}

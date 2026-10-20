@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-import { ModuleCard } from "@/components/ModuleCard";
+import { ModuleCard } from "@/components/ModuleCard/ModuleCard";
 import { getEnabledModules } from "@/config/modules";
 import { MODULES } from "@/constants/modules";
 import styles from "./page.module.scss";
