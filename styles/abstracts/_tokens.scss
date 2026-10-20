@@ -55,6 +55,7 @@ $radii: (
   "lg": 10px,
   "xl": 14px,
   "2xl": 20px,
+  "card": 18px, // doctor cards
   "pill": 999px,
   "round": 50%,
 );
@@ -64,6 +65,9 @@ $shadows: (
   "md": 0 4px 24px rgba(13, 31, 26, 0.08),
   "lg": 0 8px 24px rgba(0, 0, 0, 0.08),
   "xl": 0 24px 80px rgba(5, 18, 13, 0.22),
+  "soft": 0 8px 24px -8px rgba(16, 60, 53, 0.18),
+  "card": 0 12px 34px -12px rgba(16, 60, 53, 0.22),
+  "glow": 0 14px 40px -10px rgba(37, 138, 116, 0.45),
 );
 
 $durations: (

@@ -1,7 +1,11 @@
-// nurse module theme. List only the keys to change from the default theme
-// (see $theme-default in styles/abstracts/_theme.scss).
+// nurse module theme: overrides for pages inside [data-module="nurse"].
 //
-// Example override: uncomment to give the nurse module a blue brand color.
-// Hover, soft and focus variants are derived automatically.
+// Each key is a $color-* variable without the "color-" prefix:
+//   "primary" -> $color-primary, "bg-app" -> $color-bg-app, ...
+// List only the keys you want to change. Everything else inherits the default
+// in styles/abstracts/_variables.scss, and -hover / -soft / -subtle variants
+// are derived from their base color unless set here. Unknown keys fail the build.
+//
+// Example: give the nurse module a blue brand color.
 // $theme: ("primary": #3d5fc7, "primary-strong": #2b4596, "secondary": #5b7fe8);
 $theme: ();

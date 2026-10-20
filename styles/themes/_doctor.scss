@@ -1,4 +1,45 @@
-// doctor module theme. List only the keys to change from the default theme
-// (see $theme-default in styles/abstracts/_theme.scss), e.g.
-//   $theme: ("primary": #5b7fe8, "secondary": #7dddb8);
-$theme: ();
+// doctor module theme: overrides for pages inside [data-module="doctor"].
+//
+// Each key is a $color-* variable without the "color-" prefix:
+//   "primary" -> $color-primary, "bg-app" -> $color-bg-app, ...
+// List only the keys you want to change. Everything else inherits the default
+// in styles/abstracts/_variables.scss, and -hover / -soft / -subtle variants
+// are derived from their base color unless set here. Unknown keys fail the build.
+//
+// Palette ported from carecontext-doctor-web: deep pine-teal -> emerald
+// gradient on a light mint base.
+$theme: (
+  // brand
+  "primary": #258a74, // emerald-600
+  "primary-strong": #0e332e, // pine-900, gradient dark end
+  "primary-hover": #1f7a66, // emerald-700
+  "primary-soft": #ecfdf5, // emerald-50: icon tiles
+  "primary-subtle": #eef6f3, // mint-50: segmented controls, insets
+  "secondary": #3bb293, // emerald-400: active nav item
+  "secondary-hover": #2e9a80,
+  "on-secondary": #0e332e,
+
+  // status
+  "success": #1f7a66,
+  "success-soft": #ecfdf5,
+  "warning": #b45309,
+  "warning-soft": #fffbeb,
+  "danger": #dc2626,
+  "info": #2563eb,
+
+  // backgrounds
+  "bg-app": #f6faf9, // canvas
+  "bg-surface-muted": #eef2f1,
+  "bg-nav": #0a2723, // pine-950
+
+  // text (ink scale)
+  "text-primary": #0f2a26, // ink-900
+  "text-label": #214640, // ink-700
+  "text-secondary": #3a534d, // ink-600
+  "text-tertiary": #5b716c, // ink-500
+  "text-muted": #849993, // ink-400
+
+  // borders
+  "border-primary": #e3ece9, // line
+  "border-strong": #d2e0db, // line-strong
+);

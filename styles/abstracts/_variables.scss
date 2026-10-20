@@ -1,69 +1,379 @@
 // Public design API for component styles. Import with:  @use "abstracts" as *;
 //
-// COLORS: this file is the single source of the default theme.
-//   - Lines with a hex fallback, e.g.  var(--color-primary, #1a6b54),
-//     ARE the default values. Cmd+click a $color-* in any component to land
-//     here; edit the hex (or use VS Code's color picker) to change the default.
-//   - Lines without a fallback are derived automatically from their base
-//     color (hover = darker, soft = 15% tint, ...). See _theme.scss.
-//   - Module themes (styles/themes/_<module>.scss) override these at runtime
-//     inside [data-module="<module>"].
-// Never hard-code hex values in components; add a role here instead.
+// COLORS: this file holds the DEFAULT theme. Every $color-x is a CSS variable
+// (var(--color-x, #default)), so its final value is decided at runtime:
+//
+//   component  ->  $color-primary  ->  var(--color-primary)
+//                                        |- default:  the hex below
+//                                        `- override: styles/themes/_<module>.scss
+//                                                     (inside [data-module="<module>"])
+//
+//   - Cmd+click a $color-* in a component to land here. Hover shows its role
+//     and its value in every module (generated: npm run styles:docs).
+//   - Change a color everywhere: edit the hex below.
+//   - Change it for one module only: add the key (without "color-") to that
+//     module's $theme map, e.g. "primary": #258a74 in themes/_doctor.scss.
+//   - Lines without a hex are derived from their base color (see _theme.scss).
+//   - Never hard-code hex values in components; add a role here instead.
+//   - Full guide: README.md > Styling.
 @use "sass:map";
 @use "tokens" as *;
 
 // ---- Brand -----------------------------------------------------------------
-$color-primary: var(--color-primary, #1a6b54); // forest green: active tabs, links, focus
-$color-primary-strong: var(--color-primary-strong, #0d3d2e); // gradient end, pressed
-$color-on-primary: var(--color-on-primary, #ffffff); // text on primary fills
-$color-primary-hover: var(--color-primary-hover); // derived
-$color-primary-soft: var(--color-primary-soft); // derived
-$color-primary-subtle: var(--color-primary-subtle); // derived
+/// Forest green: active tabs, links, focus.
+/// Value per module:
+/// - default: `#1a6b54`
+/// - admin: same as default
+/// - doctor: `#258a74` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-primary: var(--color-primary, #1a6b54);
+/// Gradient end, pressed.
+/// Value per module:
+/// - default: `#0d3d2e`
+/// - admin: same as default
+/// - doctor: `#0e332e` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-primary-strong: var(--color-primary-strong, #0d3d2e);
+/// Text on primary fills.
+/// Value per module:
+/// - default: `#ffffff`
+/// - admin: same as default
+/// - doctor: same as default
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-on-primary: var(--color-on-primary, #ffffff);
+/// Derived: 12% darker than $color-primary.
+/// Value per module:
+/// - default: `#175e4a`
+/// - admin: same as default
+/// - doctor: `#1f7a66` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-primary-hover: var(--color-primary-hover);
+/// Derived: $color-primary at 15% opacity.
+/// Value per module:
+/// - default: `rgba(26, 107, 84, 0.15)`
+/// - admin: same as default
+/// - doctor: `#ecfdf5` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-primary-soft: var(--color-primary-soft);
+/// Derived: $color-primary at 8% opacity.
+/// Value per module:
+/// - default: `rgba(26, 107, 84, 0.08)`
+/// - admin: same as default
+/// - doctor: `#eef6f3` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-primary-subtle: var(--color-primary-subtle);
 
-$color-secondary: var(--color-secondary, #4ecda0); // mint: CTAs, active nav item
-$color-on-secondary: var(--color-on-secondary, #05120d); // text on mint fills
-$color-secondary-hover: var(--color-secondary-hover); // derived
-$color-secondary-soft: var(--color-secondary-soft); // derived
-$color-secondary-subtle: var(--color-secondary-subtle); // derived
+/// Mint: CTAs, active nav item.
+/// Value per module:
+/// - default: `#4ecda0`
+/// - admin: same as default
+/// - doctor: `#3bb293` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-secondary: var(--color-secondary, #4ecda0);
+/// Text on mint fills.
+/// Value per module:
+/// - default: `#05120d`
+/// - admin: same as default
+/// - doctor: `#0e332e` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-on-secondary: var(--color-on-secondary, #05120d);
+/// Derived: 12% darker than $color-secondary.
+/// Value per module:
+/// - default: `#37c291`
+/// - admin: same as default
+/// - doctor: `#2e9a80` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-secondary-hover: var(--color-secondary-hover);
+/// Derived: $color-secondary at 15% opacity.
+/// Value per module:
+/// - default: `rgba(78, 205, 160, 0.15)`
+/// - admin: same as default
+/// - doctor: `rgba(59, 178, 147, 0.15)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-secondary-soft: var(--color-secondary-soft);
+/// Derived: $color-secondary at 8% opacity.
+/// Value per module:
+/// - default: `rgba(78, 205, 160, 0.08)`
+/// - admin: same as default
+/// - doctor: `rgba(59, 178, 147, 0.08)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-secondary-subtle: var(--color-secondary-subtle);
 
 // ---- Status ----------------------------------------------------------------
+///
+/// Value per module:
+/// - default: `#4ecda0`
+/// - admin: same as default
+/// - doctor: `#1f7a66` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
 $color-success: var(--color-success, #4ecda0);
-$color-success-soft: var(--color-success-soft); // derived
+/// Derived: $color-success at 15% opacity.
+/// Value per module:
+/// - default: `rgba(78, 205, 160, 0.15)`
+/// - admin: same as default
+/// - doctor: `#ecfdf5` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-success-soft: var(--color-success-soft);
+///
+/// Value per module:
+/// - default: `#e8a83a`
+/// - admin: same as default
+/// - doctor: `#b45309` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
 $color-warning: var(--color-warning, #e8a83a);
-$color-warning-soft: var(--color-warning-soft); // derived
-$color-danger: var(--color-danger, #e05c7a); // also badges, critical, logout
+/// Derived: $color-warning at 15% opacity.
+/// Value per module:
+/// - default: `rgba(232, 168, 58, 0.15)`
+/// - admin: same as default
+/// - doctor: `#fffbeb` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-warning-soft: var(--color-warning-soft);
+/// Also badges, critical, logout.
+/// Value per module:
+/// - default: `#e05c7a`
+/// - admin: same as default
+/// - doctor: `#dc2626` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-danger: var(--color-danger, #e05c7a);
+///
+/// Value per module:
+/// - default: `#ffffff`
+/// - admin: same as default
+/// - doctor: same as default
+/// - frontdesk: same as default
+/// - nurse: same as default
 $color-on-danger: var(--color-on-danger, #ffffff);
-$color-danger-hover: var(--color-danger-hover); // derived
-$color-danger-soft: var(--color-danger-soft); // derived
+/// Derived: 12% darker than $color-danger.
+/// Value per module:
+/// - default: `#da3c60`
+/// - admin: same as default
+/// - doctor: `#c42020` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-danger-hover: var(--color-danger-hover);
+/// Derived: $color-danger at 15% opacity.
+/// Value per module:
+/// - default: `rgba(224, 92, 122, 0.15)`
+/// - admin: same as default
+/// - doctor: `rgba(220, 38, 38, 0.15)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-danger-soft: var(--color-danger-soft);
+///
+/// Value per module:
+/// - default: `#5b7fe8`
+/// - admin: same as default
+/// - doctor: `#2563eb` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
 $color-info: var(--color-info, #5b7fe8);
-$color-info-soft: var(--color-info-soft); // derived
+/// Derived: $color-info at 15% opacity.
+/// Value per module:
+/// - default: `rgba(91, 127, 232, 0.15)`
+/// - admin: same as default
+/// - doctor: `rgba(37, 99, 235, 0.15)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-info-soft: var(--color-info-soft);
+///
+/// Value per module:
+/// - default: `#9b59b6`
+/// - admin: same as default
+/// - doctor: same as default
+/// - frontdesk: same as default
+/// - nurse: same as default
 $color-highlight: var(--color-highlight, #9b59b6);
-$color-highlight-soft: var(--color-highlight-soft); // derived
+/// Derived: $color-highlight at 15% opacity.
+/// Value per module:
+/// - default: `rgba(155, 89, 182, 0.15)`
+/// - admin: same as default
+/// - doctor: same as default
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-highlight-soft: var(--color-highlight-soft);
 
 // ---- Backgrounds -----------------------------------------------------------
-$color-bg-app: var(--color-bg-app, #f5f7f6); // main page background
-$color-bg-surface: var(--color-bg-surface, #ffffff); // cards, panels, inputs
-$color-bg-surface-muted: var(--color-bg-surface-muted, #f7faf9); // table heads, insets
-$color-bg-nav: var(--color-bg-nav, #0b2119); // dark sidebar
-$color-bg-disabled: var(--color-bg-disabled, #b8cec9); // disabled buttons
-$color-bg-hover: var(--color-bg-hover); // derived: text-primary @ 2%, row hover
-$color-bg-pressed: var(--color-bg-pressed); // derived: text-primary @ 5%, selected row
+/// Main page background.
+/// Value per module:
+/// - default: `#f5f7f6`
+/// - admin: same as default
+/// - doctor: `#f6faf9` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-bg-app: var(--color-bg-app, #f5f7f6);
+/// Cards, panels, inputs.
+/// Value per module:
+/// - default: `#ffffff`
+/// - admin: same as default
+/// - doctor: same as default
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-bg-surface: var(--color-bg-surface, #ffffff);
+/// Table heads, insets.
+/// Value per module:
+/// - default: `#f7faf9`
+/// - admin: same as default
+/// - doctor: `#eef2f1` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-bg-surface-muted: var(--color-bg-surface-muted, #f7faf9);
+/// Dark sidebar.
+/// Value per module:
+/// - default: `#0b2119`
+/// - admin: same as default
+/// - doctor: `#0a2723` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-bg-nav: var(--color-bg-nav, #0b2119);
+/// Disabled buttons.
+/// Value per module:
+/// - default: `#b8cec9`
+/// - admin: same as default
+/// - doctor: same as default
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-bg-disabled: var(--color-bg-disabled, #b8cec9);
+/// Derived automatically (text-primary @ 2%, row hover).
+/// Value per module:
+/// - default: `rgba(13, 31, 26, 0.02)`
+/// - admin: same as default
+/// - doctor: `rgba(15, 42, 38, 0.02)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-bg-hover: var(--color-bg-hover);
+/// Derived automatically (text-primary @ 5%, selected row).
+/// Value per module:
+/// - default: `rgba(13, 31, 26, 0.05)`
+/// - admin: same as default
+/// - doctor: `rgba(15, 42, 38, 0.05)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-bg-pressed: var(--color-bg-pressed);
 
 // ---- Text ------------------------------------------------------------------
-$color-text-primary: var(--color-text-primary, #0d1f1a); // headings, values, body
-$color-text-label: var(--color-text-label, #3a5550); // form labels
-$color-text-on-nav: var(--color-text-on-nav, #ffffff); // sidebar text
+/// Headings, values, body.
+/// Value per module:
+/// - default: `#0d1f1a`
+/// - admin: same as default
+/// - doctor: `#0f2a26` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-text-primary: var(--color-text-primary, #0d1f1a);
+/// Form labels.
+/// Value per module:
+/// - default: `#3a5550`
+/// - admin: same as default
+/// - doctor: `#214640` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-text-label: var(--color-text-label, #3a5550);
+/// Sidebar text.
+/// Value per module:
+/// - default: `#ffffff`
+/// - admin: same as default
+/// - doctor: same as default
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-text-on-nav: var(--color-text-on-nav, #ffffff);
+///
+/// Value per module:
+/// - default: `#7a9c95`
+/// - admin: same as default
+/// - doctor: same as default
+/// - frontdesk: same as default
+/// - nurse: same as default
 $color-text-disabled: var(--color-text-disabled, #7a9c95);
-$color-text-secondary: var(--color-text-secondary); // derived: text-primary @ 70%
-$color-text-tertiary: var(--color-text-tertiary); // derived: text-primary @ 50%
-$color-text-muted: var(--color-text-muted); // derived: text-primary @ 40%
+/// Derived automatically (text-primary @ 70%).
+/// Value per module:
+/// - default: `rgba(13, 31, 26, 0.7)`
+/// - admin: same as default
+/// - doctor: `#3a534d` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-text-secondary: var(--color-text-secondary);
+/// Derived automatically (text-primary @ 50%).
+/// Value per module:
+/// - default: `rgba(13, 31, 26, 0.5)`
+/// - admin: same as default
+/// - doctor: `#5b716c` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-text-tertiary: var(--color-text-tertiary);
+/// Derived automatically (text-primary @ 40%).
+/// Value per module:
+/// - default: `rgba(13, 31, 26, 0.4)`
+/// - admin: same as default
+/// - doctor: `#849993` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-text-muted: var(--color-text-muted);
 
 // ---- Borders ---------------------------------------------------------------
-$color-border-primary: var(--color-border-primary, #e0e6e4); // cards, inputs
+/// Cards, inputs.
+/// Value per module:
+/// - default: `#e0e6e4`
+/// - admin: same as default
+/// - doctor: `#e3ece9` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-border-primary: var(--color-border-primary, #e0e6e4);
+///
+/// Value per module:
+/// - default: `#b8cec9`
+/// - admin: same as default
+/// - doctor: `#d2e0db` (set in themes/_doctor.scss)
+/// - frontdesk: same as default
+/// - nurse: same as default
 $color-border-strong: var(--color-border-strong, #b8cec9);
-$color-border-hover: var(--color-border-hover); // derived: text-primary @ 30%
-$color-border-divider: var(--color-border-divider); // derived: text-primary @ 4%
-$color-focus-ring: var(--color-focus-ring); // derived: primary @ 10%
+/// Derived automatically (text-primary @ 30%).
+/// Value per module:
+/// - default: `rgba(13, 31, 26, 0.3)`
+/// - admin: same as default
+/// - doctor: `rgba(15, 42, 38, 0.3)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-border-hover: var(--color-border-hover);
+/// Derived automatically (text-primary @ 4%).
+/// Value per module:
+/// - default: `rgba(13, 31, 26, 0.04)`
+/// - admin: same as default
+/// - doctor: `rgba(15, 42, 38, 0.04)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-border-divider: var(--color-border-divider);
+/// Derived automatically (primary @ 10%).
+/// Value per module:
+/// - default: `rgba(26, 107, 84, 0.1)`
+/// - admin: same as default
+/// - doctor: `rgba(37, 138, 116, 0.1)` (derived from doctor theme)
+/// - frontdesk: same as default
+/// - nurse: same as default
+$color-focus-ring: var(--color-focus-ring);
+
+// ---- Avatars --------------------------------------------------------------
+// Decorative gradient pairs (light, dark) for initials avatars. Not themed.
+$avatar-gradients: (
+  "emerald": (#6fcfb6, #258a74),
+  "teal": (#5eead4, #0d9488),
+  "amber": (#fcd34d, #d97706),
+  "rose": (#fda4af, #e11d48),
+);
 
 // ---- Typography ------------------------------------------------------------
 $font-sans: $font-family-sans;

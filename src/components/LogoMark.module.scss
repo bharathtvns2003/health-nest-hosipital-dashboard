@@ -1,0 +1,10 @@
+@use "abstracts" as *;
+
+.mark {
+  @include brand-gradient;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: $color-on-primary;
+  box-shadow: shadow(glow);
+}

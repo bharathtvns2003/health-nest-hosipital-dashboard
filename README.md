@@ -41,11 +41,53 @@ For plain sync state use `createAction` and `createReducer` from `src/utils/stor
 
 ## Styling
 
-Styles are SCSS only:
+Styles are SCSS only. Every `.scss` file starts with `@use "abstracts" as *;` (resolved through `sassOptions.loadPaths`).
 
-- `styles/globals.scss`: CSS variables (light/dark colors), reset and base styles.
-- `styles/abstracts/`: SCSS variables, mixins and functions. Use them in any `.scss` file with `@use "abstracts" as *;` (resolved through `sassOptions.loadPaths`).
-- Component styles: `Component.module.scss` next to the component, imported as `import styles from "./Component.module.scss"`.
+```
+styles/
+  globals.scss          reset + base element styles; emits all theme CSS variables
+  abstracts/
+    _variables.scss     $color-* roles and their DEFAULT values   <- start here
+    _tokens.scss        non-color scales: font sizes, radii, shadows, z-index...
+    _functions.scss     spacing(4), font-size(md), radius(card), shadow(soft), alpha()
+    _mixins.scss        respond-to(md), card, badge, button-*, brand-gradient, avatar
+    _theme.scss         machinery: reads the defaults, derives -hover/-soft/-subtle
+  themes/
+    _<module>.scss      per-module color overrides (doctor, nurse, ...)
+```
+
+Component styles go in `Component.module.scss` next to the component.
+
+### Where does a color come from?
+
+```
+.title { color: $color-primary; }
+              |
+              v
+   var(--color-primary)          set at runtime by the nearest ancestor:
+     |- :root                      -> default hex in abstracts/_variables.scss
+     `- [data-module="doctor"]     -> "primary" in themes/_doctor.scss (if listed)
+```
+
+`DashboardTemplate` and `DoctorShell` set `data-module` on their root, so every page in a module picks up its theme automatically.
+
+Cmd+click on `$color-primary` jumps to `_variables.scss` and hover shows its role. That is the **default** value. If the color looks different on a module page, check that module's theme file. In browser devtools, the computed `--color-primary` shows which selector won.
+
+### Common tasks
+
+| I want to… | Do this |
+| --- | --- |
+| Change a color everywhere | Edit its hex in `abstracts/_variables.scss` |
+| Change a color for one module | Add `"<name>": #hex` to `themes/_<module>.scss` (name = variable minus `$color-`) |
+| Add a new color role | Add `$color-x: var(--color-x, #hex);` to `_variables.scss`; it becomes a theme key automatically |
+| Add a size, radius or shadow | Add it to the map in `_tokens.scss`, use it via `radius(x)` / `shadow(x)` |
+| Use a translucent color | `alpha($color-primary, 30%)` (follows the theme) |
+
+Rules: no hex values in components (add a role instead); no magic numbers when a token exists.
+
+### Editor setup
+
+Install the recommended **Some Sass** extension and open this folder (not a parent folder) as the workspace. `.vscode/settings.json` points it at `styles/`, so Cmd+click and hover work across `@use`.
 
 ## Project structure
 

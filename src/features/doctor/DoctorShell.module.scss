@@ -1,0 +1,258 @@
+@use "abstracts" as *;
+
+.shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: $color-bg-app;
+  color: $color-text-primary;
+}
+
+// ---- Sidebar ---------------------------------------------------------------
+
+.sidebar {
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 256px;
+  padding: spacing(5) spacing(3);
+  background-image: linear-gradient(180deg, $color-primary-strong 0%, $color-bg-nav 100%);
+  color: $color-text-on-nav;
+
+  @include respond-to(md) {
+    display: flex;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  padding: 0 spacing(2) spacing(5);
+  line-height: 1.25;
+}
+
+.brandName {
+  font-size: 1rem;
+  font-weight: font-weight(extrabold);
+  letter-spacing: -0.025em;
+}
+
+.brandRole {
+  font-size: 9px;
+  font-weight: font-weight(bold);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: alpha($color-secondary, 60%);
+}
+
+.section {
+  padding: spacing(4) spacing(3) spacing(2);
+  font-size: font-size("2xs");
+  font-weight: font-weight(bold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: alpha($color-secondary, 40%);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1);
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  width: 100%;
+  padding: 10px spacing(3);
+  border: 0;
+  border-radius: radius(lg);
+  background: transparent;
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: alpha($color-text-on-nav, 65%);
+  cursor: pointer;
+  transition:
+    background duration(base),
+    color duration(base);
+
+  &:hover {
+    background: alpha($color-text-on-nav, 10%);
+    color: $color-text-on-nav;
+  }
+}
+
+.navItemActive,
+.navItemActive:hover {
+  background: $color-secondary;
+  color: $color-on-secondary;
+  box-shadow: 0 10px 24px -8px alpha($color-secondary, 70%);
+}
+
+.navIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.navLabel {
+  flex: 1;
+  text-align: left;
+}
+
+.navBadge {
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: radius(pill);
+  background: $color-danger;
+  font-size: font-size(xs);
+  font-weight: font-weight(bold);
+  color: $color-on-danger;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  margin-top: auto;
+  padding: spacing(4) spacing(2) 0;
+  border-top: 1px solid alpha($color-text-on-nav, 10%);
+}
+
+.profileAvatar {
+  @include avatar("emerald");
+  color: $color-on-secondary;
+}
+
+.profileText {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.profileName {
+  @include truncate;
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+}
+
+.profileSpecialty {
+  @include truncate;
+  font-size: font-size(sm);
+  color: alpha($color-secondary, 70%);
+}
+
+.iconButtonDark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: radius(md);
+  color: alpha($color-text-on-nav, 50%);
+  transition:
+    background duration(base),
+    color duration(base);
+
+  &:hover {
+    background: alpha($color-text-on-nav, 10%);
+    color: $color-text-on-nav;
+  }
+}
+
+.logoutIcon {
+  width: 18px;
+  height: 18px;
+}
+
+// ---- Main column -----------------------------------------------------------
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing(4);
+  min-height: 72px;
+  padding: spacing(3) spacing(4);
+
+  @include respond-to(md) {
+    padding: 0 spacing(7);
+  }
+}
+
+.title {
+  font-size: font-size("2xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: -0.025em;
+  color: $color-text-primary;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  margin-left: auto;
+}
+
+.search {
+  display: none;
+  align-items: center;
+  gap: spacing(2);
+  width: 288px;
+  padding: 10px spacing(4);
+  border: 1px solid $color-border-primary;
+  border-radius: radius(pill);
+  background: $color-bg-surface;
+  font-size: font-size(md);
+  color: $color-text-muted;
+  box-shadow: shadow(soft);
+
+  @include respond-to(lg) {
+    display: flex;
+  }
+}
+
+.searchIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.bell {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid $color-border-primary;
+  border-radius: radius(round);
+  background: $color-bg-surface;
+  color: $color-text-secondary;
+  box-shadow: shadow(soft);
+  cursor: pointer;
+  transition: color duration(base);
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.content {
+  flex: 1;
+  overflow: auto;
+  padding: 0 spacing(4) spacing(8);
+
+  @include respond-to(md) {
+    padding: 0 spacing(7) spacing(8);
+  }
+}

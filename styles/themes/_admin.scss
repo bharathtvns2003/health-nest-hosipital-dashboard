@@ -1,4 +1,10 @@
-// admin module theme. List only the keys to change from the default theme
-// (see $theme-default in styles/abstracts/_theme.scss), e.g.
-//   $theme: ("primary": #5b7fe8, "secondary": #7dddb8);
+// admin module theme: overrides for pages inside [data-module="admin"].
+//
+// Each key is a $color-* variable without the "color-" prefix:
+//   "primary" -> $color-primary, "bg-app" -> $color-bg-app, ...
+// List only the keys you want to change. Everything else inherits the default
+// in styles/abstracts/_variables.scss, and -hover / -soft / -subtle variants
+// are derived from their base color unless set here. Unknown keys fail the build.
+//
+// Example:  $theme: ("primary": #5b7fe8, "secondary": #7dddb8);
 $theme: ();

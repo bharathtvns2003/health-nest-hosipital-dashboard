@@ -1,3 +1,4 @@
+@use "sass:list";
 @use "sass:map";
 @use "variables" as *;
 @use "functions" as *;
@@ -38,6 +39,34 @@
     transform: translateY(-2px);
     box-shadow: shadow(lg);
   }
+}
+
+/// Signature brand gradient (primary-strong -> primary).
+@mixin brand-gradient($angle: 135deg) {
+  background-image: linear-gradient(
+    $angle,
+    $color-primary-strong 0%,
+    color-mix(in srgb, #{$color-primary-strong} 80%, #{$color-primary}) 38%,
+    $color-primary 100%
+  );
+}
+
+/// Initials avatar: @include avatar("emerald")
+@mixin avatar($tint, $size: 40px) {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: $size;
+  height: $size;
+  border-radius: radius(round);
+  background-image: linear-gradient(
+    to bottom right,
+    list.nth(map.get($avatar-gradients, $tint), 1),
+    list.nth(map.get($avatar-gradients, $tint), 2)
+  );
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-on-primary;
 }
 
 /// Focus ring used on inputs and buttons.

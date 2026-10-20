@@ -3,11 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/sync-color-docs.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "start:modules": "node scripts/start-modules.mjs",
-    "lint": "eslint"
+    "lint": "eslint",
+    "styles:docs": "node scripts/sync-color-docs.mjs"
   },
   "dependencies": {
     "next": "16.4.0",

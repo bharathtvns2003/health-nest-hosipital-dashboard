@@ -1,0 +1,385 @@
+@use "abstracts" as *;
+
+// ---- Cards -----------------------------------------------------------------
+
+.card {
+  min-width: 0;
+  padding: spacing(5);
+  border: 1px solid $color-border-primary;
+  border-radius: radius(card);
+  background: $color-bg-surface;
+  box-shadow: shadow(soft);
+}
+
+.cardInteractive {
+  cursor: pointer;
+  transition:
+    border-color duration(base),
+    box-shadow duration(base);
+
+  &:hover {
+    border-color: alpha($color-primary, 35%);
+    box-shadow: shadow(card);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(3);
+}
+
+.cardTitle {
+  font-size: 1rem;
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.cardSubtitle {
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}
+
+.icon14 {
+  width: 14px;
+  height: 14px;
+}
+
+.icon16 {
+  width: 16px;
+  height: 16px;
+}
+
+.icon20 {
+  width: 20px;
+  height: 20px;
+}
+
+// ---- KPIs ------------------------------------------------------------------
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing(5);
+  padding-top: spacing(1);
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpiTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.kpiIcon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: radius(lg);
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+.trend {
+  padding: 2px spacing(2);
+  border-radius: radius(pill);
+  background: $color-success-soft;
+  font-size: font-size(xs);
+  font-weight: font-weight(bold);
+  color: $color-success;
+}
+
+.trendWarn {
+  background: $color-warning-soft;
+  color: $color-warning;
+}
+
+.timeBadge {
+  padding: spacing(1) 10px;
+  font-size: font-size(sm);
+}
+
+.kpiValue {
+  margin-top: spacing(4);
+  font-size: 1.875rem;
+  font-weight: font-weight(extrabold);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: $color-text-primary;
+}
+
+.kpiLabel {
+  margin-top: 2px;
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}
+
+// ---- Layout ----------------------------------------------------------------
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(5);
+  margin-top: spacing(5);
+
+  @include respond-to(xl) {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(5);
+}
+
+// ---- Live queue ------------------------------------------------------------
+
+.segmented {
+  display: flex;
+  padding: spacing(1);
+  border-radius: radius(pill);
+  background: $color-primary-subtle;
+}
+
+.segment {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: radius(pill);
+  background: transparent;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+  cursor: pointer;
+  transition:
+    background duration(base),
+    color duration(base);
+
+  &:hover {
+    color: $color-text-label;
+  }
+}
+
+.segmentActive,
+.segmentActive:hover {
+  background: $color-secondary-hover;
+  color: $color-on-primary;
+  box-shadow: shadow(soft);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  margin-top: spacing(4);
+  border-collapse: collapse;
+
+  th {
+    padding-bottom: spacing(3);
+    font-size: font-size(xs);
+    font-weight: font-weight(semibold);
+    letter-spacing: 0.025em;
+    text-align: left;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  td {
+    padding: 14px spacing(2) 14px 0;
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    border-top: 1px solid $color-border-primary;
+  }
+}
+
+.patient {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  line-height: 1.25;
+}
+
+.patientName {
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+}
+
+.patientMeta {
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}
+
+.time {
+  font-size: font-size(md);
+  font-weight: font-weight(medium);
+  color: $color-text-label;
+}
+
+.pillIcon {
+  width: 12px;
+  height: 12px;
+}
+
+.actionCell {
+  text-align: right;
+}
+
+.buttonPrimary,
+.buttonOutline {
+  padding: spacing(2) spacing(5);
+  border-radius: radius(pill);
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  cursor: pointer;
+  transition:
+    opacity duration(base),
+    background duration(base);
+}
+
+.buttonPrimary {
+  @include brand-gradient;
+  border: 0;
+  color: $color-on-primary;
+  box-shadow: shadow(soft);
+
+  &:hover {
+    opacity: 0.95;
+  }
+}
+
+.buttonOutline {
+  border: 1px solid $color-border-primary;
+  background: transparent;
+  color: $color-text-secondary;
+
+  &:hover {
+    background: $color-primary-subtle;
+  }
+}
+
+// ---- Up next ---------------------------------------------------------------
+
+.upNextPatient {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  margin-top: spacing(4);
+  line-height: 1.25;
+}
+
+.upNextName {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.upNextMeta {
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.insight {
+  display: flex;
+  align-items: flex-start;
+  gap: spacing(2);
+  margin-top: spacing(4);
+  padding: spacing(3);
+  border: 1px solid alpha($color-primary, 18%);
+  border-radius: radius(lg);
+  background: $color-primary-subtle;
+  font-size: font-size(sm);
+  line-height: 1.6;
+  color: $color-primary-strong;
+}
+
+.insightIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: $color-primary;
+}
+
+.buttonBlock {
+  @include brand-gradient;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing(2);
+  width: 100%;
+  margin-top: spacing(4);
+  padding: spacing(3);
+  border: 0;
+  border-radius: radius(pill);
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-on-primary;
+  box-shadow: shadow(glow);
+  cursor: pointer;
+  transition: opacity duration(base);
+
+  &:hover {
+    opacity: 0.95;
+  }
+}
+
+// ---- Week chart ------------------------------------------------------------
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: spacing(1);
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-primary;
+  transition: gap duration(base);
+
+  .cardInteractive:hover & {
+    gap: 6px;
+  }
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: spacing(3);
+  height: 128px;
+  margin-top: spacing(5);
+}
+
+.bar {
+  flex: 1;
+  border-radius: radius(md) radius(md) 0 0;
+  background-image: linear-gradient(to top, $color-primary, $color-secondary);
+}
+
+.barPeak {
+  background-image: linear-gradient(to top, $color-secondary-hover, alpha($color-secondary, 70%));
+  box-shadow: shadow(glow);
+}
+
+.barLabels {
+  display: flex;
+  gap: spacing(3);
+  margin-top: spacing(2);
+
+  > div {
+    flex: 1;
+    font-size: font-size(sm);
+    text-align: center;
+    color: $color-text-muted;
+  }
+}
