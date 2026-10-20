@@ -1,0 +1,84 @@
+@use "abstracts" as *;
+
+.panel {
+  @include panel(spacing(5));
+  display: block;
+  transition:
+    border-color duration(base),
+    box-shadow duration(base);
+
+  &:hover {
+    border-color: alpha($color-primary, 35%);
+    box-shadow: shadow(card);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: spacing(3);
+}
+
+.title {
+  font-size: font-size(title);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.subtitle {
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: spacing(1);
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-primary;
+  transition: gap duration(base);
+
+  .panel:hover & {
+    gap: spacing(1.5);
+  }
+}
+
+.linkIcon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: spacing(3);
+  height: spacing(32);
+  margin-top: spacing(5);
+}
+
+.bar {
+  flex: 1;
+  height: var(--bar-height);
+  border-radius: radius(md) radius(md) 0 0;
+  background-image: linear-gradient(to top, $color-primary, $color-secondary);
+}
+
+.peak {
+  background-image: linear-gradient(to top, $color-secondary-hover, alpha($color-secondary, 70%));
+  box-shadow: shadow(glow);
+}
+
+.labels {
+  display: flex;
+  gap: spacing(3);
+  margin-top: spacing(2);
+}
+
+.label {
+  flex: 1;
+  font-size: font-size(sm);
+  text-align: center;
+  color: $color-text-muted;
+}

@@ -28,8 +28,8 @@
 }
 
 /// Doctor-style panel: larger radius and a soft shadow.
-@mixin panel {
-  padding: spacing(6);
+@mixin panel($padding: spacing(6)) {
+  padding: $padding;
   border: $border-width solid $color-border-primary;
   border-radius: radius(card);
   background: $color-bg-surface;

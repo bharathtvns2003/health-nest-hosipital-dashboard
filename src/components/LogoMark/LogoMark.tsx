@@ -1,15 +1,16 @@
+import type { CSSProperties } from "react";
 import styles from "./LogoMark.module.scss";
 
-/** The CareContext mark: a gradient tile with a clinical pulse glyph. */
-export function LogoMark({ size = 44 }: { size?: number }) {
+/** The CareContext mark: a gradient tile with a clinical pulse glyph. `size` is in px. */
+export function LogoMark({ size }: { size: number }) {
   return (
     <span
       className={styles.mark}
-      style={{ width: size, height: size, borderRadius: size * 0.28 }}
+      // Allowed exception: one CSS variable for a runtime value.
+      style={{ "--logo-size": `${size}px` } as CSSProperties}
     >
       <svg
-        width={size * 0.58}
-        height={size * 0.58}
+        className={styles.glyph}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

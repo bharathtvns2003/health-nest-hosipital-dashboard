@@ -1,0 +1,60 @@
+@use "abstracts" as *;
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  width: 100%;
+  padding: spacing(2.5) spacing(3);
+  border: 0;
+  border-radius: radius(lg);
+  background: transparent;
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: alpha($color-text-on-nav, 65%);
+  cursor: pointer;
+  transition:
+    background duration(base),
+    color duration(base);
+
+  &:hover {
+    background: alpha($color-text-on-nav, 10%);
+    color: $color-text-on-nav;
+  }
+}
+
+.active,
+.active:hover {
+  background: $color-secondary;
+  color: $color-on-secondary;
+  box-shadow: 0 spacing(2.5) spacing(6) spacing(-2) alpha($color-secondary, 70%);
+}
+
+.icon {
+  width: spacing(5);
+  height: spacing(5);
+}
+
+.label {
+  flex: 1;
+  text-align: left;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  min-width: spacing(5);
+  height: spacing(5);
+  padding: 0 spacing(1.5);
+  border-radius: radius(pill);
+  background: $color-danger;
+  font-size: font-size(xs);
+  font-weight: font-weight(bold);
+  color: $color-on-danger;
+}

@@ -1,0 +1,159 @@
+@use "abstracts" as *;
+
+.panel {
+  @include panel(spacing(5));
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(3);
+}
+
+.title {
+  font-size: font-size(title);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+// ---- Filter ----------------------------------------------------------------
+
+.segmented {
+  display: flex;
+  padding: spacing(1);
+  border-radius: radius(pill);
+  background: $color-primary-subtle;
+}
+
+.segment {
+  padding: spacing(1.5) spacing(3.5);
+  border: 0;
+  border-radius: radius(pill);
+  background: transparent;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+  cursor: pointer;
+  transition:
+    background duration(base),
+    color duration(base);
+
+  &:hover {
+    color: $color-text-label;
+  }
+}
+
+.segmentActive,
+.segmentActive:hover {
+  background: $color-secondary-hover;
+  color: $color-on-primary;
+  box-shadow: shadow(soft);
+}
+
+// ---- Table -----------------------------------------------------------------
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: $table-min-width;
+  margin-top: spacing(4);
+  border-collapse: collapse;
+
+  th {
+    padding-bottom: spacing(3);
+    font-size: font-size(xs);
+    font-weight: font-weight(semibold);
+    letter-spacing: letter-spacing(heading);
+    text-align: left;
+    text-transform: uppercase;
+    color: $color-text-muted;
+  }
+
+  td {
+    padding: spacing(3.5) spacing(2) spacing(3.5) 0;
+    vertical-align: middle;
+  }
+
+  tbody tr {
+    border-top: $border-width solid $color-border-primary;
+  }
+}
+
+.patient {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  line-height: line-height(snug);
+}
+
+.patientName {
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+}
+
+.patientMeta {
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}
+
+.time {
+  font-size: font-size(md);
+  font-weight: font-weight(medium);
+  color: $color-text-label;
+}
+
+.pillIcon {
+  width: spacing(3);
+  height: spacing(3);
+}
+
+.empty {
+  padding: spacing(6) 0;
+  font-size: font-size(md);
+  text-align: center;
+  color: $color-text-muted;
+}
+
+// ---- Actions ---------------------------------------------------------------
+
+.actionCell {
+  text-align: right;
+}
+
+.buttonPrimary,
+.buttonOutline {
+  display: inline-block;
+  padding: spacing(2) spacing(5);
+  border-radius: radius(pill);
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  transition:
+    opacity duration(base),
+    background duration(base);
+}
+
+.buttonPrimary {
+  @include brand-gradient;
+  color: $color-on-primary;
+  box-shadow: shadow(soft);
+
+  &:hover {
+    opacity: 0.95;
+  }
+}
+
+.buttonOutline {
+  border: $border-width solid $color-border-primary;
+  color: $color-text-secondary;
+
+  &:hover {
+    background: $color-primary-subtle;
+  }
+}

@@ -1,10 +1,19 @@
 @use "abstracts" as *;
 
+// --logo-size is set by the component; corner radius and glyph scale with it.
 .mark {
   @include brand-gradient;
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  border-radius: calc(var(--logo-size) * 0.28);
   color: $color-on-primary;
   box-shadow: shadow(glow);
+}
+
+.glyph {
+  width: 58%;
+  height: 58%;
 }

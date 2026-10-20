@@ -1,0 +1,126 @@
+@use "abstracts" as *;
+
+.shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: $color-bg-app;
+  color: $color-text-primary;
+}
+
+// ---- Sidebar ---------------------------------------------------------------
+
+.sidebar {
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: $doctor-sidebar-width;
+  padding: spacing(5) spacing(3);
+  background-image: linear-gradient(180deg, $color-primary-strong 0%, $color-bg-nav 100%);
+  color: $color-text-on-nav;
+
+  @include respond-to(md) {
+    display: flex;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  padding: 0 spacing(2) spacing(5);
+  line-height: line-height(snug);
+}
+
+.brandName {
+  font-size: font-size(title);
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+}
+
+.brandRole {
+  font-size: font-size("3xs");
+  font-weight: font-weight(bold);
+  letter-spacing: letter-spacing(widest);
+  text-transform: uppercase;
+  color: alpha($color-secondary, 60%);
+}
+
+.section {
+  padding: spacing(4) spacing(3) spacing(2);
+  font-size: font-size("2xs");
+  font-weight: font-weight(bold);
+  letter-spacing: letter-spacing(wider);
+  text-transform: uppercase;
+  color: alpha($color-secondary, 40%);
+}
+
+// ---- Profile ---------------------------------------------------------------
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  margin-top: auto;
+  padding: spacing(4) spacing(2) 0;
+  border-top: $border-width solid alpha($color-text-on-nav, 10%);
+}
+
+.profileAvatar {
+  @include avatar("emerald");
+  color: $color-on-secondary;
+}
+
+.profileText {
+  flex: 1;
+  min-width: 0;
+  line-height: line-height(snug);
+}
+
+.profileName {
+  @include truncate;
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+}
+
+.profileSpecialty {
+  @include truncate;
+  font-size: font-size(sm);
+  color: alpha($color-secondary, 70%);
+}
+
+.signOut {
+  display: grid;
+  place-items: center;
+  width: spacing(8);
+  height: spacing(8);
+  border-radius: radius(md);
+  color: alpha($color-text-on-nav, 50%);
+  transition:
+    background duration(base),
+    color duration(base);
+
+  &:hover {
+    background: alpha($color-text-on-nav, 10%);
+    color: $color-text-on-nav;
+  }
+}
+
+.signOutIcon {
+  width: spacing(4.5);
+  height: spacing(4.5);
+}
+
+// ---- Main column -----------------------------------------------------------
+// Scrolls as a whole; DoctorHeader sticks to its top.
+
+.main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 0 spacing(4) spacing(8);
+
+  @include respond-to(md) {
+    padding: 0 spacing(7) spacing(8);
+  }
+}

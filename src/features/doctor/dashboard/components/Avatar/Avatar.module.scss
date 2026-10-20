@@ -1,0 +1,10 @@
+@use "sass:map";
+@use "abstracts" as *;
+
+.avatar {
+  @each $tint in map.keys($avatar-gradients) {
+    &.#{$tint} {
+      @include avatar($tint, spacing(10));
+    }
+  }
+}

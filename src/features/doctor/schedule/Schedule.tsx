@@ -3,7 +3,7 @@
 import { AvailabilitySummary } from "./components/AvailabilitySummary/AvailabilitySummary";
 import { DayTabs } from "./components/DayTabs/DayTabs";
 import { SlotGrid } from "./components/SlotGrid/SlotGrid";
-import { DoctorShell } from "@/components/doctor/DoctorShell/DoctorShell";
+import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
 import { IconCheck } from "@/components/icons";
 import { Toast } from "@/components/Toast/Toast";
 import { SCHEDULE_CONFIG, SLOT_STATUSES } from "@/config/doctor/schedule.config";
@@ -15,7 +15,8 @@ export function Schedule() {
   const { title, labels, statusLabels, toastDurationMs } = SCHEDULE_CONFIG;
 
   return (
-    <DoctorShell title={title} active="schedule">
+    <>
+      <DoctorHeader title={title} />
       <div className={styles.page}>
         <div className={styles.intro}>
           <div>
@@ -78,6 +79,6 @@ export function Schedule() {
         onClose={schedule.onDismissSaved}
         duration={toastDurationMs}
       />
-    </DoctorShell>
+    </>
   );
 }

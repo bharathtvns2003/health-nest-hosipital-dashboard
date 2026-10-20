@@ -1,0 +1,41 @@
+@use "abstracts" as *;
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing(5);
+  padding-top: spacing(1);
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(5);
+  margin-top: spacing(5);
+
+  @include respond-to(xl) {
+    grid-template-columns: minmax(0, 1fr) $aside-width-wide;
+    align-items: start;
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(5);
+}
+
+.message {
+  margin-top: spacing(6);
+  color: $color-text-tertiary;
+}
+
+.error {
+  margin-top: spacing(6);
+  font-size: font-size(md);
+  color: $color-danger;
+}

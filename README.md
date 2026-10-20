@@ -57,7 +57,7 @@ Component styles go in `Component.module.scss` next to the component.
      `- [data-module="doctor"]     -> "primary" in themes/_doctor.scss (if listed)
 ```
 
-`DashboardTemplate` and `DoctorShell` set `data-module` on their root, so every page in a module picks up its theme automatically.
+`DashboardTemplate` and `DoctorLayout` (rendered by `app/doctor/(workspace)/layout.tsx`) set `data-module` on their root, so every page in a module picks up its theme automatically.
 
 Cmd+click on `$color-primary` jumps to `_variables.scss` and hover shows its role. That is the **default** value. If the color looks different on a module page, check that module's theme file. In browser devtools, the computed `--color-primary` shows which selector won.
 

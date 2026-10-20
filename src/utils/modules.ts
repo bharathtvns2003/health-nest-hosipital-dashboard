@@ -1,4 +1,5 @@
 import { MODULES, MODULE_IDS, type ModuleId } from "@/constants/modules";
+import { isPathWithin } from "./path.utils";
 
 export function isModuleId(value: string): value is ModuleId {
   return Object.hasOwn(MODULES, value);
@@ -6,8 +7,5 @@ export function isModuleId(value: string): value is ModuleId {
 
 /** Returns the module whose basePath owns `pathname`, if any. */
 export function findModuleForPath(pathname: string): ModuleId | undefined {
-  return MODULE_IDS.find((id) => {
-    const base = MODULES[id].basePath;
-    return pathname === base || pathname.startsWith(`${base}/`);
-  });
+  return MODULE_IDS.find((id) => isPathWithin(pathname, MODULES[id].basePath));
 }
