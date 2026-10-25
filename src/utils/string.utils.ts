@@ -17,3 +17,16 @@ export function hashString(value: string): number {
 export function pickByKey<T>(items: readonly T[], key: string): T {
   return items[hashString(key) % items.length];
 }
+
+/** fillTemplate("Duration {time}", { time: "04:12" }) -> "Duration 04:12". Unknown keys stay as-is. */
+export function fillTemplate(template: string, values: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in values ? String(values[key]) : match,
+  );
+}
+
+/** Case-insensitive "contains" filter; an empty query returns every option. */
+export function filterByQuery(options: readonly string[], query: string): string[] {
+  const q = query.trim().toLowerCase();
+  return q ? options.filter((o) => o.toLowerCase().includes(q)) : [...options];
+}

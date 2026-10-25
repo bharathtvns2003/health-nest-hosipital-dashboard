@@ -1,0 +1,217 @@
+@use "abstracts" as *;
+
+@include rise-keyframes;
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// ---- Background decorations (behind content, see BrandBackdrop) -------------
+
+.orb {
+  position: absolute;
+  top: spacing(10);
+  right: 25%;
+  z-index: -1;
+  width: spacing(72);
+  height: spacing(72);
+  border-radius: radius(round);
+  background: alpha($color-secondary, 10%);
+  filter: blur($orb-blur);
+  pointer-events: none;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.06;
+  background-image:
+    linear-gradient($color-on-primary $border-width, transparent $border-width),
+    linear-gradient(90deg, $color-on-primary $border-width, transparent $border-width);
+  background-size: $grid-texture-size $grid-texture-size;
+  pointer-events: none;
+}
+
+.ecg {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  overflow: hidden;
+  opacity: 0.12;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.ecgTrack {
+  display: flex;
+  width: max-content;
+  animation: ecg-move duration(ecg) easing(linear) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+.ecgTile {
+  flex-shrink: 0;
+  width: $ecg-tile-width;
+  color: $color-on-primary;
+}
+
+@keyframes ecg-move {
+  to {
+    transform: translateX(-$ecg-tile-width);
+  }
+}
+
+// ---- Header ----------------------------------------------------------------
+
+.header {
+  @include rise;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: spacing(6);
+
+  @include respond-to(sm) {
+    padding-inline: spacing(10);
+  }
+}
+
+.headerLink {
+  padding: spacing(2) spacing(4);
+  border-radius: radius(pill);
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: alpha($color-on-primary, 80%);
+  transition: color duration(base);
+
+  &:hover {
+    color: $color-on-primary;
+  }
+}
+
+// ---- Hero ------------------------------------------------------------------
+
+.hero {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: $hero-width;
+  margin: 0 auto;
+  padding: 0 spacing(6);
+  text-align: center;
+}
+
+.badges {
+  @include rise(duration(stagger));
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: spacing(1.5) spacing(4);
+  border: $border-width solid alpha($color-on-primary, 20%);
+  border-radius: radius(pill);
+  background: alpha($color-on-primary, 10%);
+  backdrop-filter: blur(spacing(1));
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  letter-spacing: letter-spacing(wide);
+  color: alpha($color-on-primary, 90%);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+}
+
+.dot {
+  width: spacing(1);
+  height: spacing(1);
+  margin: 0 spacing(2);
+  border-radius: radius(round);
+  background: alpha(tint($color-secondary, 50%), 70%);
+}
+
+.title {
+  @include rise(duration(stagger) * 2);
+  margin-top: spacing(7);
+  font-size: font-size("5xl");
+  font-weight: font-weight(extrabold);
+  line-height: line-height(display);
+  letter-spacing: letter-spacing(display);
+  color: $color-on-primary;
+
+  @include respond-to(sm) {
+    font-size: font-size("6xl");
+  }
+}
+
+.accent {
+  color: tint($color-secondary, 50%);
+}
+
+.copy {
+  max-width: $hero-copy-width;
+  margin-top: spacing(6);
+  font-size: font-size(xl);
+  line-height: line-height(relaxed);
+  color: alpha($color-on-primary, 75%);
+}
+
+// Words rise one after another; --i is the word's index.
+.word {
+  @include rise;
+  display: inline-block;
+  white-space: pre;
+  animation-delay: calc(#{duration(stagger) * 3.5} + var(--i) * #{duration(word)});
+}
+
+.cta {
+  @include rise(duration(stagger) * 8.75);
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(2);
+  margin-top: spacing(10);
+  padding: spacing(4) spacing(9);
+  border-radius: radius(pill);
+  background: $color-bg-surface;
+  box-shadow: shadow(card);
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-primary-strong;
+  transition: background duration(base);
+
+  &:hover {
+    background: $color-primary-soft;
+  }
+}
+
+.ctaIcon {
+  width: spacing(4);
+  height: spacing(4);
+  transition: transform duration(base);
+
+  .cta:hover & {
+    transform: translateX(spacing(0.5));
+  }
+}
+
+// ---- Footer ----------------------------------------------------------------
+
+.footer {
+  @include rise(duration(stagger) * 10);
+  padding: spacing(7) spacing(6);
+  font-size: font-size(sm);
+  text-align: center;
+  color: alpha($color-on-primary, 55%);
+}

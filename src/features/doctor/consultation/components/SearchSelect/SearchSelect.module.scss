@@ -1,0 +1,117 @@
+@use "abstracts" as *;
+
+.root {
+  position: relative;
+  min-width: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(1);
+  width: 100%;
+  padding: spacing(2) spacing(3);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(md);
+  background: $color-bg-surface;
+  font-size: font-size(md);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color duration(base),
+    box-shadow duration(base);
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.value,
+.placeholder {
+  @include truncate;
+}
+
+.value {
+  color: $color-text-primary;
+}
+
+.placeholder {
+  color: $color-text-muted;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: spacing(3.5);
+  height: spacing(3.5);
+  color: $color-text-muted;
+  transition: transform duration(base);
+}
+
+.chevronOpen {
+  transform: rotate(90deg);
+}
+
+.menu {
+  position: absolute;
+  z-index: z(dropdown);
+  width: 100%;
+  min-width: spacing(45);
+  margin-top: spacing(1);
+  overflow: hidden;
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(xl);
+  background: $color-bg-surface;
+  box-shadow: shadow(card);
+}
+
+.searchWrap {
+  padding: spacing(2);
+  border-bottom: $border-width solid $color-border-primary;
+}
+
+.search {
+  @include input;
+  padding: spacing(1.5) spacing(3);
+  font-size: font-size(base);
+}
+
+.options {
+  max-height: spacing(52);
+  padding: spacing(1) 0;
+  overflow-y: auto;
+}
+
+.option,
+.custom {
+  display: block;
+  width: 100%;
+  padding: spacing(2) spacing(3);
+  border: 0;
+  background: transparent;
+  font-size: font-size(base);
+  text-align: left;
+  color: $color-text-label;
+  cursor: pointer;
+  transition: background duration(fast);
+
+  &:hover {
+    background: $color-primary-subtle;
+  }
+}
+
+.selected {
+  background: $color-primary-subtle;
+  font-weight: font-weight(semibold);
+  color: $color-primary;
+}
+
+.custom {
+  color: $color-primary;
+}
+
+.empty {
+  padding: spacing(3);
+  font-size: font-size(base);
+  color: $color-text-muted;
+}

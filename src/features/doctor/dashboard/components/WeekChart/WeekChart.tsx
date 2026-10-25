@@ -26,6 +26,8 @@ export function WeekChart({ bars }: { bars: WeekBar[] }) {
           <div
             key={bar.date}
             className={`${styles.bar} ${bar.isPeak ? styles.peak : ""}`}
+            role="img"
+            aria-label={bar.ariaLabel}
             // Allowed exception: one CSS variable for a runtime value.
             style={{ "--bar-height": `${bar.heightPercent}%` } as CSSProperties}
           />
@@ -33,7 +35,7 @@ export function WeekChart({ bars }: { bars: WeekBar[] }) {
       </div>
       <div className={styles.labels}>
         {bars.map((bar) => (
-          <div key={bar.date} className={styles.label}>
+          <div key={bar.date} className={styles.label} aria-hidden>
             {bar.label}
           </div>
         ))}

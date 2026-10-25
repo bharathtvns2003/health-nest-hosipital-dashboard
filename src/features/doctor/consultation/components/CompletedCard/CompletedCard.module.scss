@@ -1,0 +1,73 @@
+@use "abstracts" as *;
+
+.card {
+  @include panel(spacing(10));
+  max-width: $dialog-width;
+  margin: spacing(10) auto 0;
+  text-align: center;
+  box-shadow: shadow(card);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: spacing(16);
+  height: spacing(16);
+  margin: 0 auto;
+  border-radius: radius(round);
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+.badgeIcon {
+  width: spacing(8);
+  height: spacing(8);
+}
+
+.title {
+  margin-top: spacing(6);
+  font-size: font-size("3xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  color: $color-text-primary;
+}
+
+.body {
+  margin-top: spacing(2);
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+
+  strong {
+    font-weight: font-weight(semibold);
+    color: $color-text-label;
+  }
+}
+
+.note {
+  margin-top: spacing(5);
+  padding: spacing(4);
+  border: $border-width solid alpha($color-primary, 18%);
+  border-radius: radius(xl);
+  background: $color-primary-subtle;
+  font-size: font-size(md);
+  text-align: left;
+  color: $color-primary-strong;
+}
+
+.button {
+  @include brand-gradient;
+  display: block;
+  width: 100%;
+  margin-top: spacing(7);
+  padding: spacing(3.5);
+  border-radius: radius(pill);
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-on-primary;
+  box-shadow: shadow(glow);
+  transition: opacity duration(base);
+
+  &:hover {
+    opacity: 0.95;
+  }
+}

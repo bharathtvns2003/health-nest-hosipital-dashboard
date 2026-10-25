@@ -1,0 +1,59 @@
+@use "abstracts" as *;
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  padding: spacing(3.5) 0;
+  border-top: $border-width solid $color-border-primary;
+
+  &:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: spacing(10);
+  height: spacing(10);
+  border-radius: radius(xl);
+}
+
+.primary {
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+.warn {
+  background: $color-warning-soft;
+  color: $color-warning;
+}
+
+.icon {
+  width: spacing(5);
+  height: spacing(5);
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+  line-height: line-height(snug);
+}
+
+.name {
+  font-size: font-size(lg);
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+}
+
+.detail {
+  font-size: font-size(base);
+  color: $color-text-tertiary;
+}

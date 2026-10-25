@@ -1,0 +1,170 @@
+@use "abstracts" as *;
+
+.wrap {
+  margin-top: spacing(6);
+  padding-top: spacing(5);
+  border-top: $border-width solid $color-border-primary;
+}
+
+// ---- Header + legend -------------------------------------------------------
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(2) spacing(4);
+  margin-bottom: spacing(4);
+}
+
+.title {
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-secondary;
+}
+
+.note {
+  font-weight: font-weight(regular);
+  color: $color-text-muted;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing(4);
+  font-size: font-size(sm);
+  font-weight: font-weight(medium);
+  color: $color-text-muted;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: spacing(1.5);
+}
+
+.swatch {
+  width: spacing(2.5);
+  height: spacing(2.5);
+  border-radius: radius(pill);
+  background: $color-primary;
+}
+
+.swatchElevated {
+  background: $color-warning;
+}
+
+// ---- Chart grid: [axis | plot] then [ | date labels] -----------------------
+
+.chart {
+  display: grid;
+  grid-template-columns: spacing(9) minmax(0, 1fr);
+}
+
+.axis,
+.plot {
+  position: relative;
+  height: spacing(56);
+  // Room above/below the scale for the systolic and diastolic numbers.
+  margin: spacing(5) 0;
+}
+
+.tick {
+  position: absolute;
+  right: spacing(2);
+  bottom: var(--pos);
+  font-size: font-size("2xs");
+  line-height: line-height(none);
+  color: $color-text-muted;
+  transform: translateY(50%);
+}
+
+.tickThreshold {
+  font-weight: font-weight(bold);
+  color: $color-warning;
+}
+
+.gridline,
+.threshold {
+  position: absolute;
+  right: 0;
+  bottom: var(--pos);
+  left: 0;
+}
+
+.gridline {
+  border-top: $border-width solid $color-border-primary;
+}
+
+.threshold {
+  border-top: $border-width dashed alpha($color-warning, 60%);
+}
+
+// ---- Range bars ------------------------------------------------------------
+
+.columns {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.column {
+  position: relative;
+  flex: 1;
+}
+
+.range {
+  position: absolute;
+  top: calc(100% - var(--high));
+  bottom: var(--low);
+  left: 50%;
+  width: spacing(3);
+  border-radius: radius(pill);
+  background-image: linear-gradient(to top, $color-primary, $color-secondary);
+  transform: translateX(-50%);
+}
+
+.elevated {
+  background-image: linear-gradient(to top, alpha($color-warning, 55%), $color-warning);
+}
+
+.systolic,
+.diastolic {
+  position: absolute;
+  left: 50%;
+  font-size: font-size(sm);
+  line-height: line-height(none);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.systolic {
+  bottom: 100%;
+  margin-bottom: spacing(1.5);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+
+  .elevated & {
+    color: $color-warning;
+  }
+}
+
+.diastolic {
+  top: 100%;
+  margin-top: spacing(1.5);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+}
+
+// ---- Date labels -----------------------------------------------------------
+
+.labels {
+  display: flex;
+}
+
+.label {
+  flex: 1;
+  font-size: font-size(xs);
+  text-align: center;
+  color: $color-text-muted;
+}

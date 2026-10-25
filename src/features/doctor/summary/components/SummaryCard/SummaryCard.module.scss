@@ -1,0 +1,36 @@
+@use "abstracts" as *;
+
+.card {
+  @include panel;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(3);
+  margin-bottom: spacing(4);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+  font-size: font-size(xl);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.icon {
+  width: spacing(5);
+  height: spacing(5);
+}
+
+.primary {
+  color: $color-primary;
+}
+
+.warn {
+  color: $color-warning;
+}

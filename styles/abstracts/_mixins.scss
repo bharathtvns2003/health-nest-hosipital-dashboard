@@ -115,7 +115,7 @@
   justify-content: center;
   gap: spacing(2);
   padding: 10px 20px;
-  border: 1.5px solid transparent;
+  border: $border-width-input solid transparent;
   border-radius: radius(md);
   font-family: inherit;
   font-size: font-size(base);
@@ -172,7 +172,7 @@
   width: 100%;
   padding: 10px 14px;
   background: $color-bg-surface;
-  border: 1.5px solid $color-border-primary;
+  border: $border-width-input solid $color-border-primary;
   border-radius: radius(lg);
   font-family: inherit;
   font-size: font-size(base);
@@ -192,4 +192,68 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/// Slow-moving deep brand gradient (landing, sign-in, welcome backgrounds).
+@mixin brand-gradient-animated {
+  background-image: linear-gradient(
+    130deg,
+    $color-bg-nav 0%,
+    $color-primary-strong 24%,
+    color-mix(in srgb, #{$color-primary-strong} 80%, #{$color-primary}) 46%,
+    $color-primary-hover 74%,
+    $color-secondary-hover 100%
+  );
+  background-size: 300% 300%;
+}
+
+/// Fade + rise entrance. The module must also `@include rise-keyframes;` at its root.
+@mixin rise($delay: 0s) {
+  opacity: 0;
+  animation: rise duration(entrance) easing(entrance) $delay forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@mixin rise-keyframes {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(spacing(5.5));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/// Large soft button on the brand gradient (primary call to action).
+@mixin button-brand {
+  @include brand-gradient;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing(2);
+  border: 0;
+  border-radius: radius(pill);
+  font-family: inherit;
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-on-primary;
+  box-shadow: shadow(glow);
+  cursor: pointer;
+  transition: opacity duration(base);
+
+  &:hover:not(:disabled) {
+    opacity: 0.95;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
 }

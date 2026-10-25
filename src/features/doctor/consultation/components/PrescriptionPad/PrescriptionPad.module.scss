@@ -1,0 +1,167 @@
+@use "abstracts" as *;
+
+.pad {
+  @include panel;
+  min-width: 0;
+}
+
+// ---- Letterhead ------------------------------------------------------------
+
+.letterhead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: spacing(4);
+  padding-bottom: spacing(5);
+  border-bottom: $border-width solid $color-border-primary;
+}
+
+.doctor {
+  font-size: font-size(xl);
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  color: $color-text-primary;
+}
+
+.doctorMeta {
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}
+
+.facility {
+  margin-top: spacing(1);
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}
+
+.rxBlock {
+  text-align: right;
+}
+
+.rx {
+  font-family: $font-serif;
+  font-size: font-size("4xl");
+  font-weight: font-weight(bold);
+  font-style: italic;
+  color: $color-primary;
+}
+
+.date {
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}
+
+// ---- Patient line ----------------------------------------------------------
+
+.patientLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing(1) spacing(6);
+  padding: spacing(4) 0;
+  border-bottom: $border-width solid $color-border-primary;
+  font-size: font-size(md);
+  color: $color-text-primary;
+
+  strong {
+    font-weight: font-weight(semibold);
+  }
+}
+
+.key {
+  color: $color-text-muted;
+}
+
+// ---- Sections --------------------------------------------------------------
+
+.section {
+  padding: spacing(5) 0;
+
+  & + & {
+    border-top: $border-width solid $color-border-primary;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(3);
+  margin-bottom: spacing(3);
+}
+
+.label {
+  @include eyebrow;
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+  margin-bottom: spacing(1.5);
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+
+  .sectionHeader & {
+    margin-bottom: 0;
+  }
+}
+
+.labelIcon {
+  width: spacing(4);
+  height: spacing(4);
+  color: $color-primary;
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  gap: spacing(1.5);
+  padding: spacing(1.5) spacing(3);
+  border: 0;
+  border-radius: radius(pill);
+  background: $color-primary-subtle;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-primary;
+  cursor: pointer;
+  transition: background duration(base);
+
+  &:hover {
+    background: $color-primary-soft;
+  }
+}
+
+.addIcon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}
+
+// ---- Advice + follow-up ----------------------------------------------------
+
+.adviceRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(5);
+
+  @include respond-to(md) {
+    grid-template-columns: minmax(0, 1fr) spacing(55);
+  }
+}
+
+.field {
+  display: block;
+}
+
+.textarea,
+.input {
+  @include input;
+  border-width: $border-width;
+  border-radius: radius(md);
+  font-size: font-size(md);
+}
+
+.textarea {
+  height: spacing(24);
+  resize: none;
+}

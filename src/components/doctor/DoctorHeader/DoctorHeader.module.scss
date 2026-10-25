@@ -77,3 +77,26 @@
   width: spacing(5);
   height: spacing(5);
 }
+
+.back {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: spacing(10);
+  height: spacing(10);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(round);
+  background: $color-bg-surface;
+  color: $color-text-secondary;
+  box-shadow: shadow(soft);
+  transition: color duration(base);
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.backIcon {
+  width: spacing(5);
+  height: spacing(5);
+}

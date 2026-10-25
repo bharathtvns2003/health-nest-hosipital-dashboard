@@ -1,0 +1,52 @@
+@use "abstracts" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing(3);
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  min-width: 0;
+  padding: spacing(3) spacing(4);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(xl);
+  background: alpha($color-primary-subtle, 50%);
+}
+
+.flagged {
+  border-color: alpha($color-warning, 30%);
+  background: alpha($color-warning-soft, 50%);
+}
+
+.label {
+  font-size: font-size(xs);
+  font-weight: font-weight(semibold);
+  letter-spacing: letter-spacing(heading);
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+// The unit wraps under the number when the tile is too narrow (e.g. "138/88 mmHg").
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: spacing(1);
+  margin-top: spacing(1);
+  font-size: font-size("3xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  color: $color-text-primary;
+}
+
+.unit {
+  font-size: font-size(xs);
+  font-weight: font-weight(semibold);
+  letter-spacing: normal;
+  color: $color-text-muted;
+}

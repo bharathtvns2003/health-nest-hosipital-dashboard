@@ -21,3 +21,8 @@ export function findByLongestPath<Id extends string>(
   }
   return best?.id;
 }
+
+/** joinPath("/doctor/summary", "p-1") -> "/doctor/summary/p-1" (segments are URL-encoded). */
+export function joinPath(base: string, ...segments: string[]): string {
+  return [base, ...segments.map(encodeURIComponent)].join("/");
+}

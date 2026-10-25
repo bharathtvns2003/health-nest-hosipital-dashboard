@@ -1,0 +1,225 @@
+@use "abstracts" as *;
+
+@include rise-keyframes;
+
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fade-out duration(exit) easing(standard) duration(splash) forwards;
+}
+
+// ---- Logo with radar rings -------------------------------------------------
+
+.mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.ring,
+.glow {
+  position: absolute;
+  width: spacing(28);
+  height: spacing(28);
+}
+
+.ring {
+  border: $border-width solid alpha(tint($color-secondary, 50%), 40%);
+  border-radius: radius(round);
+  animation: ring-pulse duration(pulse) easing(out) infinite;
+}
+
+.ring2 {
+  border-color: alpha(tint($color-secondary, 50%), 30%);
+  animation-delay: duration(stagger) * 5;
+}
+
+.ring3 {
+  border-color: alpha(tint($color-secondary, 50%), 20%);
+  animation-delay: duration(stagger) * 10;
+}
+
+.glow {
+  border-radius: radius("3xl");
+  background: alpha($color-secondary, 50%);
+  filter: blur(spacing(10));
+  animation: glow-pulse duration(glow) easing(in-out) infinite;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: spacing(24);
+  height: spacing(24);
+  border-radius: radius("3xl");
+  background: $color-bg-surface;
+  box-shadow: shadow(splash);
+  opacity: 0;
+  animation: pop duration(pop) easing(pop) forwards;
+}
+
+.pulse {
+  width: spacing(13.5);
+  height: spacing(13.5);
+}
+
+.stopStart {
+  stop-color: color-mix(in srgb, #{$color-primary-strong} 80%, #{$color-primary});
+}
+
+.stopEnd {
+  stop-color: $color-secondary-hover;
+}
+
+.path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw duration(draw) easing(standard) duration(stagger) * 1.5 forwards;
+}
+
+// ---- Text and progress -----------------------------------------------------
+
+.title {
+  @include rise(duration(stagger) * 3.75);
+  margin-top: spacing(10);
+  font-size: font-size(hero);
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  text-align: center;
+  text-shadow: shadow(text-hero);
+  color: $color-on-primary;
+
+  @include respond-to(sm) {
+    font-size: font-size("5xl");
+  }
+}
+
+.name {
+  color: tint($color-secondary, 50%);
+}
+
+.subtitle {
+  @include rise(duration(stagger) * 5);
+  margin-top: spacing(3);
+  font-size: font-size(md);
+  font-weight: font-weight(medium);
+  letter-spacing: letter-spacing(wide);
+  text-align: center;
+  color: alpha(tint($color-secondary, 70%), 80%);
+}
+
+.progress {
+  @include rise(duration(stagger) * 6);
+  width: spacing(52);
+  height: spacing(1);
+  margin-top: spacing(9);
+  overflow: hidden;
+  border-radius: radius(pill);
+  background: alpha($color-on-primary, 15%);
+}
+
+.progressFill {
+  width: 0;
+  height: 100%;
+  border-radius: radius(pill);
+  background-image: linear-gradient(to right, tint($color-secondary, 50%), $color-on-primary);
+  animation: fill duration(progress) easing(standard) forwards;
+}
+
+.footer {
+  position: absolute;
+  bottom: spacing(8);
+  font-size: font-size(sm);
+  color: alpha($color-on-primary, 45%);
+}
+
+// ---- Keyframes -------------------------------------------------------------
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes ring-pulse {
+  from {
+    opacity: 0.55;
+    transform: scale(0.65);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.35);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fill {
+  to {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content,
+  .ring,
+  .glow,
+  .tile,
+  .path,
+  .progressFill {
+    animation: none;
+  }
+
+  .tile {
+    opacity: 1;
+  }
+
+  .path {
+    stroke-dashoffset: 0;
+  }
+
+  .progressFill {
+    width: 100%;
+  }
+}

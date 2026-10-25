@@ -1,0 +1,84 @@
+@use "abstracts" as *;
+
+.page {
+  max-width: $content-max-width-wide;
+  margin: 0 auto;
+  padding-top: spacing(1);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(3);
+}
+
+.heading {
+  font-size: font-size("2xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  color: $color-text-primary;
+}
+
+.subtitle {
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}
+
+.period {
+  padding: spacing(2) spacing(4);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(pill);
+  background: $color-bg-surface;
+  box-shadow: shadow(soft);
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-secondary;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(4);
+  margin-top: spacing(5);
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-to(xl) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(5);
+  margin-top: spacing(5);
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.donuts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: spacing(6);
+  padding: spacing(2) 0;
+}
+
+.message {
+  margin-top: spacing(6);
+  color: $color-text-tertiary;
+}
+
+.error {
+  margin-top: spacing(6);
+  font-size: font-size(md);
+  color: $color-danger;
+}

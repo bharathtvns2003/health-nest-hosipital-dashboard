@@ -1,8 +1,8 @@
 "use client";
 
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
+import { KpiCard } from "@/components/doctor/KpiCard/KpiCard";
 import { DASHBOARD_CONFIG } from "@/config/doctor/dashboard.config";
-import { KpiCard } from "./components/KpiCard/KpiCard";
 import { LiveQueue } from "./components/LiveQueue/LiveQueue";
 import { UpNextCard } from "./components/UpNextCard/UpNextCard";
 import { WeekChart } from "./components/WeekChart/WeekChart";
@@ -11,7 +11,7 @@ import styles from "./Dashboard.module.scss";
 
 export function Dashboard() {
   const dashboard = useDashboard();
-  const { labels } = DASHBOARD_CONFIG;
+  const { labels, kpis } = DASHBOARD_CONFIG;
 
   return (
     <>
@@ -24,7 +24,13 @@ export function Dashboard() {
         <>
           <div className={styles.kpis}>
             {dashboard.kpis.map((kpi) => (
-              <KpiCard key={kpi.id} kpi={kpi} />
+              <KpiCard
+                key={kpi.id}
+                {...kpis[kpi.id]}
+                value={kpi.value}
+                trend={kpi.trend}
+                tone={kpi.tone}
+              />
             ))}
           </div>
 

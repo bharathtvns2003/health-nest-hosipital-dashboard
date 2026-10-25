@@ -1,0 +1,41 @@
+@use "abstracts" as *;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  line-height: line-height(tight);
+}
+
+.name {
+  font-size: font-size(xl);
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+}
+
+.product {
+  font-size: font-size("2xs");
+  font-weight: font-weight(bold);
+  letter-spacing: letter-spacing(widest);
+  text-transform: uppercase;
+}
+
+.light {
+  .name {
+    color: $color-on-primary;
+  }
+
+  .product {
+    color: tint($color-secondary, 50%);
+  }
+}
+
+.dark {
+  .name {
+    color: $color-text-primary;
+  }
+
+  .product {
+    color: $color-primary;
+  }
+}

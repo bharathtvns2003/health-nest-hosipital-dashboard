@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconCalendar, IconChart, IconGrid, IconVideo } from "@/components/icons";
@@ -16,10 +17,24 @@ const ICONS: Record<DoctorNavItem["icon"], typeof IconGrid> = {
 
 const MATCHERS = DOCTOR_SHELL_CONFIG.nav.map((item) => ({ id: item.id, paths: item.activeOn }));
 
-/** Sidebar links; the active item comes from the current URL. */
+/**
+ * Sidebar links; the active item comes from the current URL. Reading the URL
+ * suspends on dynamic routes (cacheComponents), so the links first render
+ * with nothing highlighted, then the active item fills in.
+ */
 export function DoctorNav() {
-  const active = findByLongestPath(usePathname(), MATCHERS);
+  return (
+    <Suspense fallback={<NavLinks />}>
+      <ActiveNavLinks />
+    </Suspense>
+  );
+}
 
+function ActiveNavLinks() {
+  return <NavLinks active={findByLongestPath(usePathname(), MATCHERS)} />;
+}
+
+function NavLinks({ active }: { active?: DoctorNavItem["id"] }) {
   return (
     <nav className={styles.nav}>
       {DOCTOR_SHELL_CONFIG.nav.map((item) => {
@@ -34,7 +49,7 @@ export function DoctorNav() {
             {badge != null && badge > 0 && <span className={styles.badge}>{badge}</span>}
           </>
         );
-        return "href" in item ? (
+        return (
           <Link
             key={item.id}
             href={item.href}
@@ -43,10 +58,6 @@ export function DoctorNav() {
           >
             {content}
           </Link>
-        ) : (
-          <button key={item.id} type="button" className={className}>
-            {content}
-          </button>
         );
       })}
     </nav>

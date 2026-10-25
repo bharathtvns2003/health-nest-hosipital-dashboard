@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { takeLatest } from "redux-saga/effects";
 import {
-  AVATAR_TINTS,
   CONSULT_TYPES,
   DASHBOARD_CONFIG,
   KPI_IDS,
@@ -16,8 +15,9 @@ import { DOCTOR_ROUTES } from "@/config/doctor/routes.config";
 import { useAppDispatch, useAppSelector } from "@/hooks/store.hooks";
 import { apiClient } from "@/utils/api.utils";
 import { formatISODate } from "@/utils/date.utils";
+import { joinPath } from "@/utils/path.utils";
 import { createApiSaga, createAsyncActions, createAsyncReducer } from "@/utils/store.utils";
-import { initials, pickByKey } from "@/utils/string.utils";
+import { fillTemplate } from "@/utils/string.utils";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -30,7 +30,6 @@ export type QueueContext = (typeof QUEUE_CONTEXTS)[number];
 export type QueueStatus = (typeof QUEUE_STATUSES)[number];
 export type QueueAction = (typeof QUEUE_ACTIONS)[number];
 export type TrendTone = (typeof TREND_TONES)[number];
-export type AvatarTint = (typeof AVATAR_TINTS)[number];
 
 export type Kpi = { id: KpiId; value: string; trend?: string; tone?: TrendTone };
 
@@ -67,28 +66,26 @@ export type DashboardData = {
   week: WeekDay[];
 };
 
-/** A patient avatar, ready to render. */
-export type AvatarView = { initials: string; tint: AvatarTint };
-
 /** A queue row, ready to render. */
 export type QueueRow = QueueEntry & {
-  avatar: AvatarView;
   actionLabel: string;
   actionHref: string;
 };
 
-export type UpNextView = UpNext & { avatar: AvatarView };
+export type UpNextView = UpNext & { summaryHref: string };
 
 /** A week-chart bar; `heightPercent` is relative to the busiest day. */
-export type WeekBar = { date: string; label: string; heightPercent: number; isPeak: boolean };
+export type WeekBar = {
+  date: string;
+  label: string;
+  ariaLabel: string;
+  heightPercent: number;
+  isPeak: boolean;
+};
 
 /* ------------------------------------------------------------------ */
 /* Pure logic                                                          */
 /* ------------------------------------------------------------------ */
-
-export function toAvatar(id: string, name: string): AvatarView {
-  return { initials: initials(name), tint: pickByKey(AVATAR_TINTS, id) };
-}
 
 /** Start opens the consultation; otherwise online patients are joined, in-person ones reviewed. */
 export function toQueueRow(entry: QueueEntry): QueueRow {
@@ -97,13 +94,12 @@ export function toQueueRow(entry: QueueEntry): QueueRow {
   const isOnline = entry.type === "online";
   return {
     ...entry,
-    avatar: toAvatar(entry.id, entry.name),
     actionLabel: isStart ? actionLabels.start : isOnline ? actionLabels.join : actionLabels.open,
     actionHref: isStart
-      ? DOCTOR_ROUTES.consultation
+      ? joinPath(DOCTOR_ROUTES.consultation, entry.id)
       : isOnline
         ? DOCTOR_ROUTES.online
-        : DOCTOR_ROUTES.summary,
+        : joinPath(DOCTOR_ROUTES.summary, entry.id),
   };
 }
 
@@ -112,11 +108,15 @@ export function filterQueue(rows: QueueRow[], filter: QueueFilter): QueueRow[] {
 }
 
 export function toWeekBars(week: WeekDay[]): WeekBar[] {
-  const { locale, weekdayFormat } = DASHBOARD_CONFIG;
+  const { locale, weekdayFormat, weekdayLongFormat, labels } = DASHBOARD_CONFIG;
   const max = Math.max(0, ...week.map((d) => d.consultations));
   return week.map((day) => ({
     date: day.date,
     label: formatISODate(day.date, locale, weekdayFormat),
+    ariaLabel: fillTemplate(labels.weekBarLabel, {
+      day: formatISODate(day.date, locale, weekdayLongFormat),
+      count: day.consultations,
+    }),
     heightPercent: max === 0 ? 0 : Math.round((day.consultations / max) * 100),
     isPeak: max > 0 && day.consultations === max,
   }));
@@ -162,7 +162,13 @@ export function useDashboard() {
   const visibleRows = useMemo(() => filterQueue(rows, filter), [rows, filter]);
   const bars = useMemo(() => toWeekBars(data?.week ?? []), [data]);
   const upNext = useMemo<UpNextView | null>(
-    () => (data?.upNext ? { ...data.upNext, avatar: toAvatar(data.upNext.patientId, data.upNext.name) } : null),
+    () =>
+      data?.upNext
+        ? {
+            ...data.upNext,
+            summaryHref: joinPath(DOCTOR_ROUTES.summary, data.upNext.patientId),
+          }
+        : null,
     [data],
   );
 

@@ -1,0 +1,67 @@
+@use "abstracts" as *;
+
+.card {
+  @include panel(spacing(5));
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: spacing(10);
+  height: spacing(10);
+  border-radius: radius(lg);
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+.iconSvg {
+  width: spacing(5);
+  height: spacing(5);
+}
+
+.trend {
+  padding: spacing(0.5) spacing(2);
+  border-radius: radius(pill);
+  background: $color-success-soft;
+  font-size: font-size(xs);
+  font-weight: font-weight(bold);
+  color: $color-success;
+}
+
+.trend {
+  @include truncate;
+  min-width: 0;
+  margin-left: spacing(2);
+}
+
+.warn {
+  background: $color-warning-soft;
+  color: $color-warning;
+}
+
+.muted {
+  background: $color-bg-surface-muted;
+  color: $color-text-tertiary;
+}
+
+.value {
+  margin-top: spacing(4);
+  font-size: font-size("4xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  line-height: line-height(tight);
+  color: $color-text-primary;
+}
+
+.label {
+  margin-top: spacing(0.5);
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}

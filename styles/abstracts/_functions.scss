@@ -62,3 +62,8 @@
 @function alpha($color, $amount) {
   @return color-mix(in srgb, #{$color} #{$amount}, transparent);
 }
+
+/// Theme-aware lighter shade: tint($color-secondary, 50%) mixes in 50% white.
+@function tint($color, $amount) {
+  @return color-mix(in srgb, #{$color}, white #{$amount});
+}

@@ -1,0 +1,177 @@
+@use "abstracts" as *;
+
+.page {
+  max-width: $content-max-width-wide;
+  margin: 0 auto;
+  padding-top: spacing(1);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(5);
+
+  @include respond-to(xl) {
+    grid-template-columns: minmax(0, 1fr) $aside-width-lg;
+    align-items: start;
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(5);
+}
+
+.pillIcon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+// ---- Side cards ------------------------------------------------------------
+
+.card {
+  @include panel(spacing(5));
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(2);
+}
+
+.cardTitle {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.eyebrow {
+  @include eyebrow;
+  font-size: font-size(sm);
+}
+
+.help {
+  margin-top: spacing(1);
+  font-size: font-size(base);
+  line-height: line-height(relaxed);
+  color: $color-text-tertiary;
+}
+
+.attached {
+  margin-top: spacing(2);
+  font-size: font-size(sm);
+  font-weight: font-weight(medium);
+  color: $color-primary;
+}
+
+// ---- Timer -----------------------------------------------------------------
+
+.timer {
+  padding: spacing(6);
+  text-align: center;
+}
+
+.clock {
+  margin-top: spacing(2);
+  font-family: $font-mono;
+  font-size: font-size("5xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  color: $color-text-primary;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(2);
+  margin-top: spacing(3);
+  padding: spacing(1.5) spacing(3);
+  border-radius: radius(pill);
+  background: $color-warning-soft;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-warning;
+}
+
+.liveDot {
+  width: spacing(2);
+  height: spacing(2);
+  border-radius: radius(round);
+  background: $color-warning;
+  animation: pulse duration(pulse) easing(standard) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveDot {
+    animation: none;
+  }
+}
+
+// ---- Signature -------------------------------------------------------------
+
+.signName {
+  margin-top: spacing(2);
+  font-size: font-size(lg);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.signMeta {
+  font-size: font-size(base);
+  color: $color-text-tertiary;
+}
+
+// ---- Complete --------------------------------------------------------------
+
+.complete {
+  @include brand-gradient;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing(2);
+  width: 100%;
+  padding: spacing(4);
+  border: 0;
+  border-radius: radius(pill);
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-on-primary;
+  box-shadow: shadow(glow);
+  cursor: pointer;
+  transition: opacity duration(base);
+
+  &:hover:not(:disabled) {
+    opacity: 0.95;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+}
+
+.completeIcon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+// ---- States ----------------------------------------------------------------
+
+.message {
+  margin-top: spacing(6);
+  color: $color-text-tertiary;
+}
+
+.error {
+  margin-top: spacing(2);
+  font-size: font-size(md);
+  color: $color-danger;
+}

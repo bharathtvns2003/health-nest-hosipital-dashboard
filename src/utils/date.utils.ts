@@ -32,3 +32,18 @@ export function formatISODate(
 ): string {
   return new Intl.DateTimeFormat(locale, options).format(parseISODate(iso));
 }
+
+/** 252 -> "04:12" (minutes:seconds; minutes keep counting past 59). */
+export function formatClock(totalSeconds: number): string {
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${pad(Math.floor(totalSeconds / 60))}:${pad(totalSeconds % 60)}`;
+}
+
+export function isToday(iso: string, now = new Date()): boolean {
+  return iso === toISODate(now);
+}
+
+/** Whole seconds from `startedAt` to `until` (epoch ms); 0 before the start. */
+export function elapsedSeconds(startedAt: number | null, until: number): number {
+  return startedAt === null ? 0 : Math.max(0, Math.floor((until - startedAt) / 1000));
+}

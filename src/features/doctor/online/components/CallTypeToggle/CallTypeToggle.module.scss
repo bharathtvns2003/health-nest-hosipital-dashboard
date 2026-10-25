@@ -1,0 +1,62 @@
+@use "abstracts" as *;
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1);
+  padding: spacing(1);
+  border-radius: radius(pill);
+  background: $color-primary-subtle;
+}
+
+.label {
+  padding: 0 spacing(3);
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: spacing(1.5);
+  border: 0;
+  border-radius: radius(pill);
+  background: transparent;
+  font-weight: font-weight(bold);
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition:
+    background duration(base),
+    color duration(base);
+
+  &:hover:not(.selected) {
+    background: $color-bg-surface;
+  }
+}
+
+.selected {
+  background: $color-secondary-hover;
+  color: $color-on-primary;
+  box-shadow: shadow(soft);
+}
+
+.compact .option {
+  padding: spacing(2) spacing(4);
+  font-size: font-size(sm);
+}
+
+.large {
+  display: flex;
+  justify-content: center;
+
+  .option {
+    padding: spacing(2.5) spacing(5);
+    font-size: font-size(md);
+  }
+}
+
+.icon {
+  width: spacing(4);
+  height: spacing(4);
+}

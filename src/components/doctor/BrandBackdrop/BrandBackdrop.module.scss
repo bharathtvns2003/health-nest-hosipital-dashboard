@@ -1,0 +1,55 @@
+@use "abstracts" as *;
+
+.backdrop {
+  @include brand-gradient-animated;
+  position: relative;
+  overflow: hidden;
+  color: $color-on-primary;
+  isolation: isolate; // decorations use z-index: -1 to stay behind the content
+  animation: gradient-shift duration(ambient) easing(in-out) infinite;
+}
+
+.orb {
+  position: absolute;
+  z-index: -1;
+  border-radius: radius(round);
+  filter: blur($orb-blur);
+  pointer-events: none;
+  animation: float duration(drift) easing(in-out) infinite;
+}
+
+.orbTop {
+  top: spacing(-32);
+  left: spacing(-32);
+  width: spacing(80);
+  height: spacing(80);
+  background: alpha($color-secondary, 25%);
+}
+
+.orbBottom {
+  right: spacing(-24);
+  bottom: spacing(-40);
+  width: spacing(96);
+  height: spacing(96);
+  background: alpha($color-secondary, 15%);
+  animation-duration: duration(ambient);
+}
+
+@keyframes gradient-shift {
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(spacing(-6.5));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .orb {
+    animation: none;
+  }
+}

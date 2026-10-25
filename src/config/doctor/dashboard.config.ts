@@ -1,5 +1,6 @@
 // Everything the doctor Dashboard (home) page displays or tunes. No literals
 // in the feature or its components; add them here instead.
+import type { KPI_ICONS, PILL_TONES } from "./common.config";
 
 export const KPI_IDS = ["patientsToday", "waiting", "onlineConsults", "avgConsult"] as const;
 export const QUEUE_FILTERS = ["all", "inPerson", "online"] as const;
@@ -8,18 +9,15 @@ export const QUEUE_CONTEXTS = ["mitraReady", "intakePending"] as const;
 export const QUEUE_STATUSES = ["waiting", "intakeDone", "vitals", "scheduled"] as const;
 export const QUEUE_ACTIONS = ["start", "open"] as const;
 export const TREND_TONES = ["good", "warn"] as const;
-/** Pill colour variants (see Pill.module.scss). */
-export const PILL_TONES = ["good", "warn", "muted", "teal"] as const;
-/** Avatar gradients; must match $avatar-gradients in styles/abstracts/_variables.scss. */
-export const AVATAR_TINTS = ["emerald", "teal", "amber", "rose"] as const;
 
 type PillTone = (typeof PILL_TONES)[number];
-type KpiIcon = "users" | "clock" | "video" | "activity";
+type KpiIcon = (typeof KPI_ICONS)[number];
 
 export const DASHBOARD_CONFIG = {
   greeting: "Good morning",
   locale: "en-GB",
   weekdayFormat: { weekday: "narrow" },
+  weekdayLongFormat: { weekday: "long" },
   labels: {
     loading: "Loading dashboard…",
     liveQueue: "Live queue",
@@ -30,6 +28,7 @@ export const DASHBOARD_CONFIG = {
     openSummary: "Open summary",
     week: "This week",
     weekSubtitle: "Consultations per day",
+    weekBarLabel: "{day}: {count} consultations",
     viewAnalytics: "View analytics",
     abhaPrefix: "ABHA •••",
     separator: " · ",
@@ -66,6 +65,7 @@ export const DASHBOARD_CONFIG = {
   actionLabels: { start: "Start", join: "Join", open: "Open" },
 } as const satisfies {
   weekdayFormat: Intl.DateTimeFormatOptions;
+  weekdayLongFormat: Intl.DateTimeFormatOptions;
   kpis: Record<(typeof KPI_IDS)[number], { label: string; icon: KpiIcon }>;
   filterLabels: Record<(typeof QUEUE_FILTERS)[number], string>;
   types: Record<(typeof CONSULT_TYPES)[number], { label: string; tone: PillTone }>;

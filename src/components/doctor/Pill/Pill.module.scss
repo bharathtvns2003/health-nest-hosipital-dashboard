@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1);
+  padding: spacing(1) spacing(2.5);
+  border-radius: radius(pill);
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  white-space: nowrap;
+}
+
+.good {
+  background: $color-success-soft;
+  color: $color-success;
+}
+
+.warn {
+  background: $color-warning-soft;
+  color: $color-warning;
+}
+
+.muted {
+  background: $color-bg-surface-muted;
+  color: $color-text-tertiary;
+}
+
+.teal {
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+.danger {
+  background: $color-danger-soft;
+  color: $color-danger;
+}

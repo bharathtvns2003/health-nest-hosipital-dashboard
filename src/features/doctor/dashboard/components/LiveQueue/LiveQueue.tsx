@@ -2,8 +2,8 @@ import Link from "next/link";
 import { IconSpark } from "@/components/icons";
 import { DASHBOARD_CONFIG, QUEUE_FILTERS } from "@/config/doctor/dashboard.config";
 import type { QueueFilter, QueueRow } from "../../dashboard.logic";
-import { Avatar } from "../Avatar/Avatar";
-import { Pill } from "../Pill/Pill";
+import { Avatar } from "@/components/doctor/Avatar/Avatar";
+import { Pill } from "@/components/doctor/Pill/Pill";
 import styles from "./LiveQueue.module.scss";
 
 type LiveQueueProps = {
@@ -54,7 +54,7 @@ export function LiveQueue({ rows, filter, onFilterChange }: LiveQueueProps) {
                 <tr key={row.id}>
                   <td>
                     <div className={styles.patient}>
-                      <Avatar avatar={row.avatar} />
+                      <Avatar name={row.name} seed={row.id} />
                       <div>
                         <div className={styles.patientName}>
                           {row.name}

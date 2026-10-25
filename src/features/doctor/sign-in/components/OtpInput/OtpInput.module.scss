@@ -1,0 +1,30 @@
+@use "abstracts" as *;
+
+.boxes {
+  display: flex;
+  gap: spacing(2);
+}
+
+.box {
+  width: spacing(11);
+  height: spacing(12);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(xl);
+  background: $color-bg-surface;
+  font-size: font-size(xl);
+  font-weight: font-weight(bold);
+  text-align: center;
+  color: $color-text-primary;
+  transition:
+    border-color duration(base),
+    box-shadow duration(base);
+
+  &:focus {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    background: $color-primary-subtle;
+    color: $color-text-muted;
+  }
+}

@@ -1,0 +1,65 @@
+@use "abstracts" as *;
+
+// Each column is a track (bar + its value on top) above the label.
+// The bar fills --bar-height of the track.
+.chart {
+  display: flex;
+  gap: spacing(3);
+  height: spacing(56);
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  padding-top: spacing(5); // room for the value above a full-height bar
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  max-width: spacing(12);
+  height: var(--bar-height);
+  border-radius: radius(md) radius(md) 0 0;
+}
+
+.value {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: spacing(1.5);
+  transform: translateX(-50%);
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-text-secondary;
+}
+
+.label {
+  @include truncate;
+  max-width: 100%;
+  margin-top: spacing(2);
+  font-size: font-size(xs);
+  color: $color-text-muted;
+}
+
+.primary .bar {
+  background-image: linear-gradient(to top, $color-primary, $color-secondary);
+}
+
+.teal .bar {
+  background-image: linear-gradient(to top, $color-primary-strong, $color-secondary);
+}
+
+.amber .bar {
+  background-image: linear-gradient(to top, $color-warning, tint($color-warning, 45%));
+}

@@ -17,6 +17,7 @@
 //   - Never hard-code hex values in components; add a role here instead.
 //   - Full guide: README.md > Styling.
 @use "sass:map";
+@use "sass:string";
 @use "tokens" as *;
 
 // ---- Brand -----------------------------------------------------------------
@@ -378,6 +379,7 @@ $avatar-gradients: (
 // ---- Typography ------------------------------------------------------------
 $font-sans: $font-family-sans;
 $font-mono: $font-family-mono;
+$font-serif: $font-family-serif;
 
 // ---- Layout ----------------------------------------------------------------
 $spacing-unit: 0.25rem;
@@ -389,6 +391,18 @@ $aside-width: 300px; // right-hand summary column
 $aside-width-wide: 340px; // dashboard right column
 $doctor-sidebar-width: 256px;
 $table-min-width: 640px; // tables scroll horizontally below this
+$content-max-width-wide: 1200px; // patient summary, consultation
+$aside-width-lg: 360px; // summary / consultation right column
+$dialog-width: 512px; // centred result cards
+$border-width-thick: 2px; // timeline rails, upload drop zones
+$border-width-input: 1.5px; // inputs and buttons
+$narrow-width: 448px; // sign-in form, call lobby
+$hero-width: 896px; // landing hero
+$hero-copy-width: 576px; // landing paragraph
+$orb-blur: 64px; // blurred glow orbs on the brand gradient
+$grid-texture-size: 46px; // landing background grid
+$ecg-tile-width: 600px; // one heartbeat tile on the landing page
+$video-aspect-ratio: string.unquote("16 / 9");
 
 $breakpoints: (
   sm: 640px,

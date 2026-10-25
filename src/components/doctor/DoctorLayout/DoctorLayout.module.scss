@@ -55,62 +55,6 @@
   color: alpha($color-secondary, 40%);
 }
 
-// ---- Profile ---------------------------------------------------------------
-
-.profile {
-  display: flex;
-  align-items: center;
-  gap: spacing(3);
-  margin-top: auto;
-  padding: spacing(4) spacing(2) 0;
-  border-top: $border-width solid alpha($color-text-on-nav, 10%);
-}
-
-.profileAvatar {
-  @include avatar("emerald");
-  color: $color-on-secondary;
-}
-
-.profileText {
-  flex: 1;
-  min-width: 0;
-  line-height: line-height(snug);
-}
-
-.profileName {
-  @include truncate;
-  font-size: font-size(md);
-  font-weight: font-weight(bold);
-}
-
-.profileSpecialty {
-  @include truncate;
-  font-size: font-size(sm);
-  color: alpha($color-secondary, 70%);
-}
-
-.signOut {
-  display: grid;
-  place-items: center;
-  width: spacing(8);
-  height: spacing(8);
-  border-radius: radius(md);
-  color: alpha($color-text-on-nav, 50%);
-  transition:
-    background duration(base),
-    color duration(base);
-
-  &:hover {
-    background: alpha($color-text-on-nav, 10%);
-    color: $color-text-on-nav;
-  }
-}
-
-.signOutIcon {
-  width: spacing(4.5);
-  height: spacing(4.5);
-}
-
 // ---- Main column -----------------------------------------------------------
 // Scrolls as a whole; DoctorHeader sticks to its top.
 

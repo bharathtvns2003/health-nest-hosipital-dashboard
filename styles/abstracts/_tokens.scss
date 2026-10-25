@@ -10,6 +10,7 @@
 $font-family-sans: var(--font-inter), -apple-system, BlinkMacSystemFont,
   "Segoe UI", sans-serif;
 $font-family-mono: var(--font-mono), "Courier New", monospace;
+$font-family-serif: Georgia, "Times New Roman", serif; // Rx glyph on the prescription pad
 
 $font-sizes: (
   "3xs": 0.5625rem, // 9px: brand role under the logo
@@ -24,6 +25,9 @@ $font-sizes: (
   "3xl": 1.5rem, // 24px: stats / hero numbers
   "4xl": 1.875rem, // 30px: KPI values
   "title": 1rem, // 16px: card titles, brand name
+  "5xl": 3rem, // 48px: consultation timer, welcome name
+  "hero": 2.25rem, // 36px: brand headings on small screens
+  "6xl": 3.75rem, // 60px: landing headline
 );
 
 $font-weights: (
@@ -36,10 +40,12 @@ $font-weights: (
 
 $line-heights: (
   "none": 1,
+  "display": 1.05, // landing headline
   "tight": 1.2,
   "snug": 1.25, // stacked name + meta lines
   "normal": 1.5,
   "relaxed": 1.6, // callouts
+  "loose": 1.75, // long-form patient quotes
 );
 
 $letter-spacings: (
@@ -64,6 +70,7 @@ $radii: (
   "lg": 10px,
   "xl": 14px,
   "2xl": 20px,
+  "3xl": 24px, // welcome logo tile
   "card": 18px, // doctor cards
   "pill": 999px,
   "round": 50%,
@@ -77,17 +84,37 @@ $shadows: (
   "soft": 0 8px 24px -8px rgba(16, 60, 53, 0.18),
   "card": 0 12px 34px -12px rgba(16, 60, 53, 0.22),
   "glow": 0 14px 40px -10px rgba(37, 138, 116, 0.45),
+  "splash": 0 24px 60px -12px rgba(8, 30, 26, 0.7), // logo tile on the brand gradient
+  "text-hero": 0 2px 24px rgba(0, 0, 0, 0.28), // text-shadow on the brand gradient
 );
 
 $durations: (
   "fast": 0.12s,
   "base": 0.15s,
   "slow": 0.25s,
+  "pulse": 2s, // "live" indicator
+  "entrance": 0.9s, // fade + rise of brand-page content
+  "stagger": 0.12s, // gap between staggered entrances
+  "word": 0.04s, // gap between words revealed one by one
+  "pop": 0.72s,
+  "draw": 0.95s, // logo pulse line drawing in
+  "exit": 0.35s,
+  "splash": 1.45s, // welcome content shows before fading out; keep below welcome.config redirectAfterMs
+  "progress": 1.5s, // welcome progress bar
+  "glow": 2.2s,
+  "ecg": 9s, // one heartbeat tile scrolling past
+  "drift": 12s, // floating background orbs
+  "ambient": 18s, // brand gradient shift, slow orbs
 );
 
 $easings: (
   "standard": ease,
   "spring": cubic-bezier(0.34, 1.56, 0.64, 1),
+  "entrance": cubic-bezier(0.22, 0.68, 0.27, 1),
+  "pop": cubic-bezier(0.2, 0.8, 0.2, 1),
+  "in-out": ease-in-out,
+  "out": ease-out,
+  "linear": linear,
 );
 
 $z-indexes: (

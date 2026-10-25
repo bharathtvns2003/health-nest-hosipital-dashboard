@@ -20,6 +20,7 @@ src/
   app/<module>/(workspace)/<page>/page.tsx  route only: renders the feature, nothing else
   app/<module>/(auth)/…                 module pages without the frame (sign-in, welcome)
   app/api/<module>/<resource>/route.ts  mock API handlers (until the backend exists)
+  app/api/<module>/_mocks/              mock data shared by several mock routes (private folder, not a route)
   features/<module>/<feature>/
     <Feature>.tsx                       page UI ("use client" if it uses the hook)
     <Feature>.module.scss               page styles
@@ -53,18 +54,63 @@ Example: `/doctor/schedule` → `app/doctor/(workspace)/schedule/page.tsx` → `
 9. **No inline styles.** Never use `style={…}` in `.tsx`. The one allowed exception: a single CSS custom property for a value only known at runtime, e.g. `style={{ "--bar-height": `${h}%` }}`, consumed in SCSS.
 10. **SCSS uses tokens only.** Every file starts with `@use "abstracts" as *;`. Use `$color-*` variables, `spacing()`, `font-size()`, `font-weight()`, `line-height()`, `letter-spacing()`, `radius()`, `shadow()`, `duration()`, `easing()`, `z()`, `alpha()`, layout variables (`$border-width`, `$content-max-width`, `$aside-width`, `$breakpoints` via `respond-to()`) and mixins (`panel`, `brand-gradient`, `button-*`, …). No raw hex, px or rem values; if a token is missing, add it to `styles/abstracts` first.
 11. **Shared logic goes in `utils/`.** Anything used by more than one feature (date formatting, initials, API client, store helpers) belongs in `utils/<topic>.utils.ts`, not in a feature.
-12. **State management is Redux + redux-saga, defined in the feature.** Build actions/reducers/sagas with `createAction`, `createAsyncActions`, `createReducer`, `createApiSaga` from `@/utils/store.utils`, call the API through `apiClient` from `@/utils/api.utils`, then register the reducer in `src/store/reducers/index.ts` and fork the saga in `src/store/sagas/index.ts`. Action types are namespaced `<module>/<feature>/<action>`.
-13. **Mock data lives in route handlers** under `app/api/<module>/…`, never in config or the feature. The feature calls the real endpoint path, so switching to the backend only means setting `NEXT_PUBLIC_API_BASE_URL`.
+12. **State and API calls follow "API integration and state" below.** No exceptions: that section is the contract for every feature.
+13. **Mock data lives in route handlers** under `app/api/<module>/…`, never in config or the feature. Data used by several routes goes in `app/api/<module>/_mocks/`. The feature calls the real endpoint path, so switching to the backend only means setting `NEXT_PUBLIC_API_BASE_URL`.
 14. **Module layout and header.** `app/doctor/(workspace)/layout.tsx` renders `DoctorLayout` (sidebar, profile, `data-module="doctor"` theme) once for every workspace page; never wrap a page in it yourself. Each page renders `<DoctorHeader title={…} />` (`@/components/doctor/DoctorHeader/DoctorHeader`) as its first element; pass extra header content as children. The active nav item comes from the URL: add the page's route to `DOCTOR_ROUTES` and to the matching nav item's `activeOn` in `config/doctor/shell.config.ts`. Pages that must not show the sidebar go in `app/doctor/(auth)/`. Other modules follow the same pattern with their own `<Module>Layout` / `<Module>Header`.
+15. **Pages without the sidebar** live in `app/doctor/(auth)/` (landing, sign-in, welcome); its layout renders `DoctorAuthLayout`, which only sets the theme. Brand pages paint their background with `BrandBackdrop` and show `BrandLogo` (`components/doctor/`); brand text is `DOCTOR_BRAND` in `config/doctor/common.config.ts`. Entrance animations use the `rise` mixin (add `@include rise-keyframes;` at the top of the module).
+16. **The signed-in doctor** comes from `useDoctorProfile()` in `features/doctor/profile/profile.logic.ts` (sidebar `ProfileCard`, welcome, prescription pad). Sign-in saves it with `saveProfile`. Never hardcode the doctor's name or details.
+17. **Shared hooks** go in `src/hooks/<topic>.hooks.ts` (e.g. `useElapsedSeconds` in `time.hooks.ts`). Hooks must not read `Date.now()` or `new Date()` while rendering (cacheComponents prerender fails); read the clock in effects or timers.
+18. **Pages with an id in the URL** (`app/<module>/(workspace)/<page>/[id]/page.tsx`): with `cacheComponents` on, params are runtime data, so the page reads them inside `<Suspense>` and passes the id down: `<Suspense>{params.then(({ id }) => <Feature id={id} />)}</Suspense>`. Build links with `joinPath(DOCTOR_ROUTES.<page>, id)` from `@/utils/path.utils`. Any client component calling `usePathname()`/`useParams()` above such a page must sit inside `<Suspense>` too (see `DoctorNav`).
+19. **Text with values goes through templates.** Config holds `"Consultation · {name}"`; the logic file fills it with `fillTemplate` from `@/utils/string.utils`. Never build user-facing sentences by concatenating literals in code.
+20. **Show friendly errors.** API failures surface as a config message (`labels.loadError`, `labels.saveError`), never the raw `ApiError` text.
+
+## API integration and state
+
+All server data flows one way, and every step has one owner:
+
+```
+UI (.tsx) ──callback──> use<Feature>() ──dispatch(action)──> saga ──apiClient──> API
+   ^                                                            │
+   └──── use<Feature>() <── useAppSelector <── reducer <── success / failure action
+```
+
+1. **Talk to the API only through actions.** UI and hooks never call `apiClient`, `fetch`, or any HTTP library. To load or save, the hook dispatches a request action (`fetchX.request(id)`, `saveX.request(body)`); a saga makes the call and dispatches the result. No fetching in `useEffect` bodies, event handlers or Server Components.
+2. **`apiClient` (`@/utils/api.utils`) is the only HTTP client**, and only sagas call it. Paths come from `DOCTOR_ENDPOINTS` (+ `joinPath` for ids), never string literals.
+3. **Actions come only from the generators** in `@/utils/store.utils`:
+   - `createAsyncActions<Request, Response>("<module>/<feature>/<verb>")` for anything that hits the API. It gives `request` / `success` / `failure`.
+   - `createAction<Payload>("<module>/<feature>/<verb>")` for local changes (`setFilter`, `addMedicine`, `resetSignIn`).
+   - Never write `{ type: "…" }` objects, action-type string constants, or hand-rolled action creators. Use verbs for names (`fetch`, `save`, `complete`, `set…`, `add…`, `remove…`, `reset`).
+4. **Reducers come only from the generators**: `createAsyncReducer(actions, initialData)` for plain "load some data" state, `createReducer(initialState, (on) => [...])` for anything else. No `switch (action.type)`. Handlers are pure: return a new object, never mutate, never read the clock, random numbers or storage. Put such values in the payload instead (`startConsultation(Date.now())`, `addMedicine(crypto.randomUUID())`).
+5. **Sagas use `createApiSaga`.** Write `takeLatest(actions.request.type, createApiSaga(actions, (payload) => apiClient.…))`. Don't hand-write `try/catch` + `call` + `put`; if a flow truly needs more, extend `store.utils` so every feature gets it. Use `takeLatest` unless there is a reason not to, and comment the reason.
+6. **Async state has one shape**: `{ data, status: "idle" | "loading" | "succeeded" | "failed", error }` (`createAsyncState`). A feature with several calls keeps a `…Status` field per call (see `profile.logic.ts`). The hook turns it into `isLoading`, `isSaving` and a config error message. Components never see `status` strings or raw errors.
+7. **Store access lives in the feature's hook.** Only `.logic.ts` hooks use `useAppDispatch` / `useAppSelector` (from `@/hooks/store.hooks`, never the plain react-redux ones). Select the feature's own slice. To use another feature's data or actions, call a hook that feature exports (`useDoctorProfile()`, `useProfileSave()`), not its slice or action creators.
+8. **Redux holds server data and cross-page state only.** Draft form fields, the open tab and a selected row stay in `useState` inside the hook. Anything computable from state (titles, filtered rows, chart bars) is computed with pure functions + `useMemo`, never stored.
+9. **Guard data by id.** Slices are shared across visits, so a page with an id ignores data left from another id while the new one loads (`data?.patient.id === patientId ? data : null`).
+10. **The logic file owns the API contract.** Request and response types live in `<feature>.logic.ts`. The mock route handler `import type`s them, so both sides break together when the shape changes. API dates are ISO strings (`"YYYY-MM-DD"` or full ISO), formatted only through `@/utils/date.utils`.
+11. **Mock handlers behave like a real API.** Validate input and return real status codes (`400` bad input, `404` unknown id, `201` created). Keep shared in-memory data in `_mocks/` on `globalThis`, and call `await connection()` before reading it in a GET.
+12. **Side effects after a call** (navigate, toast) happen in the hook, reacting to the status: e.g. `if (submitted && saveStatus === "succeeded") router.push(…)`. Sagas don't navigate.
+13. **Registering is part of the change.** Add the reducer to `src/store/reducers/index.ts` and fork the saga in `src/store/sagas/index.ts` in the same change that creates them.
+
+## Clean code
+
+1. **TypeScript is strict and honest.** No `any`, no `@ts-ignore`, no non-null `!` to silence errors. Use `as` only where TypeScript can't know the type (CSS custom properties, JSON request bodies, `Object.keys` / `Object.fromEntries`, DOM event targets, the `store.utils` generators), never to hide a real mismatch. Derive union types from config arrays (`(typeof SLOT_STATUSES)[number]`) instead of retyping them.
+2. **Names say what things are.** Components and types are `PascalCase`, hooks `use…`, booleans `is…` / `has…` / `can…`, handlers returned by hooks `on…` (`onSave`, `onFilterChange`). View-ready types end in `View` / `Row` / `Bar` and are built by `to…()` functions.
+3. **Pure functions do the work.** Turning API data into what the UI shows (`toQueueRow`, `toBpChart`) is an exported pure function in the logic file, unit-testable without React. Hooks wire state to those functions; they don't hide logic inline.
+4. **Imports go one way**: `app → features → components → config / utils / hooks`. Use the `@/` alias for anything outside the current feature. A feature imports another feature only through its `index.ts` (UI) or its exported hooks and types in `.logic.ts`, never its components. Shared components never import a feature's store logic; `DoctorLayout` rendering `ProfileCard` is the one sanctioned case.
+5. **Effects synchronise, they don't compute.** Use `useEffect` to dispatch a request, start or clear a timer, or navigate. Don't call `setState` synchronously inside one (lint enforces this), and never read `Date.now()` / `new Date()` while rendering.
+6. **Accessible by default.** Actions are `<button type="button">`, navigation is `<Link>`. Icon-only buttons need `aria-label`; decorative icons and visuals get `aria-hidden`. Charts need a text alternative (`aria-label` per bar or reading). Every animation stops under `prefers-reduced-motion: reduce`.
+7. **No leftovers.** No `console.log`, commented-out code, unused exports, or TODOs without an owner. Delete code instead of disabling it. Comments explain *why*, not *what*.
+8. **Small files.** A component that passes ~200 lines or renders two unrelated things gets split into subparts (`components/<Name>/`).
+9. **Done means green.** `npx tsc --noEmit`, `npx eslint src` and `npx next build` all pass. The build catches prerender errors the other two miss.
 
 ## Adding a page (checklist)
 
 1. `config/<module>/<feature>.config.ts`: labels and settings; add endpoints to `config/<module>/endpoints.config.ts`.
 2. `app/api/<module>/<resource>/route.ts`: mock handlers.
-3. `features/<module>/<feature>/<feature>.logic.ts`: types, actions, reducer, saga, hook. Register the reducer and saga in `src/store`.
+3. `features/<module>/<feature>/<feature>.logic.ts`: API types, pure `to…()` functions, actions (`createAsyncActions` / `createAction`), reducer (`createAsyncReducer` / `createReducer`), saga (`createApiSaga`), and the `use<Feature>()` hook. Register the reducer and saga in `src/store`.
 4. `features/<module>/<feature>/<Feature>.tsx` + `.module.scss` + `index.ts`, with subparts in `components/<Name>/`.
 5. `app/<module>/(workspace)/<feature>/page.tsx` renders `<Feature />`; the feature starts with `<ModuleHeader title=… />`. Add the route to the module's routes config and a nav entry (or an `activeOn` path) in its shell config.
-6. Check: `npx tsc --noEmit` and `npx eslint src` pass; `grep -rn "style={" src` finds nothing new; no literals left in `.tsx`.
+6. Check: `npx tsc --noEmit`, `npx eslint src` and `npx next build` pass; `grep -rn "style={" src` finds nothing new; no literals left in `.tsx`; `grep -rnE "apiClient|fetch\(" src/features` only hits saga code.
 
 ## Not yet migrated
 

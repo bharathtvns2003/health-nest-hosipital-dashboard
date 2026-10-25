@@ -1,0 +1,48 @@
+@use "abstracts" as *;
+
+.figure {
+  text-align: center;
+}
+
+// --percent (0–100) is set by the component.
+.ring {
+  --fill: #{$color-primary};
+  display: grid;
+  place-items: center;
+  width: spacing(28);
+  height: spacing(28);
+  margin: 0 auto;
+  border-radius: radius(round);
+  background: conic-gradient(
+    var(--fill) calc(var(--percent) * 1%),
+    $color-bg-surface-muted 0
+  );
+}
+
+.teal {
+  --fill: #{$color-secondary};
+}
+
+.hole {
+  display: grid;
+  place-items: center;
+  width: spacing(20);
+  height: spacing(20);
+  border-radius: radius(round);
+  background: $color-bg-surface;
+  font-size: font-size("2xl");
+  font-weight: font-weight(extrabold);
+  color: $color-text-primary;
+}
+
+.label {
+  margin-top: spacing(3);
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.rest {
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}

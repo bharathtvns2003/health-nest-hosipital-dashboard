@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { IconChevron, IconSpark } from "@/components/icons";
 import { DASHBOARD_CONFIG } from "@/config/doctor/dashboard.config";
-import { DOCTOR_ROUTES } from "@/config/doctor/routes.config";
 import type { UpNextView } from "../../dashboard.logic";
-import { Avatar } from "../Avatar/Avatar";
+import { Avatar } from "@/components/doctor/Avatar/Avatar";
 import styles from "./UpNextCard.module.scss";
 
 export function UpNextCard({ upNext }: { upNext: UpNextView | null }) {
@@ -19,7 +18,7 @@ export function UpNextCard({ upNext }: { upNext: UpNextView | null }) {
       {upNext ? (
         <>
           <div className={styles.patient}>
-            <Avatar avatar={upNext.avatar} />
+            <Avatar name={upNext.name} seed={upNext.patientId} />
             <div>
               <div className={styles.name}>
                 {upNext.name}
@@ -37,7 +36,7 @@ export function UpNextCard({ upNext }: { upNext: UpNextView | null }) {
             <IconSpark className={styles.insightIcon} />
             <span>{labels.mitraSummary}</span>
           </div>
-          <Link href={DOCTOR_ROUTES.summary} className={styles.button}>
+          <Link href={upNext.summaryHref} className={styles.button}>
             {labels.openSummary} <IconChevron className={styles.buttonIcon} />
           </Link>
         </>

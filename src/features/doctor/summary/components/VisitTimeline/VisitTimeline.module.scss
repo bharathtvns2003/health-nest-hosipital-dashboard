@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+.timeline {
+  margin-left: spacing(1);
+  border-left: $border-width-thick solid $color-border-primary;
+}
+
+.item {
+  position: relative;
+  padding: 0 0 spacing(6) spacing(6);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+// Centred on the rail: half the dot plus half the rail, pulled left.
+.dot {
+  position: absolute;
+  top: spacing(1.5);
+  left: calc(-1 * (spacing(1.5) + $border-width-thick / 2));
+  width: spacing(3);
+  height: spacing(3);
+  border: $border-width-thick solid $color-bg-surface;
+  border-radius: radius(round);
+  background: $color-secondary;
+}
+
+.date {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.source {
+  font-size: font-size(base);
+  font-weight: font-weight(medium);
+  color: $color-primary;
+}
+
+.note {
+  margin-top: spacing(1);
+  font-size: font-size(md);
+  line-height: line-height(normal);
+  color: $color-text-secondary;
+}
