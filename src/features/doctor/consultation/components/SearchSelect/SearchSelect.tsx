@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { IconChevron } from "@/components/icons";
 import { CONSULTATION_CONFIG } from "@/config/doctor/consultation.config";
+import { useListbox } from "@/hooks/listbox.hooks";
 import { filterByQuery } from "@/utils/string.utils";
 import styles from "./SearchSelect.module.scss";
 
@@ -19,7 +20,11 @@ type SearchSelectProps = {
   clearOnSelect?: boolean;
 };
 
-/** Dropdown with optional search and free-text entry. */
+/**
+ * Dropdown with optional search and free-text entry. Works from the keyboard: ↓ opens it,
+ * ↑ ↓ move, Enter picks, Escape closes. With search on, typing filters and focus stays in
+ * the search box; without it, the trigger itself is the combobox.
+ */
 export function SearchSelect({
   value,
   onChange,
@@ -33,7 +38,37 @@ export function SearchSelect({
   const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const { select } = CONSULTATION_CONFIG;
+
+  const filtered = filterByQuery(options, query);
+  const typed = query.trim();
+  const showCustom = Boolean(allowCustom && typed && !options.some((o) => o.toLowerCase() === typed.toLowerCase()));
+  // The "Add …" entry is the first option, so the keyboard reaches it like any other.
+  const items = showCustom ? [typed, ...filtered] : filtered;
+  const shown = clearOnSelect ? "" : value;
+
+  function close() {
+    setOpen(false);
+    setQuery("");
+  }
+
+  function pick(option: string) {
+    onChange(option);
+    close();
+    triggerRef.current?.focus();
+  }
+
+  const list = useListbox({
+    count: items.length,
+    isOpen: open,
+    onOpen: () => setOpen(true),
+    onPick: (index) => pick(items[index]),
+    onClose: () => {
+      close();
+      triggerRef.current?.focus();
+    },
+  });
 
   // Close on outside click; focus the search box when opening.
   useEffect(() => {
@@ -48,33 +83,31 @@ export function SearchSelect({
     return () => document.removeEventListener("mousedown", onPointerDown);
   }, [open, searchable]);
 
-  function close() {
-    setOpen(false);
-    setQuery("");
-  }
-
-  function pick(option: string) {
-    onChange(option);
-    close();
-  }
-
-  const filtered = filterByQuery(options, query);
-  const typed = query.trim();
-  const showCustom =
-    allowCustom && typed && !options.some((o) => o.toLowerCase() === typed.toLowerCase());
-  const shown = clearOnSelect ? "" : value;
+  const triggerKeys = searchable
+    ? {
+        "aria-haspopup": "listbox" as const,
+        "aria-expanded": open,
+        onKeyDown: (e: React.KeyboardEvent) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            setOpen(true);
+          }
+        },
+      }
+    : list.inputProps;
 
   return (
     <div ref={rootRef} className={styles.root}>
       <button
+        ref={triggerRef}
         type="button"
-        aria-expanded={open}
+        {...triggerKeys}
+        aria-label={placeholder}
         onClick={() => (open ? close() : setOpen(true))}
-        onKeyDown={(e) => e.key === "Escape" && close()}
         className={styles.trigger}
       >
         <span className={shown ? styles.value : styles.placeholder}>{shown || placeholder}</span>
-        <IconChevron className={`${styles.chevron} ${open ? styles.chevronOpen : ""}`} />
+        <IconChevron className={`${styles.chevron} ${open ? styles.chevronOpen : ""}`} aria-hidden />
       </button>
 
       {open && (
@@ -83,41 +116,40 @@ export function SearchSelect({
             <div className={styles.searchWrap}>
               <input
                 ref={searchRef}
+                {...list.inputProps}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") close();
-                  if (e.key === "Enter" && (filtered[0] ?? (showCustom && typed))) {
-                    e.preventDefault();
-                    pick(filtered[0] ?? typed);
-                  }
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  list.resetHighlight();
                 }}
                 placeholder={select.search}
+                aria-label={select.search}
                 className={styles.search}
               />
             </div>
           )}
-          <div className={styles.options} role="listbox">
-            {showCustom && (
-              <button type="button" onClick={() => pick(typed)} className={styles.custom}>
-                <strong>{select.add}</strong> “{typed}”
-              </button>
-            )}
-            {filtered.map((option) => (
-              <button
-                key={option}
-                type="button"
-                role="option"
-                aria-selected={option === shown}
-                onClick={() => pick(option)}
-                className={`${styles.option} ${option === shown ? styles.selected : ""}`}
-              >
-                {option}
-              </button>
-            ))}
-            {filtered.length === 0 && !showCustom && (
-              <div className={styles.empty}>{select.noMatches}</div>
-            )}
+          <div {...list.listProps} aria-label={placeholder} className={styles.options}>
+            {items.map((option, i) => {
+              const isCustom = showCustom && i === 0;
+              return (
+                <div
+                  key={isCustom ? `custom-${option}` : option}
+                  {...list.optionProps(i)}
+                  className={`${isCustom ? styles.custom : styles.option} ${option === shown ? styles.selected : ""} ${
+                    list.isActive(i) ? styles.active : ""
+                  }`}
+                >
+                  {isCustom ? (
+                    <>
+                      <strong>{select.add}</strong> “{option}”
+                    </>
+                  ) : (
+                    option
+                  )}
+                </div>
+              );
+            })}
+            {items.length === 0 && <div className={styles.empty}>{select.noMatches}</div>}
           </div>
         </div>
       )}

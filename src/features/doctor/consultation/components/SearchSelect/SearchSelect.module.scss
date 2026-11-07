@@ -94,10 +94,11 @@
   color: $color-text-label;
   cursor: pointer;
   transition: background duration(fast);
+}
 
-  &:hover {
-    background: $color-primary-subtle;
-  }
+// The highlighted option (mouse or arrow keys).
+.active {
+  background: $color-primary-subtle;
 }
 
 .selected {
