@@ -7,14 +7,18 @@
   z-index: z(toast);
   opacity: 0;
   transform: translate(-50%, spacing(4));
+  visibility: hidden;
   pointer-events: none;
   transition:
     opacity duration(slow) easing(standard),
-    transform duration(slow) easing(standard);
+    transform duration(slow) easing(standard),
+    visibility 0s linear duration(slow);
 }
 
 .visible {
+  visibility: visible;
   opacity: 1;
+  transition-delay: 0s;
   transform: translate(-50%, 0);
 }
 

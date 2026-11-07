@@ -1,0 +1,17 @@
+@use "abstracts" as *;
+
+.note {
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}
+
+.error {
+  margin-top: spacing(3);
+}
+
+.submit {
+  @include button-brand;
+  width: 100%;
+  margin-top: spacing(4);
+  padding: spacing(3);
+}

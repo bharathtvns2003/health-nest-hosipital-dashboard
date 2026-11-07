@@ -1,0 +1,57 @@
+@use "abstracts" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(5);
+  margin-top: spacing(5);
+
+  @include respond-to(xl) {
+    grid-template-columns: minmax(0, 1fr) $aside-width-lg;
+    align-items: start;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(5);
+  min-width: 0;
+}
+
+.aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: spacing(2);
+}
+
+.outline {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1.5);
+  padding: spacing(2) spacing(4);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(pill);
+  background: $color-bg-surface;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-subtle;
+  }
+}
+
+.buttonIcon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}
+
+.empty {
+  font-size: font-size(md);
+  color: $color-text-muted;
+}

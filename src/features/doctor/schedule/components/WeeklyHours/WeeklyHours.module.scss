@@ -1,0 +1,117 @@
+@use "abstracts" as *;
+
+.panel {
+  @include panel;
+}
+
+.title {
+  font-size: font-size(xl);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.subtitle {
+  font-size: font-size(base);
+  color: $color-text-tertiary;
+}
+
+.days {
+  margin-top: spacing(4);
+}
+
+.day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: spacing(4);
+  padding: spacing(4) 0;
+  border-top: $border-width solid $color-border-primary;
+}
+
+.dayName {
+  width: spacing(36);
+}
+
+.name {
+  margin-bottom: spacing(1);
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+}
+
+.shifts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: spacing(2);
+}
+
+.shift {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+}
+
+.time {
+  @include input;
+  width: spacing(32);
+}
+
+.to {
+  font-size: font-size(md);
+  color: $color-text-muted;
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: spacing(9);
+  height: spacing(9);
+  border: 0;
+  border-radius: radius(md);
+  background: transparent;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-danger-soft;
+    color: $color-danger;
+  }
+}
+
+.icon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1);
+  align-self: flex-start;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-primary-hover;
+  cursor: pointer;
+}
+
+.error {
+  font-size: font-size(sm);
+  font-weight: font-weight(medium);
+  color: $color-danger;
+}
+
+.note {
+  margin-top: spacing(2);
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}
+
+.save {
+  @include button-brand;
+  margin-top: spacing(4);
+  padding: spacing(3) spacing(8);
+}

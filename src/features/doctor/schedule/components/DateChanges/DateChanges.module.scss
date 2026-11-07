@@ -1,0 +1,144 @@
+@use "abstracts" as *;
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(5);
+
+  @include respond-to(lg) {
+    grid-template-columns: minmax(0, 1fr) $aside-width-wide;
+    align-items: start;
+  }
+}
+
+.panel {
+  @include panel;
+}
+
+.title {
+  font-size: font-size(xl);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.subtitle {
+  margin-bottom: spacing(3);
+  font-size: font-size(base);
+  color: $color-text-tertiary;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  padding: spacing(3) 0;
+  border-top: $border-width solid $color-border-primary;
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+
+.tile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: spacing(10);
+  height: spacing(10);
+  border-radius: radius(xl);
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+.icon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+}
+
+.reason {
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  width: spacing(9);
+  height: spacing(9);
+  border: 0;
+  border-radius: radius(md);
+  background: transparent;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-danger-soft;
+    color: $color-danger;
+  }
+}
+
+.empty {
+  padding: spacing(6) spacing(4);
+  border: $border-width dashed $color-border-primary;
+  border-radius: radius(xl);
+  font-size: font-size(md);
+  text-align: center;
+  color: $color-text-muted;
+}
+
+.note {
+  margin-top: spacing(3);
+  font-size: font-size(sm);
+  color: $color-text-muted;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(3);
+  margin-top: spacing(3);
+}
+
+.field {
+  display: block;
+}
+
+.fieldLabel {
+  @include eyebrow;
+  display: block;
+  margin-bottom: spacing(1.5);
+  color: $color-text-muted;
+}
+
+.input {
+  @include input;
+}
+
+.times {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing(2);
+}
+
+.save {
+  @include button-brand;
+  padding: spacing(3);
+}

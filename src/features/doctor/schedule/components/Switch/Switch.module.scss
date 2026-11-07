@@ -1,0 +1,43 @@
+@use "abstracts" as *;
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-secondary;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  width: spacing(9);
+  height: spacing(5);
+  border-radius: radius(pill);
+  background: $color-border-strong;
+  transition: background duration(base);
+}
+
+.on {
+  background: $color-secondary;
+}
+
+.knob {
+  position: absolute;
+  top: spacing(0.5);
+  left: spacing(0.5);
+  width: spacing(4);
+  height: spacing(4);
+  border-radius: radius(round);
+  background: $color-bg-surface;
+  box-shadow: shadow(sm);
+  transition: transform duration(base);
+
+  .on & {
+    transform: translateX(spacing(4));
+  }
+}

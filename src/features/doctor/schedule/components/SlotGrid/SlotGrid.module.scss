@@ -9,9 +9,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: spacing(3);
-  margin-bottom: spacing(4);
+  margin-bottom: spacing(2);
 }
 
 .title {
@@ -29,50 +28,58 @@
   color: $color-primary;
 }
 
-// ---- Working-day switch ----------------------------------------------------
+// ---- Date navigation -------------------------------------------------------
 
-.switchButton {
+.nav {
+  display: grid;
+  place-items: center;
+  width: spacing(9);
+  height: spacing(9);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(round);
+  background: $color-bg-surface;
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-subtle;
+  }
+}
+
+.navIcon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.tools {
   display: flex;
   align-items: center;
   gap: spacing(2);
-  border: 0;
+  margin-left: auto;
+}
+
+.dateInput {
+  @include input;
+  width: auto;
+}
+
+.today {
+  padding: spacing(2) spacing(4);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(pill);
   background: transparent;
-  font-size: font-size(md);
-  font-weight: font-weight(semibold);
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
   color: $color-text-secondary;
   cursor: pointer;
 }
 
-.track {
-  position: relative;
-  width: spacing(11);
-  height: spacing(6);
-  border-radius: radius(pill);
-  background: $color-border-strong;
-  transition: background duration(base);
+.slotLength {
+  margin-bottom: spacing(4);
+  font-size: font-size(sm);
+  color: $color-text-muted;
 }
-
-.trackOn {
-  background: $color-secondary;
-}
-
-.knob {
-  position: absolute;
-  top: spacing(0.5);
-  left: spacing(0.5);
-  width: spacing(5);
-  height: spacing(5);
-  border-radius: radius(round);
-  background: $color-bg-surface;
-  box-shadow: shadow(sm);
-  transition: transform duration(base) easing(standard);
-
-  .trackOn & {
-    transform: translateX(spacing(5));
-  }
-}
-
-// ---- Slots -----------------------------------------------------------------
 
 .grid {
   display: grid;
@@ -98,7 +105,7 @@
   transition: background duration(base);
 }
 
-.available {
+.AVAILABLE {
   border-color: alpha($color-primary, 25%);
   background: $color-primary-soft;
   color: $color-primary-hover;
@@ -108,21 +115,37 @@
   }
 }
 
-.booked {
+.BOOKED {
   border-color: alpha($color-warning, 25%);
   background: $color-warning-soft;
   color: $color-warning;
   cursor: not-allowed;
 }
 
-.blocked {
+.BLOCKED {
   border-color: $color-border-primary;
   background: $color-bg-surface-muted;
   color: $color-text-muted;
   text-decoration: line-through;
 }
 
+.elapsed {
+  opacity: $opacity-disabled;
+  cursor: default;
+
+  &:hover {
+    background: inherit;
+  }
+}
+
+.selected {
+  border-color: $color-primary-strong;
+  background: $color-primary-strong;
+  color: $color-on-primary;
+}
+
 .slotStatus {
+  @include truncate;
   margin-top: spacing(0.5);
   font-size: font-size("2xs");
   font-weight: font-weight(medium);

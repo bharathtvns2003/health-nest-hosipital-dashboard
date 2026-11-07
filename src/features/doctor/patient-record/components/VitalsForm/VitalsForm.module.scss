@@ -1,0 +1,43 @@
+@use "abstracts" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(4);
+}
+
+.note {
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing(3);
+}
+
+.field {
+  display: block;
+}
+
+.label {
+  @include eyebrow;
+  display: block;
+  margin-bottom: spacing(1.5);
+  color: $color-text-muted;
+}
+
+.input {
+  @include input;
+}
+
+.submit {
+  @include button-brand;
+  padding: spacing(3);
+}
+
+.unit {
+  text-transform: none;
+  color: $color-text-disabled;
+}

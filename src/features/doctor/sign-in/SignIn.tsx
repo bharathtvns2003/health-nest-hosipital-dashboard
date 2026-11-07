@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
 import { BrandBackdrop } from "@/components/doctor/BrandBackdrop/BrandBackdrop";
 import { BrandLogo } from "@/components/doctor/BrandLogo/BrandLogo";
-import { IconCheck, IconChevron } from "@/components/icons";
+import { IconCheck } from "@/components/icons";
 import { DOCTOR_BRAND } from "@/config/doctor/common.config";
 import { SIGN_IN_CONFIG } from "@/config/doctor/sign-in.config";
 import { fillTemplate } from "@/utils/string.utils";
 import { OtpInput } from "./components/OtpInput/OtpInput";
-import { useSignIn } from "./sign-in.logic";
+import { useSignIn } from "./sign-in.hooks";
 import styles from "./SignIn.module.scss";
 
 export function SignIn() {
@@ -51,23 +52,12 @@ export function SignIn() {
           <p className={styles.subtitle}>{labels.subtitle}</p>
 
           <div className={styles.fields}>
-            <label className={styles.field}>
-              <span className={styles.label}>{labels.name}</span>
-              <input
-                className={styles.input}
-                value={s.name}
-                onChange={(e) => s.onNameChange(e.target.value)}
-                placeholder={labels.namePlaceholder}
-                autoComplete="name"
-              />
-            </label>
-
             <div className={styles.field}>
               <label htmlFor="sign-in-phone" className={styles.label}>
                 {labels.phone}
               </label>
               <div className={styles.phoneRow}>
-                <div className={`${styles.phone} ${s.verified ? styles.phoneVerified : ""}`}>
+                <div className={styles.phone}>
                   <span className={styles.prefix}>{labels.phonePrefix}</span>
                   <input
                     id="sign-in-phone"
@@ -77,25 +67,15 @@ export function SignIn() {
                     placeholder={labels.phonePlaceholder}
                     inputMode="numeric"
                     autoComplete="tel-national"
-                    disabled={s.verified}
+                    disabled={s.otpSent}
                   />
-                  {s.verified && (
-                    <span className={styles.verifiedBadge} title={labels.verified}>
-                      <IconCheck className={styles.verifiedIcon} />
-                    </span>
-                  )}
                 </div>
-                {s.verified ? (
+                {s.otpSent ? (
                   <button type="button" onClick={s.onChangeNumber} className={styles.outline}>
                     {labels.change}
                   </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={s.onSendOtp}
-                    disabled={!s.canSend}
-                    className={styles.send}
-                  >
+                  <button type="button" onClick={s.onSendOtp} disabled={!s.canSend} className={styles.send}>
                     {s.sendLabel}
                   </button>
                 )}
@@ -105,64 +85,29 @@ export function SignIn() {
             {s.otpSent && (
               <div className={styles.otp}>
                 <p className={styles.otpPrompt}>{s.otpPrompt}</p>
-                <OtpInput
-                  value={s.code}
-                  onChange={s.onCodeChange}
-                  length={s.otpLength}
-                  disabled={s.isVerifying}
-                />
+                <OtpInput value={s.code} onChange={s.onCodeChange} length={s.otpLength} disabled={s.isVerifying} />
                 <div className={styles.otpFooter}>
-                  <span className={styles.hint}>{s.otpHint}</span>
-                  <button
-                    type="button"
-                    onClick={s.onVerify}
-                    disabled={!s.canVerify}
-                    className={styles.verify}
-                  >
+                  <button type="button" onClick={s.onSendOtp} disabled={s.isSending} className={styles.resend}>
+                    {s.sendLabel}
+                  </button>
+                  <button type="button" onClick={s.onVerify} disabled={!s.canVerify} className={styles.verify}>
                     {s.isVerifying ? labels.verifying : labels.verifyCode}
+                    <IconCheck className={styles.verifyIcon} />
                   </button>
                 </div>
+                {s.otpHint && <p className={styles.hint}>{s.otpHint}</p>}
               </div>
             )}
 
-            {s.verified && (
-              <label className={`${styles.field} ${styles.reveal}`}>
-                <span className={styles.label}>{labels.specialty}</span>
-                <span className={styles.selectWrap}>
-                  <select
-                    className={`${styles.input} ${styles.select} ${s.specialty ? "" : styles.placeholder}`}
-                    value={s.specialty}
-                    onChange={(e) => s.onSpecialtyChange(e.target.value)}
-                  >
-                    <option value="" disabled>
-                      {labels.specialtyPlaceholder}
-                    </option>
-                    {s.specialties.map((specialty) => (
-                      <option key={specialty} value={specialty}>
-                        {specialty}
-                      </option>
-                    ))}
-                  </select>
-                  <IconChevron className={styles.selectIcon} />
-                </span>
-              </label>
-            )}
-
-            {s.error && (
-              <p className={styles.error} role="alert">
-                {s.error}
+            {s.slowNotice && (
+              <p className={styles.hint} role="status">
+                {s.slowNotice}
               </p>
             )}
+            <ErrorMessage message={s.error} />
 
-            <button
-              type="button"
-              onClick={s.onContinue}
-              disabled={!s.canContinue}
-              className={styles.continue}
-            >
-              {s.isSaving ? labels.saving : labels.continue}
-              <IconChevron className={styles.continueIcon} />
-            </button>
+            {/* Firebase phone auth mounts its invisible reCAPTCHA here. */}
+            <div id={SIGN_IN_CONFIG.recaptchaContainerId} />
           </div>
 
           <p className={styles.back}>

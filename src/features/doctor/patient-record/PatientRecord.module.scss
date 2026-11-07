@@ -1,0 +1,20 @@
+@use "abstracts" as *;
+
+.page {
+  max-width: $content-max-width-wide;
+  margin: 0 auto;
+  padding-top: spacing(1);
+}
+
+.notice {
+  margin-bottom: spacing(4);
+}
+
+.message {
+  margin-top: spacing(6);
+  color: $color-text-tertiary;
+}
+
+.error {
+  margin-top: spacing(6);
+}

@@ -1,0 +1,89 @@
+@use "abstracts" as *;
+
+.panel {
+  @include panel;
+}
+
+.title {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  letter-spacing: letter-spacing(caps);
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.range {
+  margin-top: spacing(2);
+  font-size: font-size(md);
+  color: $color-text-secondary;
+}
+
+.field {
+  display: block;
+  margin-top: spacing(3);
+}
+
+.label {
+  @include eyebrow;
+  display: block;
+  margin-bottom: spacing(1.5);
+  color: $color-text-muted;
+}
+
+.input {
+  @include input;
+}
+
+.actions {
+  display: flex;
+  gap: spacing(2);
+  margin-top: spacing(3);
+}
+
+.outline {
+  padding: spacing(2) spacing(4);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(pill);
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-text-secondary;
+  cursor: pointer;
+}
+
+.primary {
+  @include button-brand;
+  flex: 1;
+  padding: spacing(2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+  margin-top: spacing(3);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-label;
+}
+
+.link {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-primary-hover;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: $opacity-disabled;
+  }
+}

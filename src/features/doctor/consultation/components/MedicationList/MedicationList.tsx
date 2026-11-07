@@ -1,27 +1,41 @@
-import { IconTrash } from "@/components/icons";
 import { CONSULTATION_CONFIG } from "@/config/doctor/consultation.config";
-import type { Medicine, MedicineField } from "../../consultation.logic";
-import { SearchSelect } from "../SearchSelect/SearchSelect";
+import type { MedicineDraft, MedicineMaster, MedicineOption, MedicineRowView } from "../../consultation.types";
+import { MedicineRow } from "../MedicineRow/MedicineRow";
 import styles from "./MedicationList.module.scss";
 
 type MedicationListProps = {
-  medicines: Medicine[];
-  drugNames: readonly string[];
-  strengthOptions: (drugName: string) => readonly string[];
-  onEdit: (id: string, field: MedicineField, value: string) => void;
-  onRemove: (id: string) => void;
+  medicines: MedicineRowView[];
+  draft: MedicineDraft | null;
+  draftWarning: string | null;
+  /** "Repeat your last prescription", offered while the pad is empty. */
+  repeat: { label: string; onRepeat: () => void } | null;
+  /** Medicines a repeat couldn't copy. */
+  repeatNote: string | null;
+  draftStrengths: readonly string[];
+  draftSubmit: { label: string; disabled: boolean };
+  handwritten: boolean;
+  disabled: boolean;
+  strengthsOf: (consultMedicineId: string) => readonly string[];
+  optionsFor: (row: string) => MedicineOption[];
+  noteFor: (row: string) => string | null;
+  onQuery: (row: string, value: string) => void;
+  onCloseSearch: () => void;
+  onEdit: (consultMedicineId: string, patch: Partial<MedicineDraft>, commit: boolean) => void;
+  onPick: (consultMedicineId: string, name: string, master: MedicineMaster | null) => void;
+  onRemove: (consultMedicineId: string) => void;
+  onDraftChange: (patch: Partial<MedicineDraft>) => void;
+  onDraftPick: (name: string, master: MedicineMaster | null) => void;
+  onDiscardDraft: () => void;
+  onAddDraft: () => void;
 };
 
-/** One editable row per medicine: drug, strength, frequency, duration, timing. */
-export function MedicationList({
-  medicines,
-  drugNames,
-  strengthOptions,
-  onEdit,
-  onRemove,
-}: MedicationListProps) {
-  const { medicineColumns: cols, medicinePlaceholders: ph, frequencies, durations, timings, labels } =
-    CONSULTATION_CONFIG;
+const DRAFT = "draft";
+
+/** The medicines on the pad, each saved as it changes, plus the one being written. */
+export function MedicationList(props: MedicationListProps) {
+  const { medicineColumns: cols, labels } = CONSULTATION_CONFIG;
+
+  if (props.handwritten) return <p className={styles.note}>{labels.handwrittenBlocks}</p>;
 
   return (
     <div>
@@ -34,55 +48,46 @@ export function MedicationList({
         <span />
       </div>
       <div className={styles.rows}>
-        {medicines.map((m) => (
-          <div key={m.id} className={styles.row}>
-            <SearchSelect
-              value={m.name}
-              onChange={(v) => onEdit(m.id, "name", v)}
-              options={drugNames}
-              placeholder={ph.name}
-              allowCustom
-            />
-            <SearchSelect
-              value={m.strength}
-              onChange={(v) => onEdit(m.id, "strength", v)}
-              options={strengthOptions(m.name)}
-              placeholder={ph.strength}
-              searchable={false}
-              allowCustom
-            />
-            <SearchSelect
-              value={m.frequency}
-              onChange={(v) => onEdit(m.id, "frequency", v)}
-              options={frequencies}
-              placeholder={ph.frequency}
-              searchable={false}
-            />
-            <SearchSelect
-              value={m.duration}
-              onChange={(v) => onEdit(m.id, "duration", v)}
-              options={durations}
-              placeholder={ph.duration}
-              searchable={false}
-            />
-            <SearchSelect
-              value={m.timing}
-              onChange={(v) => onEdit(m.id, "timing", v)}
-              options={timings}
-              placeholder={ph.timing}
-              searchable={false}
-            />
-            <button
-              type="button"
-              onClick={() => onRemove(m.id)}
-              className={styles.remove}
-              aria-label={labels.removeMedicine}
-            >
-              <IconTrash className={styles.removeIcon} />
-            </button>
-          </div>
+        {props.medicines.map((m) => (
+          <MedicineRow
+            key={m.consultMedicineId}
+            medicine={{ ...m, medicineId: null }}
+            strengths={props.strengthsOf(m.consultMedicineId)}
+            options={props.optionsFor(m.consultMedicineId)}
+            searchNote={props.noteFor(m.consultMedicineId)}
+            disabled={props.disabled || m.isPending}
+            warning={m.allergyWarning}
+            onChange={(patch, commit) => props.onEdit(m.consultMedicineId, patch, commit)}
+            onQuery={(value) => props.onQuery(m.consultMedicineId, value)}
+            onPick={(name, master) => props.onPick(m.consultMedicineId, name, master)}
+            onCloseSearch={props.onCloseSearch}
+            onRemove={() => props.onRemove(m.consultMedicineId)}
+          />
         ))}
+        {props.draft && (
+          <MedicineRow
+            medicine={props.draft}
+            strengths={props.draftStrengths}
+            options={props.optionsFor(DRAFT)}
+            searchNote={props.noteFor(DRAFT)}
+            onChange={(patch) => props.onDraftChange(patch)}
+            onQuery={(value) => props.onQuery(DRAFT, value)}
+            onPick={props.onDraftPick}
+            onCloseSearch={props.onCloseSearch}
+            onRemove={props.onDiscardDraft}
+            warning={props.draftWarning}
+            submit={{ ...props.draftSubmit, onSubmit: props.onAddDraft }}
+          />
+        )}
+        {props.medicines.length === 0 && !props.draft && <p className={styles.note}>{labels.noMedicines}</p>}
       </div>
+      {props.repeat && (
+        <button type="button" onClick={props.repeat.onRepeat} className={styles.repeat}>
+          {props.repeat.label}
+        </button>
+      )}
+      {props.repeatNote && <p className={styles.repeatNote}>{props.repeatNote}</p>}
+      {!props.disabled && <p className={styles.shortcuts}>{labels.shortcuts}</p>}
     </div>
   );
 }

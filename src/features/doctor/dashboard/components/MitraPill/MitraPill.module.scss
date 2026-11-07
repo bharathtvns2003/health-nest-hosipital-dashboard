@@ -1,0 +1,11 @@
+@use "abstracts" as *;
+
+.icon {
+  width: spacing(3);
+  height: spacing(3);
+}
+
+.none {
+  font-size: font-size(sm);
+  color: $color-text-disabled;
+}

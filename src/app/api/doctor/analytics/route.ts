@@ -1,42 +1,46 @@
-import type { AnalyticsData } from "@/features/doctor/analytics/analytics.logic";
-import { addDays, startOfWeek, toISODate } from "@/utils/date.utils";
+import { connection } from "next/server";
+import type { Analytics } from "@/features/doctor/analytics/analytics.types";
+import { addDaysISO, parseISODate } from "@/utils/date.utils";
+import { db } from "@/app/api/doctor/_mocks/db";
+import { fail, ok } from "@/app/api/doctor/_mocks/http";
 
-// Mock practice analytics for local development, ported from
-// carecontext-doctor-web. Replace with the real backend by setting
-// NEXT_PUBLIC_API_BASE_URL.
-const VISITS_BY_WEEKDAY = [22, 18, 26, 31, 38, 14]; // Mon–Sat
+const share = (total: number, parts: number[]) => {
+  const sum = parts.reduce((a, b) => a + b, 0);
+  return parts.map((p) => Math.round((total * p) / sum));
+};
 
-export function GET() {
-  const monday = startOfWeek(new Date());
-
-  const data: AnalyticsData = {
-    kpis: [
-      { id: "patients", value: "486", trend: "+12% vs last month", tone: "good" },
-      { id: "avgConsult", value: "11m", trend: "-2m vs last month", tone: "good" },
-      { id: "online", value: "38%", trend: "184 of 486", tone: "muted" },
-      { id: "returning", value: "64%", trend: "Strong retention", tone: "good" },
-    ],
-    visitsByWeekday: VISITS_BY_WEEKDAY.map((value, d) => ({
-      date: toISODate(addDays(monday, d)),
-      value,
-    })),
-    ageBands: [
-      { label: "0–17", value: 8 },
-      { label: "18–30", value: 34 },
-      { label: "31–45", value: 41 },
-      { label: "46–60", value: 28 },
-      { label: "61–75", value: 17 },
-      { label: "76+", value: 6 },
-    ],
-    consultDurations: [
-      { label: "< 5", value: 12 },
-      { label: "5–10", value: 38 },
-      { label: "10–15", value: 44 },
-      { label: "15–20", value: 22 },
-      { label: "> 20", value: 9 },
-    ],
-    mix: { online: 38, male: 54 },
+// Mock of GET /api/doctor/analytics?from=&to=: completed consultations only (contract §12).
+export async function GET(request: Request) {
+  await connection();
+  const url = new URL(request.url);
+  const to = url.searchParams.get("to") ?? db().today;
+  const from = url.searchParams.get("from") ?? addDaysISO(to, -29);
+  const span = Math.round((parseISODate(to).getTime() - parseISODate(from).getTime()) / 86_400_000);
+  if (span < 0 || span >= 366) return fail(400, "INVALID_DATE_RANGE", "Pick a range shorter than a year");
+  const perDay = Array.from({ length: span + 1 }, (_, i) => {
+    const date = addDaysISO(from, i);
+    const weekday = parseISODate(date).getDay();
+    const count = weekday === 0 ? 0 : Math.max(0, Math.round(6 + 5 * Math.sin(i / 2.3) + (weekday === 6 ? -3 : 2)));
+    return { date, count };
+  });
+  const total = perDay.reduce((sum, d) => sum + d.count, 0);
+  const visited = Math.round(total * 0.83);
+  const fresh = Math.round(visited * 0.31);
+  const gender = share(visited, [54, 44, 1, 1]);
+  const ages = share(visited, [7, 33, 30, 18, 10, 2]);
+  const lengths = share(total, [12, 44, 28, 11, 5]);
+  const data: Analytics = {
+    from,
+    to,
+    totalConsultations: total,
+    patientsVisited: visited,
+    newPatients: fresh,
+    returningPatients: visited - fresh,
+    avgConsultSeconds: total ? 846.2 : 0,
+    genderSplit: ["MALE", "FEMALE", "OTHER", "UNKNOWN"].map((label, i) => ({ label, count: gender[i] })),
+    ageGroups: ["0-17", "18-30", "31-45", "46-60", "60+", "Unknown"].map((label, i) => ({ label, count: ages[i] })),
+    durationBuckets: ["<5", "5-10", "10-15", "15-20", ">20"].map((label, i) => ({ label, count: lengths[i] })),
+    consultationsPerDay: perDay,
   };
-
-  return Response.json(data);
+  return ok(data);
 }

@@ -46,25 +46,7 @@
 }
 
 .insight {
-  display: flex;
-  align-items: flex-start;
-  gap: spacing(2);
   margin-top: spacing(4);
-  padding: spacing(3);
-  border: $border-width solid alpha($color-primary, 18%);
-  border-radius: radius(lg);
-  background: $color-primary-subtle;
-  font-size: font-size(sm);
-  line-height: line-height(relaxed);
-  color: $color-primary-strong;
-}
-
-.insightIcon {
-  flex-shrink: 0;
-  width: spacing(4);
-  height: spacing(4);
-  margin-top: spacing(0.5);
-  color: $color-primary;
 }
 
 .button {

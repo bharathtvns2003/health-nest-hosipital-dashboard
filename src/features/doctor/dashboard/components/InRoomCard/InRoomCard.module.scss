@@ -1,0 +1,64 @@
+@use "abstracts" as *;
+
+.panel {
+  @include panel(spacing(5));
+  border-color: alpha($color-primary, 25%);
+  background: $color-primary-subtle;
+}
+
+.eyebrow {
+  @include eyebrow;
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+  color: $color-primary-hover;
+}
+
+.dot {
+  width: spacing(2);
+  height: spacing(2);
+  border-radius: radius(round);
+  background: $color-secondary-hover;
+  animation: pulse duration(pulse) easing(in-out) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: $opacity-disabled;
+  }
+}
+
+.patient {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  margin-top: spacing(3);
+  line-height: line-height(snug);
+}
+
+.name {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.meta {
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.button {
+  @include button-brand;
+  width: 100%;
+  margin-top: spacing(4);
+  padding: spacing(3);
+}
+
+.buttonIcon {
+  width: spacing(4);
+  height: spacing(4);
+}

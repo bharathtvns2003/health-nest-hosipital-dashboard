@@ -1,0 +1,31 @@
+@use "abstracts" as *;
+
+.inline {
+  font-size: font-size(md);
+  color: $color-danger;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(3);
+  padding: spacing(3) spacing(4);
+  border: $border-width solid alpha($color-danger, 30%);
+  border-radius: radius(xl);
+  background: $color-danger-soft;
+  font-size: font-size(md);
+  color: $color-danger;
+}
+
+.dismiss {
+  flex-shrink: 0;
+  padding: 0 spacing(1);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(xl);
+  line-height: line-height(tight);
+  color: inherit;
+  cursor: pointer;
+}

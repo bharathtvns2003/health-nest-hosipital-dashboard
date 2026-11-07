@@ -6,9 +6,13 @@ export const DOCTOR_SHELL_CONFIG = {
   brandName: DOCTOR_BRAND.name,
   roleLabel: "Doctor",
   navSection: "Clinical",
-  searchPlaceholder: "Search patients, ABHA ID…",
-  notificationsLabel: "Notifications",
-  signOutHref: DOCTOR_ROUTES.landing,
+  /** Header search: submits ?q= to the patients page. */
+  search: {
+    action: DOCTOR_ROUTES.patients,
+    param: "q",
+    placeholder: "Search patients",
+    label: "Search patients",
+  },
   logoSize: 38,
   // `activeOn`: pages that highlight this item. The longest matching path
   // wins, so Dashboard also covers consultation and summary, which open from it.
@@ -21,12 +25,11 @@ export const DOCTOR_SHELL_CONFIG = {
       activeOn: [DOCTOR_ROUTES.dashboard, DOCTOR_ROUTES.consultation, DOCTOR_ROUTES.summary],
     },
     {
-      id: "online",
-      label: "Online consults",
-      icon: "video",
-      href: DOCTOR_ROUTES.online,
-      badge: 2,
-      activeOn: [DOCTOR_ROUTES.online],
+      id: "patients",
+      label: "Patients",
+      icon: "users",
+      href: DOCTOR_ROUTES.patients,
+      activeOn: [DOCTOR_ROUTES.patients],
     },
     {
       id: "schedule",
@@ -41,6 +44,20 @@ export const DOCTOR_SHELL_CONFIG = {
       icon: "chart",
       href: DOCTOR_ROUTES.analytics,
       activeOn: [DOCTOR_ROUTES.analytics],
+    },
+    {
+      id: "online",
+      label: "Online consults",
+      icon: "video",
+      href: DOCTOR_ROUTES.online,
+      activeOn: [DOCTOR_ROUTES.online],
+    },
+    {
+      id: "settings",
+      label: "My profile",
+      icon: "user",
+      href: DOCTOR_ROUTES.settings,
+      activeOn: [DOCTOR_ROUTES.settings],
     },
   ],
 } as const;

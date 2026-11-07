@@ -165,3 +165,56 @@
   height: spacing(24);
   resize: none;
 }
+
+.short {
+  height: spacing(20);
+}
+
+// ---- Allergy warning + complaint -------------------------------------------
+
+.allergy {
+  display: flex;
+  align-items: flex-start;
+  gap: spacing(2);
+  margin-top: spacing(4);
+  padding: spacing(2) spacing(3);
+  border: $border-width solid alpha($color-danger, 30%);
+  border-radius: radius(lg);
+  background: $color-danger-soft;
+  font-size: font-size(base);
+  color: $color-danger;
+}
+
+.allergyIcon {
+  flex-shrink: 0;
+  width: spacing(4);
+  height: spacing(4);
+  margin-top: spacing(0.5);
+}
+
+.complaintRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: spacing(4);
+
+  @include respond-to(md) {
+    grid-template-columns: minmax(0, 1fr) spacing(45);
+  }
+}
+
+.suggestion {
+  margin-top: spacing(1.5);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  text-align: left;
+  color: $color-primary;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

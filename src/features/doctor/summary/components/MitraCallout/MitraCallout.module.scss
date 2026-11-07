@@ -1,0 +1,54 @@
+@use "abstracts" as *;
+
+.body {
+  white-space: pre-line;
+}
+
+.review {
+  margin-top: spacing(3);
+  padding: spacing(3);
+  border: $border-width solid alpha($color-warning, 30%);
+  border-radius: radius(xl);
+  background: $color-warning-soft;
+  font-size: font-size(md);
+  color: $color-warning;
+}
+
+.reviewTitle {
+  display: flex;
+  align-items: center;
+  gap: spacing(1.5);
+  font-weight: font-weight(bold);
+}
+
+.reviewIcon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.reviewList {
+  margin-top: spacing(1);
+  padding-left: spacing(5);
+  list-style: disc;
+}
+
+.reviewHint {
+  margin-top: spacing(2);
+  font-size: font-size(sm);
+}
+
+.meta {
+  margin-top: spacing(2);
+  font-size: font-size(sm);
+  color: alpha($color-primary-strong, 60%);
+}
+
+.outdated {
+  display: flex;
+  align-items: flex-start;
+  gap: spacing(2);
+  margin-top: spacing(3);
+  font-size: font-size(sm);
+  font-weight: font-weight(medium);
+  color: $color-warning;
+}

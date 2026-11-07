@@ -1,112 +1,188 @@
 "use client";
 
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
+import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
 import { Pill } from "@/components/doctor/Pill/Pill";
-import { IconClock, IconStetho } from "@/components/icons";
-import { CONSULTATION_CONFIG } from "@/config/doctor/consultation.config";
+import { IconClock, IconHistory, IconStetho } from "@/components/icons";
 import { DOCTOR_COMMON_CONFIG } from "@/config/doctor/common.config";
-import { fillTemplate } from "@/utils/string.utils";
+import { CONSULTATION_CONFIG } from "@/config/doctor/consultation.config";
+import { CompleteDialog } from "./components/CompleteDialog/CompleteDialog";
 import { CompletedCard } from "./components/CompletedCard/CompletedCard";
+import { CompletingOverlay } from "./components/CompletingOverlay/CompletingOverlay";
+import { HistoryPanel } from "./components/HistoryPanel/HistoryPanel";
+import { MedicationList } from "./components/MedicationList/MedicationList";
+import { OfflineRxCard } from "./components/OfflineRxCard/OfflineRxCard";
 import { PrescriptionPad } from "./components/PrescriptionPad/PrescriptionPad";
-import { PrescriptionUpload } from "./components/PrescriptionUpload/PrescriptionUpload";
-import { useConsultation } from "./consultation.logic";
+import { useConsultation } from "./consultation.hooks";
 import styles from "./Consultation.module.scss";
 
-export function Consultation({ patientId }: { patientId: string }) {
-  const c = useConsultation(patientId);
+export function Consultation({ consultationId }: { consultationId: string }) {
+  const c = useConsultation(consultationId);
   const { labels } = CONSULTATION_CONFIG;
-  const { separator } = DOCTOR_COMMON_CONFIG;
+  const view = c.view;
 
-  if (!c.patient || !c.draft || !c.catalog || !c.view || !c.doctor) {
+  if (!view) {
     return (
       <>
         <DoctorHeader title="" backHref={c.backHref} actions={null} />
-        <p className={c.isLoading ? styles.message : styles.error}>
-          {c.isLoading ? labels.loading : c.error}
-        </p>
+        <p className={c.error ? styles.error : styles.message}>{c.error ?? labels.loading}</p>
       </>
     );
   }
 
   return (
     <>
-      <DoctorHeader title={c.view.title} backHref={c.backHref} actions={null}>
-        <Pill tone={c.isCompleted ? "good" : "warn"}>
-          <IconClock className={styles.pillIcon} />
-          {c.isCompleted ? labels.completed : labels.inProgress}
-          {separator}
+      <DoctorHeader
+        title={view.title}
+        backHref={c.backHref}
+        actions={
+          c.isLive ? <span className={c.isSaveFailed ? styles.saveFailed : styles.saveState}>{c.saveLabel}</span> : null
+        }
+      >
+        <Pill tone={c.isLive ? "warn" : "good"}>
+          <IconClock className={styles.pillIcon} aria-hidden />
+          {c.isLive ? labels.inProgress : labels.completed}
+          {DOCTOR_COMMON_CONFIG.separator}
           {c.clock}
         </Pill>
       </DoctorHeader>
 
       <div className={styles.page}>
-        {c.isCompleted ? (
-          <CompletedCard duration={c.clock} dashboardHref={c.dashboardHref} />
+        {view.completed ? (
+          <CompletedCard view={view.completed} dashboardHref={c.dashboardHref} next={c.nextPatient} />
         ) : (
-          <div className={styles.grid}>
-            <PrescriptionPad
-              doctor={c.doctor}
-              patient={c.patient}
-              ageSex={c.view.ageSex}
-              padDate={c.view.padDate}
-              draft={c.draft}
-              catalog={c.catalog}
-              minFollowUp={c.minFollowUp}
-              strengthOptions={c.strengthOptions}
-              onAddDiagnosis={c.onAddDiagnosis}
-              onRemoveDiagnosis={c.onRemoveDiagnosis}
-              onAddMedicine={c.onAddMedicine}
-              onEditMedicine={c.onEditMedicine}
-              onRemoveMedicine={c.onRemoveMedicine}
-              onAddInvestigation={c.onAddInvestigation}
-              onRemoveInvestigation={c.onRemoveInvestigation}
-              onAdviceChange={c.onAdviceChange}
-              onFollowUpChange={c.onFollowUpChange}
+          <>
+            <ErrorMessage
+              message={c.saveError ?? c.completeError}
+              variant="banner"
+              className={styles.errorBanner}
+              onDismiss={c.onDismissError}
+              dismissLabel={labels.dismiss}
+              dismissGlyph={labels.removeGlyph}
             />
+            <div className={styles.grid}>
+              <PrescriptionPad
+                letterhead={c.letterhead}
+                padDate={view.padDate}
+                patient={{
+                  name: view.patientName,
+                  ageSex: view.ageSex,
+                  bloodGroup: view.bloodGroup,
+                  vitalsLine: view.vitalsLine,
+                  allergies: view.allergies,
+                }}
+                noteValue={c.noteValue}
+                onNoteChange={c.onNoteChange}
+                onNoteCommit={c.onNoteCommit}
+                diagnoses={view.diagnoses}
+                investigations={view.investigations}
+                minFollowUp={c.minFollowUp}
+                sinceSuggestion={c.isLive ? c.sinceSuggestion : null}
+                onUseSince={c.onUseSince}
+                canAddMedicine={c.canAddMedicine}
+                onAddMedicine={c.onStartDraft}
+                onAddDiagnosis={c.onAddDiagnosis}
+                onRemoveDiagnosis={c.onRemoveDiagnosis}
+                onAddInvestigation={c.onAddInvestigation}
+                onRemoveInvestigation={c.onRemoveInvestigation}
+                medications={
+                  <MedicationList
+                    medicines={view.medicines}
+                    draft={c.draft}
+                    draftWarning={c.draftWarning}
+                    draftStrengths={c.draftStrengths}
+                    draftSubmit={{
+                      label: c.draftWarning ? CONSULTATION_CONFIG.allergy.addAnyway : labels.addToPrescription,
+                      disabled: !c.canAddDraft,
+                    }}
+                    repeat={c.repeat}
+                    repeatNote={c.repeatNote}
+                    handwritten={c.handwritten}
+                    disabled={!c.isLive}
+                    strengthsOf={c.strengthsOf}
+                    optionsFor={c.search.optionsFor}
+                    noteFor={c.search.noteFor}
+                    onQuery={c.search.onQuery}
+                    onCloseSearch={c.search.onClose}
+                    onEdit={c.onEditMedicine}
+                    onPick={c.onPickMedicine}
+                    onRemove={c.onRemoveMedicine}
+                    onDraftChange={c.onDraftChange}
+                    onDraftPick={c.onDraftPick}
+                    onDiscardDraft={c.onDiscardDraft}
+                    onAddDraft={c.onAddDraft}
+                  />
+                }
+              />
 
-            <div className={styles.side}>
-              <section className={`${styles.card} ${styles.timer}`}>
-                <div className={styles.eyebrow}>{labels.timer}</div>
-                <div className={styles.clock}>{c.clock}</div>
-                <div className={styles.live}>
-                  <span className={styles.liveDot} /> {c.view.liveLabel}
-                </div>
-              </section>
+              <div className={styles.side}>
+                <section className={`${styles.card} ${styles.timer}`}>
+                  <div className={styles.eyebrow}>{labels.timer}</div>
+                  <div className={styles.clock}>{c.clock}</div>
+                  <div className={styles.live}>
+                    <span className={styles.liveDot} /> {view.liveLabel}
+                  </div>
+                </section>
 
-              <section className={styles.card}>
-                <div className={styles.cardHeader}>
-                  <h3 className={styles.cardTitle}>{labels.offlineTitle}</h3>
-                  <Pill tone="muted">{labels.optional}</Pill>
-                </div>
-                <p className={styles.help}>{labels.offlineHelp}</p>
-                <PrescriptionUpload onUpload={c.onAttachOffline} onRemove={c.onRemoveOffline} />
-                {c.hasOfflinePrescription && (
-                  <p className={styles.attached}>{labels.offlineAttached}</p>
-                )}
-              </section>
+                <section className={styles.card}>
+                  <h3 className={styles.cardTitle}>
+                    <IconHistory className={styles.cardIcon} aria-hidden /> {labels.historyTitle}
+                  </h3>
+                  <p className={styles.help}>{labels.historyHelp}</p>
+                  <button type="button" onClick={c.history.onOpen} className={styles.outline}>
+                    {labels.openHistory}
+                  </button>
+                </section>
 
-              <section className={styles.card}>
-                <div className={styles.eyebrow}>{labels.prescribedBy}</div>
-                <div className={styles.signName}>{c.doctor.name}</div>
-                <div className={styles.signMeta}>
-                  {fillTemplate(labels.digitallySigned, { specialty: c.doctor.specialty })}
-                </div>
-              </section>
+                <OfflineRxCard
+                  handwritten={c.handwritten}
+                  canUpload={c.canUploadRx}
+                  files={c.rxFiles}
+                  isUploading={c.isUploadingRx}
+                  onFilesChange={c.onRxFilesChange}
+                  onUpload={c.onUploadRx}
+                />
 
-              <button
-                type="button"
-                onClick={c.onComplete}
-                disabled={c.isSaving}
-                className={styles.complete}
-              >
-                <IconStetho className={styles.completeIcon} />
-                {c.isSaving ? labels.completing : labels.complete}
-              </button>
-              {c.error && <p className={styles.error}>{c.error}</p>}
+                <section className={styles.card}>
+                  <div className={styles.eyebrow}>{labels.prescribedBy}</div>
+                  <div className={styles.signName}>{c.letterhead.name}</div>
+                  <div className={styles.signMeta}>{c.letterhead.signatureMeta}</div>
+                </section>
+
+                <button type="button" onClick={c.onAskComplete} disabled={c.isCompleting || c.draft !== null} className={styles.complete}>
+                  <IconStetho className={styles.completeIcon} aria-hidden />
+                  {labels.complete}
+                </button>
+                {c.draft && <p className={styles.hint}>{labels.finishDraftFirst}</p>}
+              </div>
             </div>
-          </div>
+          </>
         )}
       </div>
+
+      <HistoryPanel
+        open={c.history.isOpen}
+        tab={c.history.tab}
+        gate={c.history.gate}
+        isLoading={c.history.isLoading}
+        error={c.history.error}
+        prescriptions={c.history.prescriptions}
+        tests={c.history.tests}
+        viewer={c.history.viewer}
+        onClose={c.history.onClose}
+        onTab={c.history.onTab}
+        onViewPages={c.history.onViewPages}
+        onViewReport={c.history.onViewReport}
+        onPage={c.history.onPage}
+        onBack={c.history.onBack}
+      />
+      <CompleteDialog
+        open={c.isConfirming}
+        summary={view.completeSummary}
+        onCancel={c.onCancelComplete}
+        onConfirm={c.onComplete}
+      />
+      {c.isCompleting && <CompletingOverlay />}
     </>
   );
 }

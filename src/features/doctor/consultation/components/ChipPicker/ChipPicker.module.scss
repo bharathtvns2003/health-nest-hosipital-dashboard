@@ -35,3 +35,9 @@
 .picker {
   width: spacing(60);
 }
+
+.meta {
+  font-size: font-size(xs);
+  font-weight: font-weight(medium);
+  opacity: $opacity-disabled;
+}

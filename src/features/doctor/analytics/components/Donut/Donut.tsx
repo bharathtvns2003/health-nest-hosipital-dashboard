@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { DonutView } from "../../analytics.logic";
+import type { DonutView } from "../../analytics.types";
 import styles from "./Donut.module.scss";
 
 /** A ring filled to `percent`, with the value in the middle. */

@@ -1,0 +1,59 @@
+@use "abstracts" as *;
+
+.root {
+  position: relative;
+}
+
+.input {
+  @include input;
+}
+
+.menu {
+  position: absolute;
+  z-index: z(dropdown);
+  width: 100%;
+  min-width: spacing(60);
+  max-height: spacing(64);
+  margin-top: spacing(1);
+  padding: spacing(1) 0;
+  overflow-y: auto;
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(xl);
+  background: $color-bg-surface;
+  box-shadow: shadow(card);
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: spacing(2) spacing(3);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+// The highlighted option (mouse or arrow keys).
+.active {
+  background: $color-primary-subtle;
+}
+
+.label {
+  font-size: font-size(base);
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+}
+
+.note {
+  padding: spacing(2) spacing(3) spacing(1);
+  border-top: $border-width solid $color-border-primary;
+  font-size: font-size(xs);
+  color: $color-text-muted;
+}
+
+.meta {
+  font-size: font-size(xs);
+  color: $color-text-muted;
+}

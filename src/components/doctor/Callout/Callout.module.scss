@@ -1,0 +1,68 @@
+@use "abstracts" as *;
+
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: spacing(3);
+  border-radius: radius(card);
+  font-size: font-size(lg);
+  line-height: line-height(relaxed);
+}
+
+.icon {
+  flex-shrink: 0;
+  width: spacing(6);
+  height: spacing(6);
+  margin-top: spacing(0.5);
+}
+
+.info {
+  padding: spacing(5);
+  border: $border-width solid alpha($color-primary, 18%);
+  background: $color-primary-subtle;
+  color: $color-primary-strong;
+
+  .icon {
+    color: $color-primary;
+  }
+}
+
+.danger {
+  padding: spacing(4);
+  border: $border-width solid alpha($color-danger, 30%);
+  background: $color-danger-soft;
+  color: $color-danger;
+
+  .icon {
+    width: spacing(5);
+    height: spacing(5);
+  }
+}
+
+.neutral {
+  padding: spacing(4);
+  border: $border-width solid $color-border-primary;
+  background: $color-bg-surface;
+  color: $color-text-secondary;
+
+  .icon {
+    width: spacing(5);
+    height: spacing(5);
+    color: $color-text-muted;
+  }
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+// Bold lead-in ("Allergies:") and emphasised warnings inside the text.
+.callout strong {
+  font-weight: font-weight(bold);
+}
+
+.callout em {
+  font-style: normal;
+  font-weight: font-weight(semibold);
+}

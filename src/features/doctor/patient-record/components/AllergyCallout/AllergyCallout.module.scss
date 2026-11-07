@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: spacing(3);
+}
+
+.item {
+  margin-right: spacing(4);
+}
+
+.addedBy {
+  font-size: font-size(sm);
+  font-weight: font-weight(regular);
+}
+
+.add {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: spacing(1);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: inherit;
+  cursor: pointer;
+}
+
+.addIcon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}

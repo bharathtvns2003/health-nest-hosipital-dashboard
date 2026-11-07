@@ -3,7 +3,7 @@
 import { BrandBackdrop } from "@/components/doctor/BrandBackdrop/BrandBackdrop";
 import { DOCTOR_BRAND } from "@/config/doctor/common.config";
 import { WELCOME_CONFIG } from "@/config/doctor/welcome.config";
-import { useWelcome } from "./welcome.logic";
+import { useWelcome } from "./welcome.hooks";
 import styles from "./Welcome.module.scss";
 
 /** Splash between sign-in and the dashboard. */

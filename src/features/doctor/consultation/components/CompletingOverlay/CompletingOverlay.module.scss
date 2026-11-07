@@ -1,0 +1,52 @@
+@use "abstracts" as *;
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: z(modal);
+  display: grid;
+  place-items: center;
+  padding: spacing(4);
+  background: alpha($color-bg-nav, 50%);
+}
+
+.card {
+  @include panel(spacing(8));
+  max-width: $narrow-width;
+  text-align: center;
+  box-shadow: shadow(card);
+}
+
+.spinner {
+  display: block;
+  width: spacing(12);
+  height: spacing(12);
+  margin: 0 auto;
+  border: spacing(1) solid $color-primary-soft;
+  border-top-color: $color-secondary;
+  border-radius: radius(round);
+  animation: spin duration(entrance) easing(linear) infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.title {
+  margin-top: spacing(5);
+  font-size: font-size(xl);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.body {
+  margin-top: spacing(1);
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}

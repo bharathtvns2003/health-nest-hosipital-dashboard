@@ -1,0 +1,103 @@
+@use "abstracts" as *;
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing(3);
+  margin-bottom: spacing(3);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(md);
+  font-weight: font-weight(semibold);
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-primary;
+  }
+}
+
+.title {
+  font-size: font-size(md);
+  color: $color-text-muted;
+}
+
+.pager {
+  display: flex;
+  gap: spacing(2);
+  margin-left: auto;
+}
+
+.page {
+  display: grid;
+  place-items: center;
+  width: spacing(8);
+  height: spacing(8);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(round);
+  background: $color-bg-surface;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: $opacity-disabled;
+    cursor: default;
+  }
+}
+
+.icon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+// Never printed: the watermark deters screenshots, this deters paper copies.
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: spacing(100);
+  padding: spacing(3);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(xl);
+  background: $color-bg-surface-muted;
+  user-select: none;
+
+  @media print {
+    display: none;
+  }
+}
+
+// Page-shaped box the image fits inside (its real size isn't known up front).
+.frame {
+  position: relative;
+  width: 100%;
+  height: $viewer-height;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.loading {
+  width: spacing(75);
+  height: spacing(100);
+  border-radius: radius(lg);
+  background: $color-bg-hover;
+}
+
+.message {
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}
+
+.note {
+  margin-top: spacing(2);
+  font-size: font-size(xs);
+  color: $color-text-muted;
+}

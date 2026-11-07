@@ -1,0 +1,48 @@
+@use "abstracts" as *;
+
+.card {
+  @include panel(spacing(5));
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.help {
+  margin-top: spacing(1);
+  font-size: font-size(base);
+  line-height: line-height(relaxed);
+  color: $color-text-tertiary;
+}
+
+.done {
+  display: flex;
+  align-items: flex-start;
+  gap: spacing(2);
+  margin-top: spacing(2);
+  font-size: font-size(base);
+  font-weight: font-weight(medium);
+  color: $color-primary-hover;
+}
+
+.doneIcon {
+  flex-shrink: 0;
+  width: spacing(4);
+  height: spacing(4);
+  margin-top: spacing(0.5);
+}
+
+.upload {
+  @include button-brand;
+  width: 100%;
+  margin-top: spacing(3);
+  padding: spacing(2.5);
+}

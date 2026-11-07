@@ -1,57 +1,50 @@
-import { IconFlask, IconPill, IconPlus } from "@/components/icons";
-import { DOCTOR_COMMON_CONFIG } from "@/config/doctor/common.config";
+import type { ReactNode } from "react";
+import { IconFlask, IconPill, IconPlus, IconShield } from "@/components/icons";
 import { CONSULTATION_CONFIG } from "@/config/doctor/consultation.config";
-import type { DoctorProfile } from "@/features/doctor/profile/profile.logic";
-import { fillTemplate } from "@/utils/string.utils";
-import type {
-  Catalog,
-  ConsultationPatient,
-  MedicineField,
-  PrescriptionDraft,
-} from "../../consultation.logic";
+import type { ChipItem, NoteField } from "../../consultation.types";
 import { ChipPicker } from "../ChipPicker/ChipPicker";
-import { MedicationList } from "../MedicationList/MedicationList";
 import styles from "./PrescriptionPad.module.scss";
 
 type PrescriptionPadProps = {
-  doctor: DoctorProfile;
-  patient: ConsultationPatient;
-  ageSex: string;
+  letterhead: { name: string; meta: string; footer: string };
   padDate: string;
-  draft: PrescriptionDraft;
-  catalog: Catalog;
+  patient: { name: string; ageSex: string; bloodGroup: string | null; vitalsLine: string | null; allergies: string };
+  noteValue: (field: NoteField) => string;
+  onNoteChange: (field: NoteField, value: string) => void;
+  onNoteCommit: (field: NoteField) => void;
+  diagnoses: ChipItem[];
+  investigations: ChipItem[];
   minFollowUp: string;
-  strengthOptions: (drugName: string) => readonly string[];
-  onAddDiagnosis: (value: string) => void;
-  onRemoveDiagnosis: (value: string) => void;
+  /** "Since" read from the complaint, offered while the field is empty. */
+  sinceSuggestion: string | null;
+  onUseSince: () => void;
+  canAddMedicine: boolean;
   onAddMedicine: () => void;
-  onEditMedicine: (id: string, field: MedicineField, value: string) => void;
-  onRemoveMedicine: (id: string) => void;
-  onAddInvestigation: (value: string) => void;
-  onRemoveInvestigation: (value: string) => void;
-  onAdviceChange: (value: string) => void;
-  onFollowUpChange: (value: string) => void;
+  onAddDiagnosis: (name: string) => void;
+  onRemoveDiagnosis: (key: string) => void;
+  onAddInvestigation: (name: string) => void;
+  onRemoveInvestigation: (key: string) => void;
+  /** The medication list (rows are their own component). */
+  medications: ReactNode;
 };
 
-/** The e-prescription: letterhead, patient line, diagnosis, medicines, tests, advice. */
+/** The e-prescription: letterhead, patient line, complaint, diagnosis, medicines, tests, advice. */
 export function PrescriptionPad(props: PrescriptionPadProps) {
-  const { doctor, patient, draft, catalog } = props;
-  const { labels } = CONSULTATION_CONFIG;
-  const { separator, abhaMask } = DOCTOR_COMMON_CONFIG;
+  const { labels, limits, diagnoses, investigations } = CONSULTATION_CONFIG;
+  const { patient } = props;
+  const note = (field: NoteField) => ({
+    value: props.noteValue(field),
+    onChange: (e: { target: { value: string } }) => props.onNoteChange(field, e.target.value),
+    onBlur: () => props.onNoteCommit(field),
+  });
 
   return (
     <section className={styles.pad}>
       <div className={styles.letterhead}>
         <div>
-          <div className={styles.doctor}>{doctor.name}</div>
-          <div className={styles.doctorMeta}>
-            {doctor.specialty}
-            {separator}
-            {fillTemplate(labels.registration, { number: doctor.registrationNo })}
-          </div>
-          <div className={styles.facility}>
-            {fillTemplate(labels.padFooter, { facility: doctor.facility })}
-          </div>
+          <div className={styles.doctor}>{props.letterhead.name}</div>
+          <div className={styles.doctorMeta}>{props.letterhead.meta}</div>
+          <div className={styles.facility}>{props.letterhead.footer}</div>
         </div>
         <div className={styles.rxBlock}>
           <div className={styles.rx}>{labels.rx}</div>
@@ -64,24 +57,55 @@ export function PrescriptionPad(props: PrescriptionPadProps) {
           <span className={styles.key}>{labels.patient}</span> <strong>{patient.name}</strong>
         </span>
         <span>
-          <span className={styles.key}>{labels.ageSex}</span> <strong>{props.ageSex}</strong>
+          <span className={styles.key}>{labels.ageSex}</span> <strong>{patient.ageSex}</strong>
         </span>
-        <span>
-          <span className={styles.key}>{labels.abha}</span>{" "}
-          <strong>
-            {abhaMask} {patient.abhaLast4}
-          </strong>
-        </span>
-        <span>
-          <span className={styles.key}>{labels.vitals}</span> <strong>{patient.vitalsLine}</strong>
-        </span>
+        {patient.bloodGroup && (
+          <span>
+            <span className={styles.key}>{labels.blood}</span> <strong>{patient.bloodGroup}</strong>
+          </span>
+        )}
+        {patient.vitalsLine && (
+          <span>
+            <span className={styles.key}>{labels.vitals}</span> <strong>{patient.vitalsLine}</strong>
+          </span>
+        )}
+      </div>
+
+      {patient.allergies && (
+        <div className={styles.allergy}>
+          <IconShield className={styles.allergyIcon} aria-hidden />
+          <span>
+            <strong>{labels.allergicTo}</strong> {patient.allergies}
+          </span>
+        </div>
+      )}
+
+      <div className={`${styles.section} ${styles.complaintRow}`}>
+        <label className={styles.field}>
+          <span className={styles.label}>{labels.complaint}</span>
+          <textarea className={`${styles.textarea} ${styles.short}`} maxLength={limits.complaint} {...note("chiefComplaint")} />
+        </label>
+        <label className={styles.field}>
+          <span className={styles.label}>{labels.complaintSince}</span>
+          <input
+            className={styles.input}
+            maxLength={limits.complaintDuration}
+            placeholder={labels.complaintSincePlaceholder}
+            {...note("complaintDuration")}
+          />
+          {props.sinceSuggestion && (
+            <button type="button" onClick={props.onUseSince} className={styles.suggestion}>
+              {props.sinceSuggestion}
+            </button>
+          )}
+        </label>
       </div>
 
       <div className={styles.section}>
         <div className={styles.label}>{labels.diagnosis}</div>
         <ChipPicker
-          values={draft.diagnoses}
-          options={catalog.diagnoses}
+          chips={props.diagnoses}
+          options={diagnoses.map((d) => d.name)}
           addLabel={labels.addDiagnosis}
           onAdd={props.onAddDiagnosis}
           onRemove={props.onRemoveDiagnosis}
@@ -91,28 +115,24 @@ export function PrescriptionPad(props: PrescriptionPadProps) {
       <div className={styles.section}>
         <div className={styles.sectionHeader}>
           <h3 className={styles.label}>
-            <IconPill className={styles.labelIcon} /> {labels.medications}
+            <IconPill className={styles.labelIcon} aria-hidden /> {labels.medications}
           </h3>
-          <button type="button" onClick={props.onAddMedicine} className={styles.add}>
-            <IconPlus className={styles.addIcon} /> {labels.addMedicine}
-          </button>
+          {props.canAddMedicine && (
+            <button type="button" onClick={props.onAddMedicine} className={styles.add}>
+              <IconPlus className={styles.addIcon} aria-hidden /> {labels.addMedicine}
+            </button>
+          )}
         </div>
-        <MedicationList
-          medicines={draft.medicines}
-          drugNames={catalog.drugs.map((d) => d.name)}
-          strengthOptions={props.strengthOptions}
-          onEdit={props.onEditMedicine}
-          onRemove={props.onRemoveMedicine}
-        />
+        {props.medications}
       </div>
 
       <div className={styles.section}>
         <h3 className={styles.label}>
-          <IconFlask className={styles.labelIcon} /> {labels.investigations}
+          <IconFlask className={styles.labelIcon} aria-hidden /> {labels.investigations}
         </h3>
         <ChipPicker
-          values={draft.investigations}
-          options={catalog.investigations}
+          chips={props.investigations}
+          options={investigations}
           addLabel={labels.addInvestigation}
           onAdd={props.onAddInvestigation}
           onRemove={props.onRemoveInvestigation}
@@ -122,21 +142,11 @@ export function PrescriptionPad(props: PrescriptionPadProps) {
       <div className={`${styles.section} ${styles.adviceRow}`}>
         <label className={styles.field}>
           <span className={styles.label}>{labels.advice}</span>
-          <textarea
-            className={styles.textarea}
-            value={draft.advice}
-            onChange={(e) => props.onAdviceChange(e.target.value)}
-          />
+          <textarea className={styles.textarea} maxLength={limits.advice} {...note("advice")} />
         </label>
         <label className={styles.field}>
           <span className={styles.label}>{labels.followUp}</span>
-          <input
-            type="date"
-            className={styles.input}
-            value={draft.followUp}
-            min={props.minFollowUp}
-            onChange={(e) => props.onFollowUpChange(e.target.value)}
-          />
+          <input type="date" className={styles.input} min={props.minFollowUp} {...note("followUpDate")} />
         </label>
       </div>
     </section>

@@ -128,13 +128,6 @@
   color: $color-text-label;
 }
 
-.input {
-  @include input;
-  padding: spacing(3) spacing(4);
-  border-radius: radius(xl);
-  font-size: font-size(lg);
-}
-
 // ---- Phone -----------------------------------------------------------------
 
 .phoneRow {
@@ -158,10 +151,6 @@
   &:focus-within {
     @include focus-ring;
   }
-}
-
-.phoneVerified {
-  border-color: $color-secondary-hover;
 }
 
 .prefix {
@@ -189,23 +178,6 @@
   &:disabled {
     color: $color-text-tertiary;
   }
-}
-
-.verifiedBadge {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: spacing(6);
-  height: spacing(6);
-  margin-left: spacing(2);
-  border-radius: radius(round);
-  background: $color-secondary-hover;
-  color: $color-on-primary;
-}
-
-.verifiedIcon {
-  width: spacing(3.5);
-  height: spacing(3.5);
 }
 
 .send {
@@ -236,10 +208,6 @@
 
 // ---- OTP -------------------------------------------------------------------
 
-.reveal {
-  @include rise;
-}
-
 .otp {
   @include rise;
   padding: spacing(4);
@@ -264,8 +232,24 @@
 }
 
 .hint {
+  margin-top: spacing(3);
   font-size: font-size(sm);
   color: $color-text-muted;
+}
+
+.resend {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-primary-hover;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: $opacity-disabled;
+    cursor: default;
+  }
 }
 
 .verify {
@@ -274,51 +258,12 @@
   box-shadow: shadow(soft);
 }
 
-// ---- Specialty -------------------------------------------------------------
-
-.selectWrap {
-  position: relative;
-  display: block;
-}
-
-.select {
-  padding-right: spacing(10);
-  appearance: none;
-  cursor: pointer;
-}
-
-.placeholder {
-  color: $color-text-muted;
-}
-
-.selectIcon {
-  position: absolute;
-  top: 50%;
-  right: spacing(3);
-  width: spacing(5);
-  height: spacing(5);
-  color: $color-text-muted;
-  transform: translateY(-50%) rotate(90deg);
-  pointer-events: none;
-}
-
-// ---- Submit ----------------------------------------------------------------
-
-.error {
-  font-size: font-size(md);
-  color: $color-danger;
-}
-
-.continue {
-  @include button-brand;
-  margin-top: spacing(2);
-  padding: spacing(3.5) spacing(6);
-}
-
-.continueIcon {
+.verifyIcon {
   width: spacing(4);
   height: spacing(4);
 }
+
+// ---- Submit ----------------------------------------------------------------
 
 .back {
   margin-top: spacing(8);

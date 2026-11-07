@@ -56,7 +56,10 @@
 
 .button {
   @include brand-gradient;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing(1.5);
   width: 100%;
   margin-top: spacing(7);
   padding: spacing(3.5);
@@ -70,4 +73,24 @@
   &:hover {
     opacity: 0.95;
   }
+}
+
+.buttonIcon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.secondary {
+  @include button-base;
+  @include button-variant(outline);
+  border-radius: radius(pill);
+  width: 100%;
+  margin-top: spacing(3);
+  padding: spacing(3);
+}
+
+.closed {
+  margin-top: spacing(4);
+  font-size: font-size(sm);
+  color: $color-text-muted;
 }

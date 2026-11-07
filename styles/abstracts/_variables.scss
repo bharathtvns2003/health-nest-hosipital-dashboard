@@ -390,7 +390,8 @@ $content-max-width: 1100px; // centred page content (schedule, settings)
 $aside-width: 300px; // right-hand summary column
 $aside-width-wide: 340px; // dashboard right column
 $doctor-sidebar-width: 256px;
-$table-min-width: 640px; // tables scroll horizontally below this
+$queue-fold-width: 700px; // below this the queue's Mitra column folds into Status
+$queue-stack-width: 520px; // the queue card switches from a table to stacked rows below this
 $content-max-width-wide: 1200px; // patient summary, consultation
 $aside-width-lg: 360px; // summary / consultation right column
 $dialog-width: 512px; // centred result cards
@@ -403,6 +404,10 @@ $orb-blur: 64px; // blurred glow orbs on the brand gradient
 $grid-texture-size: 46px; // landing background grid
 $ecg-tile-width: 600px; // one heartbeat tile on the landing page
 $video-aspect-ratio: string.unquote("16 / 9");
+$opacity-disabled: 0.4; // disabled icon buttons and controls
+$hairline: 1px; // visually-hidden box size
+$dialog-max-height: 90vh; // modal dialogs scroll inside this
+$viewer-height: 70vh; // watermarked document viewer
 
 $breakpoints: (
   sm: 640px,

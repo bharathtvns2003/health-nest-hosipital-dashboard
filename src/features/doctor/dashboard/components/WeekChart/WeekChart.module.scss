@@ -65,7 +65,7 @@
   background-image: linear-gradient(to top, $color-primary, $color-secondary);
 }
 
-.peak {
+.today {
   background-image: linear-gradient(to top, $color-secondary-hover, alpha($color-secondary, 70%));
   box-shadow: shadow(glow);
 }

@@ -1,0 +1,51 @@
+@use "abstracts" as *;
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) spacing(20) spacing(8);
+  gap: spacing(2);
+}
+
+.input {
+  @include input;
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: radius(md);
+  background: transparent;
+  color: $color-text-muted;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-danger-soft;
+    color: $color-danger;
+  }
+}
+
+.icon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1);
+  margin-top: spacing(3);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-primary-hover;
+  cursor: pointer;
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { IconCheck } from "@/components/icons";
 import styles from "./Toast.module.scss";
 
@@ -14,6 +14,10 @@ type ToastProps = {
 
 /** Bottom-centre confirmation that closes itself. Pass a stable onClose. */
 export function Toast({ message, show, onClose, duration }: ToastProps) {
+  // Keep the last message while the toast fades out; callers often clear it on close.
+  const [shown, setShown] = useState(message);
+  if (message && message !== shown) setShown(message);
+
   useEffect(() => {
     if (!show) return;
     const timer = window.setTimeout(onClose, duration);
@@ -21,12 +25,17 @@ export function Toast({ message, show, onClose, duration }: ToastProps) {
   }, [show, duration, onClose]);
 
   return (
-    <div role="status" aria-live="polite" className={`${styles.toast} ${show ? styles.visible : ""}`}>
+    <div
+      role="status"
+      aria-live="polite"
+      aria-hidden={!show}
+      className={`${styles.toast} ${show ? styles.visible : ""}`}
+    >
       <div className={styles.body}>
         <span className={styles.check}>
           <IconCheck className={styles.checkIcon} />
         </span>
-        {message}
+        {message || shown}
       </div>
     </div>
   );

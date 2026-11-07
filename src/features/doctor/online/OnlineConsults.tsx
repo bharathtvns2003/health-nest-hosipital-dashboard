@@ -1,78 +1,26 @@
-"use client";
-
+import Link from "next/link";
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
+import { IconVideo } from "@/components/icons";
 import { ONLINE_CONFIG } from "@/config/doctor/online.config";
-import { CallLobby } from "./components/CallLobby/CallLobby";
-import { CallStage } from "./components/CallStage/CallStage";
-import { CallTypeToggle } from "./components/CallTypeToggle/CallTypeToggle";
-import { OnlineQueue } from "./components/OnlineQueue/OnlineQueue";
-import { OnlineStats } from "./components/OnlineStats/OnlineStats";
-import { useOnlineConsults } from "./online.logic";
+import { DOCTOR_ROUTES } from "@/config/doctor/routes.config";
 import styles from "./OnlineConsults.module.scss";
 
+/** Placeholder until the backend supports online consultations. */
 export function OnlineConsults() {
-  const o = useOnlineConsults();
-  const { labels } = ONLINE_CONFIG;
-
   return (
     <>
-      <DoctorHeader title={labels.title} />
+      <DoctorHeader title={ONLINE_CONFIG.title} />
       <div className={styles.page}>
-        {o.isLoading || o.error ? (
-          <p className={o.error ? styles.error : styles.message}>{o.error ?? labels.loading}</p>
-        ) : (
-          <>
-            <div className={styles.intro}>
-              <div>
-                <h2 className={styles.heading}>{labels.heading}</h2>
-                <p className={styles.subtitle}>{o.summary}</p>
-              </div>
-              {!o.inCall && (
-                <CallTypeToggle
-                  value={o.callType}
-                  onChange={o.onCallTypeChange}
-                  label={labels.callType}
-                />
-              )}
-            </div>
-
-            <div className={styles.grid}>
-              <OnlineQueue
-                rows={o.rows}
-                activeId={o.activeId}
-                locked={o.inCall}
-                onSelect={o.onSelect}
-              />
-
-              <div className={styles.main}>
-                {o.inCall && o.active ? (
-                  <CallStage
-                    patient={o.active}
-                    callType={o.callType}
-                    clock={o.clock}
-                    muted={o.muted}
-                    cameraOff={o.cameraOff}
-                    onToggleMute={o.onToggleMute}
-                    onToggleCamera={o.onToggleCamera}
-                    onEnd={o.onEndCall}
-                  />
-                ) : (
-                  <>
-                    <CallLobby
-                      patient={o.active}
-                      callType={o.callType}
-                      canJoinNext={o.nextWaiting !== null}
-                      onCallTypeChange={o.onCallTypeChange}
-                      onJoin={o.onJoin}
-                      onJoinNext={o.onJoinNext}
-                    />
-                    <OnlineStats stats={o.stats} />
-                  </>
-                )}
-              </div>
-            </div>
-          </>
-        )}
+        <section className={styles.card}>
+          <span className={styles.icon}>
+            <IconVideo className={styles.iconSvg} aria-hidden />
+          </span>
+          <h2 className={styles.heading}>{ONLINE_CONFIG.heading}</h2>
+          <p className={styles.body}>{ONLINE_CONFIG.body}</p>
+          <Link href={DOCTOR_ROUTES.dashboard} className={styles.button}>
+            {ONLINE_CONFIG.backToDashboard}
+          </Link>
+        </section>
       </div>
     </>
   );

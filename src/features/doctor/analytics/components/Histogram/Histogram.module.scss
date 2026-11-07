@@ -31,6 +31,22 @@
   max-width: spacing(12);
   height: var(--bar-height);
   border-radius: radius(md) radius(md) 0 0;
+  transition: opacity duration(fast);
+}
+
+// Hovering a bar dims the rest; its value shows in the tooltip.
+.chart:hover .bar {
+  opacity: 0.55;
+}
+
+.column:hover .bar {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
 }
 
 .value {
@@ -50,6 +66,30 @@
   margin-top: spacing(2);
   font-size: font-size(xs);
   color: $color-text-muted;
+
+  // Keep the line's height when the label is hidden, so every bar shares one baseline.
+  &:empty::before {
+    content: "\00a0";
+  }
+}
+
+// One bar per day: the gaps shrink to hairlines so 365 bars still fit, and the
+// few labels shown (every nth) may run past their narrow column.
+.dense {
+  gap: $hairline;
+
+  .bar {
+    border-radius: radius(xs) radius(xs) 0 0;
+  }
+
+  .track {
+    padding-top: 0;
+  }
+
+  .label {
+    max-width: none;
+    overflow: visible;
+  }
 }
 
 .primary .bar {

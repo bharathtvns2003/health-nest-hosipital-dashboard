@@ -1,61 +1,82 @@
-import { IconCalendar, IconClock } from "@/components/icons";
+import { IconBack, IconCalendar, IconChevron, IconClock } from "@/components/icons";
 import { SCHEDULE_CONFIG } from "@/config/doctor/schedule.config";
-import type { DayTab, ScheduleDay } from "../../schedule.logic";
+import type { SlotView } from "../../schedule.types";
 import styles from "./SlotGrid.module.scss";
 
 type SlotGridProps = {
-  tab: DayTab;
-  day: ScheduleDay;
-  onToggleSlot: (slot: number) => void;
-  onToggleWorkingDay: () => void;
+  title: string;
+  date: string;
+  isToday: boolean;
+  isPast: boolean;
+  isLoading: boolean;
+  isWorkingDay: boolean;
+  slotLength: string | null;
+  slots: SlotView[];
+  onPrevious: () => void;
+  onNext: () => void;
+  onToday: () => void;
+  onPickDate: (date: string) => void;
+  onSlot: (slot: SlotView, index: number) => void;
 };
 
-/** Slots of one day: toggle the working day, block or re-open slots. */
-export function SlotGrid({ tab, day, onToggleSlot, onToggleWorkingDay }: SlotGridProps) {
-  const { labels, statusLabels } = SCHEDULE_CONFIG;
+/** One day's slots from the backend grid; open slots can be selected to block, booked ones open the visit. */
+export function SlotGrid(props: SlotGridProps) {
+  const { day: labels } = SCHEDULE_CONFIG;
 
   return (
     <section className={styles.panel}>
       <div className={styles.header}>
-        <h3 className={styles.title}>
-          <IconClock className={styles.titleIcon} /> {tab.weekday}, {tab.label}
-        </h3>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={day.working}
-          onClick={onToggleWorkingDay}
-          className={styles.switchButton}
-        >
-          <span className={`${styles.track} ${day.working ? styles.trackOn : ""}`}>
-            <span className={styles.knob} />
-          </span>
-          {labels.workingDay}
+        <button type="button" onClick={props.onPrevious} className={styles.nav} aria-label={labels.previous}>
+          <IconBack className={styles.navIcon} />
         </button>
+        <h3 className={styles.title}>
+          <IconClock className={styles.titleIcon} aria-hidden /> {props.title}
+        </h3>
+        <button type="button" onClick={props.onNext} className={styles.nav} aria-label={labels.next}>
+          <IconChevron className={styles.navIcon} />
+        </button>
+        <span className={styles.tools}>
+          <input
+            type="date"
+            value={props.date}
+            onChange={(e) => props.onPickDate(e.target.value)}
+            className={styles.dateInput}
+            aria-label={props.title}
+          />
+          {!props.isToday && (
+            <button type="button" onClick={props.onToday} className={styles.today}>
+              {labels.today}
+            </button>
+          )}
+        </span>
       </div>
+      {props.slotLength && <p className={styles.slotLength}>{props.slotLength}</p>}
 
-      {day.working ? (
+      {props.isLoading ? null : props.isWorkingDay ? (
         <div className={styles.grid}>
-          {day.slots.map((slot, i) => (
+          {props.slots.map((slot, i) => (
             <button
-              key={slot.time}
+              key={slot.key}
               type="button"
-              onClick={() => onToggleSlot(i)}
-              disabled={slot.status === "booked"}
-              className={`${styles.slot} ${styles[slot.status]}`}
+              onClick={() => props.onSlot(slot, i)}
+              disabled={!slot.isClickable}
+              className={`${styles.slot} ${slot.isSelected ? styles.selected : styles[slot.status]} ${
+                slot.isElapsed ? styles.elapsed : ""
+              }`}
             >
               {slot.time}
-              <div className={styles.slotStatus}>{statusLabels[slot.status]}</div>
+              <div className={styles.slotStatus}>{slot.label}</div>
             </button>
           ))}
         </div>
       ) : (
         <div className={styles.empty}>
-          <IconCalendar className={styles.emptyIcon} />
-          <p className={styles.emptyText}>{labels.dayOff}</p>
+          <IconCalendar className={styles.emptyIcon} aria-hidden />
+          <p className={styles.emptyText}>{labels.notWorking}</p>
+          <p className={styles.tip}>{labels.notWorkingHint}</p>
         </div>
       )}
-      <p className={styles.tip}>{labels.tip}</p>
+      <p className={styles.tip}>{props.isPast ? labels.tipPast : labels.tip}</p>
     </section>
   );
 }

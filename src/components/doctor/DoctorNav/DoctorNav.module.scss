@@ -46,15 +46,3 @@
   text-align: left;
 }
 
-.badge {
-  display: grid;
-  place-items: center;
-  min-width: spacing(5);
-  height: spacing(5);
-  padding: 0 spacing(1.5);
-  border-radius: radius(pill);
-  background: $color-danger;
-  font-size: font-size(xs);
-  font-weight: font-weight(bold);
-  color: $color-on-danger;
-}

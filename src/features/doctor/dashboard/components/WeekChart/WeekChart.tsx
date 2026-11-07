@@ -3,10 +3,10 @@ import Link from "next/link";
 import { IconChevron } from "@/components/icons";
 import { DASHBOARD_CONFIG } from "@/config/doctor/dashboard.config";
 import { DOCTOR_ROUTES } from "@/config/doctor/routes.config";
-import type { WeekBar } from "../../dashboard.logic";
+import type { WeekBar } from "../../dashboard.types";
 import styles from "./WeekChart.module.scss";
 
-/** Consultations per day; the whole card links to analytics. */
+/** Completed consultations per day this week (today highlighted); the whole card links to analytics. */
 export function WeekChart({ bars }: { bars: WeekBar[] }) {
   const { labels } = DASHBOARD_CONFIG;
 
@@ -25,7 +25,7 @@ export function WeekChart({ bars }: { bars: WeekBar[] }) {
         {bars.map((bar) => (
           <div
             key={bar.date}
-            className={`${styles.bar} ${bar.isPeak ? styles.peak : ""}`}
+            className={`${styles.bar} ${bar.isToday ? styles.today : ""}`}
             role="img"
             aria-label={bar.ariaLabel}
             // Allowed exception: one CSS variable for a runtime value.

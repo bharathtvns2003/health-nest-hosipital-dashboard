@@ -3,55 +3,48 @@
 .page {
   max-width: $content-max-width-wide;
   margin: 0 auto;
-  padding-top: spacing(1);
+  padding-top: spacing(6);
 }
 
-.intro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: spacing(4);
+.card {
+  @include panel(spacing(10));
+  max-width: $dialog-width;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: spacing(16);
+  height: spacing(16);
+  margin: 0 auto;
+  border-radius: radius(round);
+  background: $color-primary-soft;
+  color: $color-primary;
+}
+
+.iconSvg {
+  width: spacing(8);
+  height: spacing(8);
 }
 
 .heading {
+  margin-top: spacing(5);
   font-size: font-size("2xl");
   font-weight: font-weight(extrabold);
-  letter-spacing: letter-spacing(display);
   color: $color-text-primary;
 }
 
-.subtitle {
+.body {
+  margin-top: spacing(2);
   font-size: font-size(md);
   color: $color-text-tertiary;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: spacing(5);
-  margin-top: spacing(5);
-
-  @include respond-to(xl) {
-    grid-template-columns: $aside-width minmax(0, 1fr);
-    align-items: start;
-  }
-}
-
-.main {
-  display: flex;
-  flex-direction: column;
-  gap: spacing(5);
-  min-width: 0;
-}
-
-.message {
+.button {
+  @include button-brand;
+  display: inline-flex;
   margin-top: spacing(6);
-  color: $color-text-tertiary;
-}
-
-.error {
-  margin-top: spacing(6);
-  font-size: font-size(md);
-  color: $color-danger;
+  padding: spacing(3) spacing(6);
 }

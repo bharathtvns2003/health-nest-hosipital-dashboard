@@ -1,0 +1,95 @@
+@use "abstracts" as *;
+
+.timeline {
+  margin-left: spacing(1);
+  border-left: $border-width-thick solid $color-border-primary;
+}
+
+.item {
+  position: relative;
+  padding: 0 0 spacing(6) spacing(6);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+// Centred on the rail: half the dot plus half the rail, pulled left.
+.dot {
+  position: absolute;
+  top: spacing(1.5);
+  left: calc(-1 * (spacing(1.5) + $border-width-thick / 2));
+  width: spacing(3);
+  height: spacing(3);
+  border: $border-width-thick solid $color-bg-surface;
+  border-radius: radius(round);
+  background: $color-secondary;
+}
+
+.date {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.source {
+  font-size: font-size(base);
+  font-weight: font-weight(medium);
+  color: $color-primary;
+}
+
+.note {
+  margin-top: spacing(1);
+  font-size: font-size(md);
+  line-height: line-height(normal);
+  color: $color-text-secondary;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing(2);
+}
+
+.medicines {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1);
+  margin-top: spacing(2);
+}
+
+.medicine {
+  display: flex;
+  align-items: flex-start;
+  gap: spacing(2);
+  font-size: font-size(md);
+  color: $color-text-label;
+}
+
+.medicineIcon {
+  flex-shrink: 0;
+  width: spacing(4);
+  height: spacing(4);
+  margin-top: spacing(0.5);
+  color: $color-primary;
+}
+
+.pages {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1.5);
+  margin-top: spacing(2);
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-primary-hover;
+  cursor: pointer;
+}
+
+.pagesIcon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}
