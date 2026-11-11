@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Avatar } from "@/components/doctor/Avatar/Avatar";
+import { Avatar } from "@/components/Avatar/Avatar";
 import { IconStetho } from "@/components/icons";
 import { DASHBOARD_CONFIG } from "@/config/doctor/dashboard.config";
 import type { QueueRow } from "../../dashboard.types";

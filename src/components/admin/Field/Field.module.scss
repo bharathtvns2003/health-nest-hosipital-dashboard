@@ -1,0 +1,30 @@
+@use "abstracts" as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1.5);
+  min-width: 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.label {
+  @include eyebrow;
+}
+
+.hint {
+  font-size: font-size(xs);
+  color: $color-text-tertiary;
+}
+
+.invalid {
+  color: $color-danger;
+}
+
+// Inputs and selects inside a field share one look; :where keeps it easy to override.
+.field :where(input:not([type="checkbox"]), select) {
+  @include input;
+}

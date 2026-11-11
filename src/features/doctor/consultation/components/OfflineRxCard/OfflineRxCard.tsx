@@ -1,5 +1,5 @@
 import { FileDrop } from "@/components/doctor/FileDrop/FileDrop";
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { Pill } from "@/components/Pill/Pill";
 import { IconCheck } from "@/components/icons";
 import { CONSULTATION_CONFIG } from "@/config/doctor/consultation.config";
 import { fillTemplate } from "@/utils/string.utils";

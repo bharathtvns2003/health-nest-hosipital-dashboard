@@ -1,4 +1,4 @@
-import type { VerifyRequest, VerifyResponse } from "@/features/doctor/sign-in/sign-in.types";
+import type { VerifyRequest, VerifyResponse } from "@/features/auth/sign-in/sign-in.types";
 import { fail, ok, readJson } from "@/app/api/doctor/_mocks/http";
 
 // Mock of POST /auth/verify. Like the backend's dev mode, it accepts

@@ -1,0 +1,45 @@
+@use "abstracts" as *;
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing(2);
+  margin-bottom: spacing(4);
+}
+
+.chip {
+  padding: spacing(1.5) spacing(3.5);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(pill);
+  background: $color-bg-surface;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-secondary;
+  cursor: pointer;
+  transition:
+    background duration(base),
+    color duration(base);
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.active,
+.active:hover {
+  border-color: $color-primary;
+  background: $color-primary;
+  color: $color-on-primary;
+}
+
+@media (pointer: coarse) {
+  .chip {
+    min-height: spacing(11);
+  }
+}

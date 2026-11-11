@@ -1,0 +1,120 @@
+@use "abstracts" as *;
+
+.step {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: spacing(5);
+
+  @include respond-to(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.summary {
+  align-self: start;
+  padding: spacing(4);
+  border-radius: radius(lg);
+  background: $color-bg-surface-muted;
+}
+
+.summaryTitle {
+  margin-bottom: spacing(3);
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2.5);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: spacing(3);
+  font-size: font-size(sm);
+
+  dt {
+    color: $color-text-tertiary;
+  }
+
+  dd {
+    font-weight: font-weight(semibold);
+    color: $color-text-primary;
+    text-align: right;
+  }
+}
+
+.highlight {
+  color: $color-primary;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1.5);
+}
+
+.label {
+  @include eyebrow;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: spacing(2);
+}
+
+.mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing(1.5);
+  padding: spacing(2.5);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(md);
+  background: $color-bg-surface;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.modeActive {
+  border-color: $color-primary;
+  background: $color-primary-subtle;
+  color: $color-primary;
+}
+
+.modeIcon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.textarea {
+  @include input;
+  resize: vertical;
+}
+
+.hint {
+  font-size: font-size(xs);
+  color: $color-text-tertiary;
+}
+
+.mode:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

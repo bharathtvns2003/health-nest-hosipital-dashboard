@@ -1,0 +1,85 @@
+@use "abstracts" as *;
+
+.wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.select {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  appearance: none;
+  border: $border-width solid $color-border-primary;
+  background: $color-bg-surface;
+  font-family: inherit;
+  color: $color-text-primary;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color duration(base);
+
+  &:hover {
+    border-color: $color-border-strong;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    background: $color-bg-surface-muted;
+    cursor: not-allowed;
+  }
+}
+
+// Same distance from the right edge as the text has from the left.
+.arrow {
+  position: absolute;
+  right: spacing(3);
+  width: spacing(3.5);
+  height: spacing(3.5);
+  color: $color-text-tertiary;
+  transform: rotate(90deg);
+  pointer-events: none;
+}
+
+.chip .select {
+  padding: spacing(2) spacing(9) spacing(2) spacing(3);
+  border-radius: radius(md);
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-secondary;
+}
+
+.field,
+.compact {
+  display: flex;
+  width: 100%;
+}
+
+.field .select {
+  padding: spacing(2.5) spacing(10) spacing(2.5) spacing(3.5);
+  border-width: $border-width-input;
+  border-radius: radius(lg);
+  font-size: font-size(base);
+}
+
+.field .arrow {
+  right: spacing(3.5);
+}
+
+// Matches the side panel's smaller text inputs.
+.compact .select {
+  padding: spacing(2) spacing(9) spacing(2) spacing(3);
+  border-width: $border-width-input;
+  border-radius: radius(lg);
+  font-size: font-size(sm);
+}
+
+@media (pointer: coarse) {
+  .select {
+    min-height: spacing(11);
+  }
+}

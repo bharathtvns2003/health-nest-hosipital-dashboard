@@ -1,5 +1,5 @@
 import { createReducer } from "@/utils/store.utils";
-import { fetchProfile, resetProfile, saveProfile, setPresence, signOut } from "./profile.actions";
+import { fetchProfile, resetProfile, saveProfile, setPresence } from "./profile.actions";
 import type { ProfileState } from "./profile.types";
 
 const initialState: ProfileState = {
@@ -8,7 +8,6 @@ const initialState: ProfileState = {
   error: null,
   saveStatus: "idle",
   saveError: null,
-  signOutStatus: "idle",
 };
 
 export const profileReducer = createReducer(initialState, (on) => [
@@ -24,7 +23,4 @@ export const profileReducer = createReducer(initialState, (on) => [
     ...state,
     data: state.data ? { ...state.data, currentStatus } : null,
   })),
-  on(signOut.request, (state) => ({ ...state, signOutStatus: "loading" })),
-  on(signOut.success, () => ({ ...initialState, signOutStatus: "succeeded" })),
-  on(signOut.failure, () => ({ ...initialState, signOutStatus: "succeeded" })),
 ]);

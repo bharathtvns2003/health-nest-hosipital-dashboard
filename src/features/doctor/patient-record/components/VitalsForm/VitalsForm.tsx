@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
-import { Modal } from "@/components/doctor/Modal/Modal";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Modal } from "@/components/Modal/Modal";
 import { PATIENT_RECORD_CONFIG } from "@/config/doctor/patient-record.config";
 import type { VitalField } from "../../patient-record.types";
 import styles from "./VitalsForm.module.scss";

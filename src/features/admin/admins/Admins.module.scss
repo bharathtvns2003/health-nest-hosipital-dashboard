@@ -1,0 +1,28 @@
+@use "abstracts" as *;
+
+.primary {
+  @include button-base;
+  @include button-variant(primary);
+  border-radius: radius(pill);
+}
+
+.icon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.error {
+  margin-bottom: spacing(4);
+}
+
+.message {
+  padding: spacing(10) 0;
+  text-align: center;
+  color: $color-text-tertiary;
+}
+
+@media (pointer: coarse) {
+  .primary {
+    min-height: spacing(11);
+  }
+}

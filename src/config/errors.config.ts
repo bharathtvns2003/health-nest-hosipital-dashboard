@@ -8,7 +8,7 @@ export const API_ERROR_MESSAGES = {
   /** Any HTTP_5xx: the server failed, not the request. */
   SERVER: "The server ran into a problem. Please try again in a moment.",
   SESSION_EXPIRED: "Your session has ended. Please sign in again.",
-  WRONG_ROLE: "Your account isn't set up as a doctor at this facility.",
+  WRONG_ROLE: "Your account doesn't have this role at this facility.",
   UNKNOWN: "Something went wrong. Please try again.",
 } as const;
 

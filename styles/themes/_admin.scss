@@ -6,5 +6,15 @@
 // in styles/abstracts/_variables.scss, and -hover / -soft / -subtle variants
 // are derived from their base color unless set here. Unknown keys fail the build.
 //
-// Example:  $theme: ("primary": #5b7fe8, "secondary": #7dddb8);
-$theme: ();
+// Like the front desk: the default status colours and faded greys fall below WCAG AA
+// (4.5:1) as small text on white and on their own 15% tints. These darker shades keep
+// the same hues and pass on both.
+$theme: (
+  "success": #17704f,
+  "warning": #8d5300,
+  "info": #3451b8,
+  "danger": #b8325a,
+  "text-secondary": #3a534d,
+  "text-tertiary": #4f6661,
+  "text-muted": #586e69,
+);

@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { FileDrop } from "@/components/doctor/FileDrop/FileDrop";
-import { Modal } from "@/components/doctor/Modal/Modal";
+import { Modal } from "@/components/Modal/Modal";
 import { PATIENT_RECORD_CONFIG } from "@/config/doctor/patient-record.config";
 import { fillTemplate } from "@/utils/string.utils";
 import styles from "./ReportForm.module.scss";

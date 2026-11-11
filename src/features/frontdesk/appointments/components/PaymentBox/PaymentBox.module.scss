@@ -1,0 +1,93 @@
+@use "abstracts" as *;
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(3);
+  padding: spacing(3);
+  border-radius: radius(lg);
+  background: $color-bg-surface-muted;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+}
+
+.title {
+  flex: 1;
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-text-label;
+}
+
+.amount {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.detail {
+  margin-top: spacing(-2);
+  font-size: font-size(xs);
+  color: $color-text-tertiary;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: spacing(2);
+}
+
+.field {
+  display: flex;
+  flex: 1 1 spacing(28);
+  flex-direction: column;
+  gap: spacing(1);
+}
+
+.label {
+  @include eyebrow;
+}
+
+.input {
+  @include input;
+  padding: spacing(2) spacing(3);
+  font-size: font-size(sm);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing(2);
+}
+
+.primary,
+.secondary,
+.ghost {
+  @include button-base;
+  padding: spacing(2) spacing(3);
+  font-size: font-size(sm);
+}
+
+.primary {
+  @include button-variant(primary);
+}
+
+.secondary {
+  @include button-variant(outline);
+}
+
+.ghost {
+  @include button-variant(ghost);
+}
+
+@media (pointer: coarse) {
+  .primary,
+  .secondary,
+  .ghost {
+    min-height: spacing(11);
+  }
+}

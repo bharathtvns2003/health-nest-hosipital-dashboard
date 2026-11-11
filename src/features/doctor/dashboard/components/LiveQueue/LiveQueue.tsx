@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
-import { Avatar } from "@/components/doctor/Avatar/Avatar";
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Avatar } from "@/components/Avatar/Avatar";
+import { Pill } from "@/components/Pill/Pill";
 import { DASHBOARD_CONFIG } from "@/config/doctor/dashboard.config";
 import type { MitraReadiness, QueueRow } from "../../dashboard.types";
 import { MitraPill } from "../MitraPill/MitraPill";

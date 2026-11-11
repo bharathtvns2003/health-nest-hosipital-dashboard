@@ -1,0 +1,157 @@
+@use "sass:map";
+@use "abstracts" as *;
+
+.card {
+  overflow-x: auto;
+  border: $border-width solid $color-border-primary;
+  border-radius: $radius;
+  background: $color-bg-surface;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: font-size(base);
+
+  th {
+    @include eyebrow;
+    padding: spacing(3) spacing(4);
+    background: $color-bg-surface-muted;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: spacing(3) spacing(4);
+    border-top: $border-width solid $color-border-primary;
+    vertical-align: middle;
+  }
+}
+
+.caption {
+  @include visually-hidden;
+}
+
+.row {
+  cursor: pointer;
+  transition: background duration(base);
+
+  &:hover {
+    background: $color-bg-hover;
+  }
+}
+
+.selected,
+.selected:hover {
+  background: $color-primary-subtle;
+}
+
+.patient {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+}
+
+.name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(base);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.strong {
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+  white-space: nowrap;
+}
+
+.sub {
+  margin-top: spacing(0.5);
+  font-size: font-size(xs);
+  color: $color-text-tertiary;
+  white-space: nowrap;
+}
+
+.token {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: spacing(9);
+  padding: spacing(1) spacing(2);
+  border-radius: radius(sm);
+  background: $color-primary-subtle;
+  font-weight: font-weight(bold);
+  color: $color-primary;
+  white-space: nowrap;
+}
+
+.empty {
+  padding: spacing(10) spacing(4);
+  text-align: center;
+  color: $color-text-tertiary;
+}
+
+.clear {
+  @include button-base;
+  @include button-variant(outline);
+  margin-top: spacing(3);
+  font-size: font-size(sm);
+}
+
+// Phones: each visit becomes a card (patient on top; time, doctor and status below)
+// instead of a table that has to scroll sideways.
+@media (width < map.get($breakpoints, sm)) {
+  .table thead {
+    @include visually-hidden;
+  }
+
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table .row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: spacing(2) spacing(3);
+    padding: spacing(3) spacing(4);
+    border-top: $border-width solid $color-border-primary;
+  }
+
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+
+  // Token and patient on top; then sitting | doctor, and fee | status.
+  .table .patientCell {
+    grid-column: 2 / -1;
+  }
+
+  .table .row td:nth-child(3),
+  .table .row td:nth-child(5) {
+    grid-column: 1 / 3;
+  }
+
+  .table .doctorCell,
+  .table .statusCell {
+    text-align: right;
+  }
+}
+
+// Touch screens: the patient name is a comfortable target on its own.
+@media (pointer: coarse) {
+  .name {
+    min-height: spacing(11);
+  }
+}

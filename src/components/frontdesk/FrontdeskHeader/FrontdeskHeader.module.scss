@@ -1,0 +1,42 @@
+@use "abstracts" as *;
+
+// Sticks to the top of the layout's scrolling main column.
+// Phones: scrolls away with the page; pinned it would cover a fifth of the screen.
+.header {
+  position: static;
+  top: 0;
+  z-index: z(sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing(4);
+  min-height: spacing(18);
+  padding: spacing(3) 0;
+  background: $color-bg-app;
+
+  @include respond-to(md) {
+    position: sticky;
+    padding: 0;
+  }
+}
+
+.title {
+  font-size: font-size("2xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  color: $color-text-primary;
+}
+
+// Takes a full row on narrow screens (search box), sits on the right on wide ones.
+.actions {
+  display: flex;
+  flex: 1 1 spacing(60);
+  align-items: center;
+  justify-content: flex-end;
+  gap: spacing(3);
+  margin-left: auto;
+
+  @include respond-to(lg) {
+    flex: 0 0 auto;
+  }
+}

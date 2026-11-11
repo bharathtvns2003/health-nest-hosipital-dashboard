@@ -1,4 +1,4 @@
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { Pill } from "@/components/Pill/Pill";
 import { PATIENT_RECORD_CONFIG } from "@/config/doctor/patient-record.config";
 import type { ConditionRow } from "../../patient-record.types";
 import styles from "./ConditionList.module.scss";

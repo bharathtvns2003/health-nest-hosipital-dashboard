@@ -1,6 +1,6 @@
 "use client";
 
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
 import { SectionCard } from "@/components/doctor/SectionCard/SectionCard";
 import { Toast } from "@/components/Toast/Toast";

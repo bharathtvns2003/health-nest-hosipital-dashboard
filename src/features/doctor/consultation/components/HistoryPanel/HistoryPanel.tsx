@@ -1,7 +1,7 @@
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
-import { Callout } from "@/components/doctor/Callout/Callout";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Callout } from "@/components/Callout/Callout";
 import { InvestigationList } from "@/components/doctor/InvestigationList/InvestigationList";
-import { Modal } from "@/components/doctor/Modal/Modal";
+import { Modal } from "@/components/Modal/Modal";
 import { PrescriptionTimeline } from "@/components/doctor/PrescriptionTimeline/PrescriptionTimeline";
 import { CONSULTATION_CONFIG, HISTORY_TABS } from "@/config/doctor/consultation.config";
 import type { InvestigationRow, PrescriptionEntry } from "@/features/doctor/patient-record/patient-record.types";

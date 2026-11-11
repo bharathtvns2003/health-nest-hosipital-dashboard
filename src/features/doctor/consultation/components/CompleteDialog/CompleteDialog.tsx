@@ -1,4 +1,4 @@
-import { Modal } from "@/components/doctor/Modal/Modal";
+import { Modal } from "@/components/Modal/Modal";
 import { CONSULTATION_CONFIG } from "@/config/doctor/consultation.config";
 import type { CompleteSummary } from "../../consultation.types";
 import styles from "./CompleteDialog.module.scss";

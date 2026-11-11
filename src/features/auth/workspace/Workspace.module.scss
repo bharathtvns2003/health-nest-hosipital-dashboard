@@ -1,0 +1,122 @@
+@use "abstracts" as *;
+
+@include rise-keyframes;
+
+.page {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 100vh;
+  padding: spacing(10) spacing(6);
+  background: $color-bg-app;
+}
+
+.content {
+  @include rise;
+  width: 100%;
+  max-width: $dialog-width;
+}
+
+.title {
+  margin-top: spacing(8);
+  font-size: font-size("4xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  line-height: line-height(tight);
+  color: $color-text-primary;
+}
+
+.subtitle {
+  margin-top: spacing(2);
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(3);
+  margin-top: spacing(6);
+}
+
+.option {
+  @include card-interactive;
+  display: flex;
+  align-items: center;
+  gap: spacing(4);
+  width: 100%;
+  padding: spacing(5);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: $opacity-disabled;
+    cursor: not-allowed;
+  }
+}
+
+.initial {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: spacing(11);
+  height: spacing(11);
+  border-radius: radius(xl);
+  background: $color-primary-soft;
+  font-size: font-size(xl);
+  font-weight: font-weight(extrabold);
+  color: $color-primary-hover;
+}
+
+// Each workspace keeps its own tint so the list reads at a glance.
+.frontdesk {
+  background: $color-secondary-soft;
+  color: $color-secondary-hover;
+}
+
+.console {
+  background: $color-bg-surface-muted;
+  color: $color-text-label;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  @include truncate;
+  font-size: font-size(lg);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.note {
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.chevron {
+  width: spacing(5);
+  height: spacing(5);
+  color: $color-text-muted;
+}
+
+.message {
+  font-size: font-size(md);
+  color: $color-text-tertiary;
+}
+
+.back {
+  margin-top: spacing(8);
+  font-size: font-size(sm);
+  text-align: center;
+  color: $color-text-muted;
+
+  a:hover {
+    color: $color-text-tertiary;
+  }
+}

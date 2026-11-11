@@ -1,4 +1,4 @@
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { Pill } from "@/components/Pill/Pill";
 import { IconDoc, IconPill } from "@/components/icons";
 import type { PrescriptionEntry } from "@/features/doctor/patient-record/patient-record.types";
 import styles from "./PrescriptionTimeline.module.scss";

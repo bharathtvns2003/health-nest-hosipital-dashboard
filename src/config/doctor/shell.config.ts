@@ -1,10 +1,12 @@
-import { DOCTOR_BRAND } from "./common.config";
+import { BRAND } from "@/config/brand.config";
 import { DOCTOR_ROUTES } from "./routes.config";
 
 /** Sidebar + header of every doctor workspace page. */
 export const DOCTOR_SHELL_CONFIG = {
-  brandName: DOCTOR_BRAND.name,
+  brandName: BRAND.name,
   roleLabel: "Doctor",
+  /** Roles whose session may open the doctor workspace (SessionGuard). */
+  staffTypes: ["DOCTOR"],
   navSection: "Clinical",
   /** Header search: submits ?q= to the patients page. */
   search: {

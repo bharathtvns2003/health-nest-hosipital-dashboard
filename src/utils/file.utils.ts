@@ -1,4 +1,4 @@
-import { FILE_UPLOAD_CONFIG } from "@/config/doctor/common.config";
+import { FILE_UPLOAD_CONFIG } from "@/config/upload.config";
 import { fillTemplate } from "@/utils/string.utils";
 
 const ALLOWED_TYPES: readonly string[] = FILE_UPLOAD_CONFIG.types;

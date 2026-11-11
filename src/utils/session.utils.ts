@@ -1,17 +1,20 @@
 import { API_CONFIG } from "@/config/api";
+import type { STAFF_TYPES } from "@/config/auth/workspace.config";
 
 // Browser-only persistence for the signed-in session. Every read is guarded:
 // on the server (prerender) and in private windows storage may be missing.
 
 export type AuthTokens = { accessToken: string; refreshToken: string };
 
-/** Who is signed in and where they are acting; set after sign-in and facility choice. */
+/** Who is signed in and in which workspace; set after sign-in and the workspace choice. */
 export type StoredSession = {
   staffId: string;
+  /** The role this session works as: decides which module's pages it may open. */
+  staffType: (typeof STAFF_TYPES)[number];
   facilityId: string;
   facilityName: string;
-  /** More than one facility: X-Facility-Id must be sent and the sidebar offers a switch. */
-  multiFacility: boolean;
+  /** The account has other workspaces (roles or facilities): the sidebar offers a switch. */
+  canSwitch: boolean;
 };
 
 const { storageKeys } = API_CONFIG;

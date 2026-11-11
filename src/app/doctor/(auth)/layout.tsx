@@ -1,6 +1,6 @@
-import { DoctorAuthLayout } from "@/components/doctor/DoctorAuthLayout/DoctorAuthLayout";
+import { AuthLayout } from "@/components/AuthLayout/AuthLayout";
 
-// Doctor pages without the sidebar: landing, sign-in and the welcome splash.
+// Doctor pages without the sidebar: the landing page and the welcome splash.
 export default function DoctorAuthGroupLayout({ children }: { children: React.ReactNode }) {
-  return <DoctorAuthLayout>{children}</DoctorAuthLayout>;
+  return <AuthLayout>{children}</AuthLayout>;
 }

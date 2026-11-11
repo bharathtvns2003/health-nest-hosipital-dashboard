@@ -1,23 +1,15 @@
-import { SCHEDULE_CONFIG, WEEK_ORDER } from "@/config/doctor/schedule.config";
-import { formatDayMonthYear, parseISODate, toApiTime, toHourMinute } from "@/utils/date.utils";
+import { SCHEDULE_CONFIG } from "@/config/doctor/schedule.config";
+import { parseISODate, toHourMinute } from "@/utils/date.utils";
 import { fillTemplate } from "@/utils/string.utils";
 import type {
-  AvailabilitySlot,
   BlockRequest,
   BlockedRange,
   DaySchedule,
-  Override,
-  OverrideDraft,
-  OverrideRequest,
-  OverrideRow,
   ScheduleChange,
-  Shift,
   SlotView,
-  WeekDraft,
-  WeekRow,
 } from "./schedule.types";
 
-const { day: dayLabels, week: weekLabels, overrides: overrideLabels, statusLabels, locale } = SCHEDULE_CONFIG;
+const { day: dayLabels, statusLabels, locale } = SCHEDULE_CONFIG;
 
 export function toDayTitle(date: string): string {
   return new Intl.DateTimeFormat(locale, SCHEDULE_CONFIG.dayTitleFormat).format(parseISODate(date));
@@ -102,70 +94,6 @@ export function toBlockedRanges(day: DaySchedule | null): BlockedRange[] {
     blockIds: r.blockIds,
     label: fillTemplate(dayLabels.blockedRange, { start: toHourMinute(r.start), end: toHourMinute(r.end) }),
   }));
-}
-
-/** The stored week as editable shifts per weekday; a day off has none. */
-export function toWeekDraft(availability: AvailabilitySlot[]): WeekDraft {
-  const draft: WeekDraft = Object.fromEntries(WEEK_ORDER.map((d) => [d, [] as Shift[]]));
-  for (const slot of availability) {
-    if (slot.isWorkingDay) draft[slot.dayOfWeek].push({ start: toHourMinute(slot.startTime), end: toHourMinute(slot.endTime) });
-  }
-  return draft;
-}
-
-/** Why a day's shifts would be refused (contract §4 availability rules), or null. */
-export function shiftError(shifts: Shift[]): string | null {
-  if (shifts.some((s) => !s.start || !s.end || s.start >= s.end)) return weekLabels.invalidRange;
-  const sorted = [...shifts].sort((a, b) => a.start.localeCompare(b.start));
-  return sorted.some((s, i) => i > 0 && s.start < sorted[i - 1].end) ? weekLabels.overlapping : null;
-}
-
-export function toWeekRows(draft: WeekDraft): WeekRow[] {
-  return WEEK_ORDER.map((dayOfWeek) => {
-    const shifts = draft[dayOfWeek] ?? [];
-    return {
-      dayOfWeek,
-      name: SCHEDULE_CONFIG.weekdays[dayOfWeek],
-      shifts,
-      isWorking: shifts.length > 0,
-      error: shiftError(shifts),
-    };
-  });
-}
-
-/** PUT body: every day appears; a day off is its only entry (contract §4). */
-export function toAvailabilityBody(draft: WeekDraft): AvailabilitySlot[] {
-  return WEEK_ORDER.flatMap<AvailabilitySlot>((dayOfWeek) => {
-    const shifts = draft[dayOfWeek] ?? [];
-    return shifts.length
-      ? shifts.map((s) => ({ dayOfWeek, isWorkingDay: true, startTime: toApiTime(s.start), endTime: toApiTime(s.end) }))
-      : [{ dayOfWeek, isWorkingDay: false, startTime: toApiTime("00:00"), endTime: toApiTime("00:00") }];
-  });
-}
-
-export function toOverrideRows(overrides: Override[]): OverrideRow[] {
-  return overrides.map((o) => {
-    const date = formatDayMonthYear(o.overrideDate, locale);
-    const type = SCHEDULE_CONFIG.overrideTypeShort[o.overrideType];
-    return {
-      overrideId: o.overrideId,
-      label:
-        o.startTime && o.endTime
-          ? fillTemplate(overrideLabels.rowTimed, { date, type, start: toHourMinute(o.startTime), end: toHourMinute(o.endTime) })
-          : fillTemplate(overrideLabels.row, { date, type }),
-      reason: o.reason,
-    };
-  });
-}
-
-export function toOverrideRequest(draft: OverrideDraft): OverrideRequest {
-  const timed = draft.overrideType !== "DAY_OFF";
-  return {
-    overrideDate: draft.overrideDate,
-    overrideType: draft.overrideType,
-    ...(timed ? { startTime: toApiTime(draft.start), endTime: toApiTime(draft.end) } : {}),
-    ...(draft.reason.trim() ? { reason: draft.reason.trim() } : {}),
-  };
 }
 
 export function toastFor(change: ScheduleChange | null): string {

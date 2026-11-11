@@ -21,18 +21,28 @@ import {
   saveAvailability,
   unblockSlots,
 } from "./schedule.actions";
-import type { OverrideDraft, ScheduleTab, Shift, SlotView, WeekDraft } from "./schedule.types";
+import type { ScheduleTab, SlotView } from "./schedule.types";
+import { HOURS_CONFIG } from "@/config/hours.config";
 import {
   toAvailabilityBody,
+  toOverrideRequest,
+  toOverrideRows,
+  toWeekDraft,
+  toWeekRows,
+  withAddedShift,
+  withDayToggled,
+  withoutShift,
+  withShift,
+  type OverrideDraft,
+  type Shift,
+  type WeekDraft,
+} from "@/utils/hours.utils";
+import {
   toBlockRangeLabel,
   toBlockRequest,
   toBlockedRanges,
   toDayTitle,
-  toOverrideRequest,
-  toOverrideRows,
   toSlotViews,
-  toWeekDraft,
-  toWeekRows,
   toastFor,
   toggleSelection,
 } from "./schedule.utils";
@@ -116,8 +126,6 @@ function useWeeklyHours(staffId: string | null) {
 
   const draft = useMemo(() => edits ?? toWeekDraft(availability.data), [edits, availability.data]);
   const rows = useMemo(() => toWeekRows(draft), [draft]);
-  const setDay = (dayOfWeek: number, shifts: Shift[]) => setEdits({ ...draft, [dayOfWeek]: shifts });
-  const { defaultShift, nextShiftEnd } = SCHEDULE_CONFIG;
 
   return {
     isLoading: availability.status === "loading" && !availability.data.length,
@@ -126,14 +134,10 @@ function useWeeklyHours(staffId: string | null) {
     rows,
     isValid: rows.every((r) => r.error === null),
     isSaving: save.status === "loading" && save.change === "week",
-    onToggleDay: (dayOfWeek: number, working: boolean) => setDay(dayOfWeek, working ? [] : [{ ...defaultShift }]),
-    onShiftChange: (dayOfWeek: number, index: number, shift: Shift) =>
-      setDay(dayOfWeek, draft[dayOfWeek].map((s, i) => (i === index ? shift : s))),
-    onAddShift: (dayOfWeek: number) => {
-      const last = draft[dayOfWeek].at(-1);
-      setDay(dayOfWeek, [...draft[dayOfWeek], { start: last?.end ?? defaultShift.start, end: nextShiftEnd }]);
-    },
-    onRemoveShift: (dayOfWeek: number, index: number) => setDay(dayOfWeek, draft[dayOfWeek].filter((_, i) => i !== index)),
+    onToggleDay: (dayOfWeek: number, working: boolean) => setEdits(withDayToggled(draft, dayOfWeek, working)),
+    onShiftChange: (dayOfWeek: number, index: number, shift: Shift) => setEdits(withShift(draft, dayOfWeek, index, shift)),
+    onAddShift: (dayOfWeek: number) => setEdits(withAddedShift(draft, dayOfWeek)),
+    onRemoveShift: (dayOfWeek: number, index: number) => setEdits(withoutShift(draft, dayOfWeek, index)),
     onSave: () => {
       if (!staffId) return;
       dispatch(saveAvailability.request({ staffId, slots: toAvailabilityBody(draft) }));
@@ -146,7 +150,7 @@ function useWeeklyHours(staffId: string | null) {
 function useDateChanges(staffId: string | null, today: string | null) {
   const dispatch = useAppDispatch();
   const { overrides, save } = useAppSelector((s) => s.schedule);
-  const { defaultShift } = SCHEDULE_CONFIG;
+  const { defaultShift } = HOURS_CONFIG;
   const [form, setForm] = useState<Omit<OverrideDraft, "overrideDate"> & { overrideDate: string | null }>({
     overrideDate: null,
     overrideType: "DAY_OFF",
@@ -157,7 +161,7 @@ function useDateChanges(staffId: string | null, today: string | null) {
 
   useEffect(() => {
     if (staffId && today) {
-      dispatch(fetchOverrides.request({ staffId, from: today, to: addDaysISO(today, SCHEDULE_CONFIG.overridesAheadDays) }));
+      dispatch(fetchOverrides.request({ staffId, from: today, to: addDaysISO(today, HOURS_CONFIG.overridesAheadDays) }));
     }
   }, [dispatch, staffId, today]);
 

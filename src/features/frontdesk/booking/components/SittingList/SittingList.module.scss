@@ -1,0 +1,58 @@
+@use "abstracts" as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1.5);
+}
+
+.sitting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: spacing(0.5);
+  padding: spacing(2.5) spacing(3);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(md);
+  background: $color-bg-surface;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $color-primary;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.range {
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+}
+
+.meta {
+  font-size: font-size(xs);
+  color: $color-text-tertiary;
+}
+
+// A sitting that has ended today can still take a token (contract §8.1), so it stays
+// pickable, only quieter.
+.over {
+  background: $color-bg-surface-muted;
+}
+
+.selected,
+.selected:hover {
+  border-color: $color-primary;
+  background: $color-primary-subtle;
+}
+
+@media (pointer: coarse) {
+  .sitting {
+    min-height: spacing(11);
+  }
+}

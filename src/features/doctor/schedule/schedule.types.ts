@@ -1,9 +1,9 @@
-import type { OVERRIDE_TYPES, SCHEDULE_TABS, SLOT_STATUSES } from "@/config/doctor/schedule.config";
+import type { SCHEDULE_TABS, SLOT_STATUSES } from "@/config/doctor/schedule.config";
+import type { AvailabilitySlot, Override } from "@/utils/hours.utils";
 import type { AsyncState, AsyncStatus } from "@/utils/store.utils";
 
 export type SlotStatus = (typeof SLOT_STATUSES)[number];
 export type ScheduleTab = (typeof SCHEDULE_TABS)[number];
-export type OverrideType = (typeof OVERRIDE_TYPES)[number];
 
 export type ScheduleSlot = {
   startTime: string;
@@ -26,34 +26,6 @@ export type DaySchedule = {
 /** POST /api/doctor/schedule/blocks: blocks every slot starting in [startTime, endTime). */
 export type BlockRequest = { date: string; startTime: string; endTime: string; reason?: string };
 export type Block = { blockId: string; date: string; startTime: string; endTime: string; reason: string | null };
-
-/** One entry of the weekly pattern (contract §4). dayOfWeek: 0 = Sunday … 6 = Saturday. */
-export type AvailabilitySlot = {
-  availabilityId?: string;
-  dayOfWeek: number;
-  isWorkingDay: boolean;
-  startTime: string;
-  endTime: string;
-};
-
-/** A one-off change to one date (contract §4). */
-export type Override = {
-  overrideId: string;
-  overrideDate: string;
-  overrideType: OverrideType;
-  startTime: string | null;
-  endTime: string | null;
-  reason: string | null;
-  notified: boolean;
-};
-
-export type OverrideRequest = {
-  overrideDate: string;
-  overrideType: OverrideType;
-  startTime?: string;
-  endTime?: string;
-  reason?: string;
-};
 
 /** Which write the doctor made last; drives the success toast and the refetch. */
 export type ScheduleChange = "block" | "unblock" | "week" | "overrideSaved" | "overrideDeleted";
@@ -79,9 +51,3 @@ export type SlotView = ScheduleSlot & {
 };
 /** Back-to-back blocks show as one range; unblocking it removes every block inside. */
 export type BlockedRange = { key: string; blockIds: string[]; label: string };
-/** A shift as the weekly editor holds it: "HH:mm" times. */
-export type Shift = { start: string; end: string };
-export type WeekDraft = Record<number, Shift[]>;
-export type WeekRow = { dayOfWeek: number; name: string; shifts: Shift[]; isWorking: boolean; error: string | null };
-export type OverrideRow = { overrideId: string; label: string; reason: string | null };
-export type OverrideDraft = { overrideDate: string; overrideType: OverrideType; start: string; end: string; reason: string };

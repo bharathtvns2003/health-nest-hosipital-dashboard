@@ -1,0 +1,31 @@
+@use "abstracts" as *;
+
+.box {
+  display: flex;
+  align-items: center;
+  border: $border-width-input solid $color-border-primary;
+  border-radius: radius(lg);
+  background: $color-bg-surface;
+
+  &:focus-within {
+    @include focus-ring;
+  }
+}
+
+.prefix {
+  padding: 0 spacing(1) 0 spacing(3.5);
+  font-size: font-size(base);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+}
+
+// Overrides the field's shared input look: the box draws the border.
+.box .input {
+  flex: 1;
+  min-width: 0;
+  padding: spacing(2.5) spacing(3.5) spacing(2.5) spacing(1);
+  border: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+}

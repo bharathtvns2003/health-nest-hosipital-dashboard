@@ -1,9 +1,9 @@
 // Staff endpoints every module uses: the caller's facilities and profile, presence,
 // weekly availability and date overrides.
 import { ENDPOINTS, STAFF_PROFILE_PATHS } from "@/constants/endpoints";
-import type { FacilityMembership } from "@/features/doctor/facility/facility.types";
+import type { FacilityMembership } from "@/features/auth/workspace/workspace.types";
 import type { PresenceStatus, ProfileUpdate, StaffProfile } from "@/features/doctor/profile/profile.types";
-import type { AvailabilitySlot, Override, OverrideRequest } from "@/features/doctor/schedule/schedule.types";
+import type { AvailabilitySlot, Override, OverrideRequest } from "@/utils/hours.utils";
 import { apiClient } from "@/utils/api.utils";
 import { joinPath } from "@/utils/path.utils";
 
@@ -27,4 +27,7 @@ export const staffApi = {
   createOverride: (staffId: string, body: OverrideRequest) =>
     apiClient.post<Override>(profilePath(staffId, STAFF_PROFILE_PATHS.overrides), body),
   deleteOverride: (overrideId: string) => apiClient.delete<void>(joinPath(ENDPOINTS.staff.overrides, overrideId)),
+  /** The doctor's vitals template: a JSON array as a string, or null (the doctor, their admin and front desk). */
+  vitalsTemplate: (staffId: string) =>
+    apiClient.get<{ staffId: string; vitalsTemplate: string | null }>(profilePath(staffId, STAFF_PROFILE_PATHS.vitalsTemplate)),
 };

@@ -1,4 +1,4 @@
-import { Callout } from "@/components/doctor/Callout/Callout";
+import { Callout } from "@/components/Callout/Callout";
 import { IconPlus } from "@/components/icons";
 import { PATIENT_RECORD_CONFIG } from "@/config/doctor/patient-record.config";
 import type { AllergyView } from "../../patient-record.types";

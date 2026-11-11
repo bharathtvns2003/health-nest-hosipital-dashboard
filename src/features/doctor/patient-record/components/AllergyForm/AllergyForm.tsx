@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
-import { Modal } from "@/components/doctor/Modal/Modal";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Modal } from "@/components/Modal/Modal";
 import {
   ALLERGEN_TYPES,
   ALLERGY_SEVERITIES,

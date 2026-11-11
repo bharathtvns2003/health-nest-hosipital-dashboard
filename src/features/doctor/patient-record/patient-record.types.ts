@@ -1,10 +1,12 @@
-import type { GENDERS, PILL_TONES } from "@/config/doctor/common.config";
+import type { GENDERS } from "@/constants/enums";
+import type { PILL_TONES } from "@/config/ui.config";
 import type {
   ALLERGEN_TYPES,
   ALLERGY_SEVERITIES,
   CONDITION_STATUSES,
   INVESTIGATION_STATUSES,
   MEAL_TIMINGS,
+  PRESCRIPTION_SOURCES,
   PRESCRIPTION_STATUSES,
 } from "@/config/doctor/patient-record.config";
 import type { AsyncState, AsyncStatus } from "@/utils/store.utils";
@@ -82,12 +84,12 @@ export type PrescriptionMedicine = {
   instructions: string | null;
 };
 
-/** One prescription (§7 own list, §8 full history). `source` null is a patient upload. */
+/** One prescription (§7 own list, §8 full history). `source` null is a patient upload; DESK_* came from the front desk. */
 export type Prescription = {
   prescriptionId: string;
   consultationId: string | null;
   issuedDate: string;
-  source: "DOCTOR_WRITTEN" | "DOCTOR_UPLOADED" | null;
+  source: Exclude<(typeof PRESCRIPTION_SOURCES)[number], "PATIENT"> | null;
   status: PrescriptionStatus;
   doctorName: string | null;
   clinicName: string | null;

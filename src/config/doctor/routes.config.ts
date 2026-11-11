@@ -14,9 +14,7 @@ export const DOCTOR_ROUTES = {
   summary: `${BASE}/summary`,
   patients: `${BASE}/patients`,
   settings: `${BASE}/settings`,
-  // Pages without the sidebar (app/doctor/(auth)).
+  // Pages without the sidebar (app/doctor/(auth)). Sign-in is shared: AUTH_ROUTES.signIn.
   landing: `${BASE}/landing`,
-  signIn: `${BASE}/sign-in`,
-  facility: `${BASE}/facility`,
   welcome: `${BASE}/welcome`,
 } as const;

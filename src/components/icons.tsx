@@ -107,3 +107,12 @@ export const IconMicOff = (p: IconProps) => (
 export const IconVideoOff = (p: IconProps) => (
   <svg {...base} {...p}><path d="M3 6h13v12H3zM16 10l5-3v10l-5-3" /><path d="m2 2 20 20" /></svg>
 );
+export const IconList = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" /></svg>
+);
+export const IconXCircle = (p: IconProps) => (
+  <svg {...base} {...p}><circle cx="12" cy="12" r="8.5" /><path d="m9 9 6 6M15 9l-6 6" /></svg>
+);
+export const IconRupee = (p: IconProps) => (
+  <svg {...base} {...p}><path d="M7 5h10M7 9h10M7 5h3a4 4 0 0 1 0 8H7l7 6" /></svg>
+);

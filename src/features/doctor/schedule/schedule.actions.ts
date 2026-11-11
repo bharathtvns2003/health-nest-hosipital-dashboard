@@ -1,5 +1,6 @@
 import { createAction, createAsyncActions } from "@/utils/store.utils";
-import type { AvailabilitySlot, Block, BlockRequest, DaySchedule, Override, OverrideRequest } from "./schedule.types";
+import type { Block, BlockRequest, DaySchedule } from "./schedule.types";
+import type { AvailabilitySlot, Override, OverrideRequest } from "@/utils/hours.utils";
 
 export const fetchDay = createAsyncActions<string, DaySchedule>("doctor/schedule/fetchDay");
 export const blockSlots = createAsyncActions<BlockRequest, Block>("doctor/schedule/blockSlots");

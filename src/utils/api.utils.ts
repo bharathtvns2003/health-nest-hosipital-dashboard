@@ -27,6 +27,11 @@ type RequestOptions = {
   form?: FormData;
   /** No Authorization header (login and refresh). */
   anonymous?: boolean;
+  /**
+   * A 401 from this route is about something else than the caller's session (the desk's
+   * consent route answers 401 for a patient's bad OTP): never refresh, resend or sign out.
+   */
+  ownUnauthorized?: boolean;
   timeoutMs?: number;
 };
 
@@ -102,9 +107,10 @@ async function fetchRaw(path: string, options: RequestOptions): Promise<Response
   const accessToken = options.anonymous ? null : getAccessToken();
   if (accessToken) {
     headers.Authorization = `Bearer ${accessToken}`;
-    // A doctor at several facilities names the one they are acting at (contract §1).
+    // A doctor at several facilities names the one they are acting at (contract §1). The
+    // console's routes belong to no facility, so a stored workspace isn't sent with them.
     const facilityId = getStoredSession()?.facilityId;
-    if (facilityId) headers["X-Facility-Id"] = facilityId;
+    if (facilityId && !path.startsWith(ENDPOINTS.platformPrefix)) headers["X-Facility-Id"] = facilityId;
   }
 
   const controller = new AbortController();
@@ -131,11 +137,23 @@ export function setAccessProblemHandler(handler: (problem: AccessProblem) => voi
   onAccessProblem = handler;
 }
 
+/** True when a 401 came from the token filter ({ code, data, error }) rather than the route's own envelope. */
+async function isSessionRejection(response: Response): Promise<boolean> {
+  try {
+    const body = (await response.clone().json()) as Record<string, unknown>;
+    return typeof body.code === "string";
+  } catch {
+    return true;
+  }
+}
+
 /** Sends a request, refreshing the token once on 401, and returns the response. */
 async function sendRaw(path: string, options: RequestOptions): Promise<Response> {
   let response = await fetchRaw(path, options);
-  // 401 always means "token problem", whatever the body shape (contract §1).
-  if (response.status === 401 && !options.anonymous && getAccessToken()) {
+  // 401 means "token problem" (contract §1), except a route's own 401 in the normal envelope.
+  const isSessionProblem =
+    response.status === 401 && (!options.ownUnauthorized || (await isSessionRejection(response)));
+  if (isSessionProblem && !options.anonymous && getAccessToken()) {
     if (!DEV_ACCESS_TOKEN && (await refreshTokens())) {
       response = await fetchRaw(path, options);
     } else {
@@ -190,20 +208,21 @@ function filesForm(files: File[]): FormData {
 // Single entry point for HTTP calls. Sagas call these; components never do.
 export const apiClient = {
   get: <T>(path: string, query?: Query) => send<T>(path, { query }),
-  post: <T>(path: string, body?: unknown, options?: { anonymous?: boolean; long?: boolean }) =>
+  post: <T>(path: string, body?: unknown, options?: { anonymous?: boolean; long?: boolean; ownUnauthorized?: boolean }) =>
     send<T>(path, {
       method: "POST",
       json: body,
       anonymous: options?.anonymous,
+      ownUnauthorized: options?.ownUnauthorized,
       timeoutMs: options?.long ? API_CONFIG.longTimeoutMs : undefined,
     }),
   put: <T>(path: string, body: unknown) => send<T>(path, { method: "PUT", json: body }),
   patch: <T>(path: string, body?: unknown, query?: Query) =>
     send<T>(path, { method: "PATCH", json: body, query }),
   delete: <T>(path: string) => send<T>(path, { method: "DELETE" }),
-  /** multipart/form-data with the files under the field name `files` (contract §1). */
-  upload: <T>(path: string, files: File[]) =>
-    send<T>(path, { method: "POST", form: filesForm(files), timeoutMs: API_CONFIG.longTimeoutMs }),
+  /** multipart/form-data with the files under the field name `files` (contract §1); PUT replaces an upload. */
+  upload: <T>(path: string, files: File[], method: "POST" | "PUT" = "POST") =>
+    send<T>(path, { method, form: filesForm(files), timeoutMs: API_CONFIG.longTimeoutMs }),
   /** A protected file or image as an object URL (for <img src> or a new tab). Revoke it when done. */
   objectUrl: async (path: string) => {
     const response = await sendWithRetry(path, { timeoutMs: API_CONFIG.longTimeoutMs });

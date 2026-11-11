@@ -1,0 +1,30 @@
+@use "abstracts" as *;
+
+.message {
+  padding: spacing(10) 0;
+  text-align: center;
+  color: $color-text-tertiary;
+}
+
+.problem {
+  max-width: $dialog-width;
+  margin: spacing(10) auto 0;
+}
+
+.title {
+  display: block;
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+}
+
+.body {
+  display: block;
+  margin-top: spacing(1);
+}
+
+.action {
+  @include button-base;
+  @include button-variant(outline);
+  margin-top: spacing(4);
+  border-radius: radius(pill);
+}

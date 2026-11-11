@@ -1,7 +1,7 @@
 "use client";
 
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
-import { Callout } from "@/components/doctor/Callout/Callout";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Callout } from "@/components/Callout/Callout";
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
 import { DOCTOR_ROUTES } from "@/config/doctor/routes.config";
 import { PATIENT_RECORD_CONFIG } from "@/config/doctor/patient-record.config";

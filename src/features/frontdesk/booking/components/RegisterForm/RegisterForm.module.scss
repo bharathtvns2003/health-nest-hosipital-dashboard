@@ -1,0 +1,88 @@
+@use "abstracts" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(3);
+  padding: spacing(4);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(lg);
+}
+
+.title {
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-text-label;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: spacing(3);
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1.5);
+}
+
+.label {
+  @include eyebrow;
+}
+
+.hint {
+  font-size: font-size(xs);
+  color: $color-text-tertiary;
+}
+
+.input {
+  @include input;
+}
+
+.toggle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: spacing(1);
+  border-radius: radius(md);
+  background: $color-bg-surface-muted;
+}
+
+.toggleButton {
+  padding: spacing(2);
+  border: 0;
+  border-radius: radius(sm);
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.toggleActive {
+  background: $color-bg-surface;
+  color: $color-text-primary;
+  box-shadow: shadow(sm);
+}
+
+.submit {
+  @include button-base;
+  @include button-variant(primary);
+  align-self: flex-start;
+}
+
+@media (pointer: coarse) {
+  .toggleButton,
+  .submit {
+    min-height: spacing(11);
+  }
+}

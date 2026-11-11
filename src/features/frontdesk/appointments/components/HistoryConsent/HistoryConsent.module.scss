@@ -1,0 +1,63 @@
+@use "abstracts" as *;
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2.5);
+  padding: spacing(3);
+  border-radius: radius(lg);
+  background: $color-bg-surface-muted;
+}
+
+.title {
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-text-label;
+}
+
+.body {
+  font-size: font-size(xs);
+  line-height: line-height(normal);
+  color: $color-text-tertiary;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing(2);
+}
+
+.input {
+  @include input;
+  flex: 1 1 spacing(36);
+  padding: spacing(2) spacing(3);
+  font-size: font-size(sm);
+}
+
+.primary,
+.secondary,
+.ghost {
+  @include button-base;
+  padding: spacing(2) spacing(3);
+  font-size: font-size(sm);
+}
+
+.primary {
+  @include button-variant(primary);
+}
+
+.secondary {
+  @include button-variant(outline);
+}
+
+.ghost {
+  @include button-variant(ghost);
+}
+
+@media (pointer: coarse) {
+  .primary,
+  .secondary,
+  .ghost {
+    min-height: spacing(11);
+  }
+}

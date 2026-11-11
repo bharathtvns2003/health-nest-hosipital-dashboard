@@ -1,0 +1,105 @@
+@use "abstracts" as *;
+
+.calendar {
+  padding: spacing(3);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(lg);
+  background: $color-bg-surface;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: spacing(2);
+}
+
+.navButton {
+  display: grid;
+  place-items: center;
+  width: spacing(7);
+  height: spacing(7);
+  border: 0;
+  border-radius: radius(sm);
+  background: transparent;
+  color: $color-text-secondary;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-subtle;
+    color: $color-primary;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.navIcon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}
+
+.month {
+  font-size: font-size(base);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: spacing(0.5);
+  text-align: center;
+}
+
+.weekday {
+  padding: spacing(1) 0;
+  font-size: font-size("2xs");
+  font-weight: font-weight(semibold);
+  color: $color-text-muted;
+}
+
+.day {
+  aspect-ratio: 1;
+  border: 0;
+  border-radius: radius(sm);
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  color: $color-text-primary;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: $color-primary-subtle;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    color: $color-text-disabled;
+    cursor: not-allowed;
+  }
+}
+
+.today {
+  font-weight: font-weight(bold);
+  color: $color-primary;
+  box-shadow: inset 0 0 0 $border-width $color-primary;
+}
+
+.selected,
+.selected:hover:not(:disabled) {
+  background: $color-primary;
+  color: $color-on-primary;
+}
+
+// A doctor's day off: struck through so it reads as unavailable, not just faded.
+@media (pointer: coarse) {
+  .navButton {
+    width: spacing(11);
+    height: spacing(11);
+  }
+}

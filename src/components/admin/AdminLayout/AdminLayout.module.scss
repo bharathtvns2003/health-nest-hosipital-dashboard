@@ -1,0 +1,103 @@
+@use "abstracts" as *;
+
+.shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: $color-bg-app;
+  color: $color-text-primary;
+}
+
+// ---- Sidebar ---------------------------------------------------------------
+
+.sidebar {
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: $sidebar-width;
+  padding: spacing(5) spacing(3);
+  background-image: linear-gradient(180deg, $color-primary-strong 0%, $color-bg-nav 100%);
+  color: $color-text-on-nav;
+
+  @include respond-to(md) {
+    display: flex;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  padding: 0 spacing(2) spacing(5);
+  line-height: line-height(snug);
+}
+
+.brandName {
+  font-size: font-size(title);
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+}
+
+.brandRole {
+  font-size: font-size("3xs");
+  font-weight: font-weight(bold);
+  letter-spacing: letter-spacing(widest);
+  text-transform: uppercase;
+  color: alpha($color-secondary, 60%);
+}
+
+.section {
+  padding: spacing(4) spacing(3) spacing(2);
+  font-size: font-size("2xs");
+  font-weight: font-weight(bold);
+  letter-spacing: letter-spacing(wider);
+  text-transform: uppercase;
+  color: alpha($color-secondary, 40%);
+}
+
+// ---- Phone top bar ---------------------------------------------------------
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing(3);
+  padding: spacing(3) spacing(4);
+  background-image: linear-gradient(90deg, $color-primary-strong 0%, $color-bg-nav 100%);
+  color: $color-text-on-nav;
+
+  @include respond-to(md) {
+    display: none;
+  }
+}
+
+.topbarBrand {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  line-height: line-height(snug);
+}
+
+// ---- Main column -----------------------------------------------------------
+// Scrolls as a whole; AdminHeader sticks to its top.
+
+.main {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 spacing(4) spacing(8);
+
+  @include respond-to(md) {
+    padding: 0 spacing(7) spacing(8);
+  }
+}

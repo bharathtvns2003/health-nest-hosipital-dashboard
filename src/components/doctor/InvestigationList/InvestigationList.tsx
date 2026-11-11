@@ -1,4 +1,4 @@
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { Pill } from "@/components/Pill/Pill";
 import { IconDoc, IconFlask, IconUpload } from "@/components/icons";
 import type { InvestigationRow } from "@/features/doctor/patient-record/patient-record.types";
 import styles from "./InvestigationList.module.scss";

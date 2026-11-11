@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import type { AvailabilitySlot } from "@/features/doctor/schedule/schedule.types";
+import type { AvailabilitySlot } from "@/utils/hours.utils";
 import { db } from "@/app/api/doctor/_mocks/db";
 import { fail, ok, readJson } from "@/app/api/doctor/_mocks/http";
 

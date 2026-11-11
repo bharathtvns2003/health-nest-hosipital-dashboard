@@ -1,6 +1,7 @@
 // Everything the doctor Dashboard (home) page displays or tunes. No literals
 // in the feature or its components; add them here instead.
-import type { KPI_ICONS, PILL_TONES } from "./common.config";
+import type { KPI_ICONS } from "./common.config";
+import type { PILL_TONES } from "@/config/ui.config";
 
 export const KPI_IDS = ["patientsToday", "waiting", "avgConsult"] as const;
 /** Whether the Mitra summary for a queue row can be opened yet. */

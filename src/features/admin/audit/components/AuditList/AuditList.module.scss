@@ -1,0 +1,110 @@
+@use "abstracts" as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(3);
+  transition: opacity duration(base);
+}
+
+.refreshing {
+  opacity: $opacity-disabled;
+}
+
+.entry {
+  padding: spacing(4);
+  border: $border-width solid $color-border-primary;
+  border-radius: $radius;
+  background: $color-bg-surface;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: spacing(2);
+}
+
+.action {
+  font-size: font-size(md);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.at {
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing(1) spacing(3);
+  margin-top: spacing(1);
+  font-size: font-size(sm);
+  color: $color-text-secondary;
+}
+
+.actor {
+  font-weight: font-weight(semibold);
+}
+
+.note {
+  margin-top: spacing(3);
+  font-size: font-size(sm);
+  font-style: italic;
+  color: $color-text-tertiary;
+}
+
+.changes {
+  display: block;
+  overflow-x: auto;
+  margin-top: spacing(3);
+  border-collapse: collapse;
+  font-size: font-size(sm);
+
+  th,
+  td {
+    padding: spacing(1) spacing(3) spacing(1) 0;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    @include eyebrow;
+  }
+}
+
+.hidden {
+  @include visually-hidden;
+}
+
+.field {
+  font-family: $font-mono;
+  font-weight: font-weight(semibold);
+  color: $color-text-label;
+  white-space: nowrap;
+}
+
+.before {
+  color: $color-danger;
+  text-decoration: line-through;
+  word-break: break-word;
+}
+
+.arrow {
+  color: $color-text-muted;
+}
+
+.after {
+  color: $color-success;
+  word-break: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list {
+    transition: none;
+  }
+}

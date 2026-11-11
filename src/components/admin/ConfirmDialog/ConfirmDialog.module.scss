@@ -1,0 +1,36 @@
+@use "abstracts" as *;
+
+.body {
+  font-size: font-size(md);
+  line-height: line-height(normal);
+  color: $color-text-secondary;
+}
+
+.error {
+  margin-top: spacing(3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: spacing(3);
+  margin-top: spacing(6);
+}
+
+.cancel {
+  @include button-base;
+  @include button-variant(outline);
+}
+
+.confirm {
+  @include button-base;
+  @include button-variant(danger);
+}
+
+@media (pointer: coarse) {
+  .cancel,
+  .confirm {
+    min-height: spacing(11);
+  }
+}

@@ -1,14 +1,14 @@
 "use client";
 
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
 import { Toast } from "@/components/Toast/Toast";
 import { SCHEDULE_CONFIG, SCHEDULE_TABS, SLOT_STATUSES } from "@/config/doctor/schedule.config";
 import { AvailabilitySummary } from "./components/AvailabilitySummary/AvailabilitySummary";
 import { BlockPanel } from "./components/BlockPanel/BlockPanel";
-import { DateChanges } from "./components/DateChanges/DateChanges";
+import { DateChanges } from "@/components/DateChanges/DateChanges";
 import { SlotGrid } from "./components/SlotGrid/SlotGrid";
-import { WeeklyHours } from "./components/WeeklyHours/WeeklyHours";
+import { WeeklyHours } from "@/components/WeeklyHours/WeeklyHours";
 import { useSchedule } from "./schedule.hooks";
 import styles from "./Schedule.module.scss";
 

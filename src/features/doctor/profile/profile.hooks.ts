@@ -1,9 +1,9 @@
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { DOCTOR_ROUTES } from "@/config/doctor/routes.config";
+import { useCallback, useEffect } from "react";
+import { AUTH_ROUTES } from "@/config/auth/routes.config";
+import { useSignOut } from "@/features/auth/workspace/workspace.hooks";
 import { useStoredSession } from "@/hooks/session.hooks";
 import { useAppDispatch, useAppSelector } from "@/hooks/store.hooks";
-import { fetchProfile, resetProfile, saveProfile, setPresence, signOut } from "./profile.actions";
+import { fetchProfile, resetProfile, saveProfile, setPresence } from "./profile.actions";
 import type { PresenceStatus, ProfileUpdate } from "./profile.types";
 
 /** The signed-in doctor; loads it once for the whole app. */
@@ -38,28 +38,19 @@ export function useProfileReset() {
 /** The sidebar card: who is signed in, where, their presence, and sign-out. */
 export function useProfileCard() {
   const dispatch = useAppDispatch();
-  const router = useRouter();
   const { profile } = useDoctorProfile();
-  const signOutStatus = useAppSelector((state) => state.profile.signOutStatus);
   const session = useStoredSession();
-  const [signingOut, setSigningOut] = useState(false);
-
-  useEffect(() => {
-    if (signingOut && signOutStatus === "succeeded") router.replace(DOCTOR_ROUTES.landing);
-  }, [signingOut, signOutStatus, router]);
+  const { isSigningOut, onSignOut } = useSignOut();
 
   return {
     profile,
     facilityName: session?.facilityName ?? null,
-    canSwitchFacility: session?.multiFacility ?? false,
-    switchFacilityHref: DOCTOR_ROUTES.facility,
-    isSigningOut: signingOut,
+    canSwitchFacility: session?.canSwitch ?? false,
+    switchFacilityHref: AUTH_ROUTES.workspace,
+    isSigningOut,
     onPresenceChange: (status: PresenceStatus) => {
       if (profile) dispatch(setPresence.request({ staffId: profile.staffId, status }));
     },
-    onSignOut: () => {
-      setSigningOut(true);
-      dispatch(signOut.request());
-    },
+    onSignOut,
   };
 }

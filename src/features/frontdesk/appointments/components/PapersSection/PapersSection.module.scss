@@ -1,0 +1,93 @@
+@use "abstracts" as *;
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2.5);
+}
+
+.title {
+  font-size: font-size(sm);
+  font-weight: font-weight(bold);
+  color: $color-text-label;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: spacing(2);
+  padding: spacing(2.5) spacing(3);
+  border-radius: radius(lg);
+  background: $color-bg-surface-muted;
+}
+
+.text {
+  display: flex;
+  flex: 1 1 spacing(40);
+  flex-direction: column;
+  gap: spacing(0.5);
+  min-width: 0;
+}
+
+.name {
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-primary;
+}
+
+.hint {
+  font-size: font-size(xs);
+  color: $color-text-tertiary;
+}
+
+.buttons {
+  display: flex;
+  gap: spacing(2);
+}
+
+.tests {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+}
+
+.testList {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(2);
+}
+
+.fileButton {
+  @include button-base;
+  @include button-variant(outline);
+  position: relative;
+  padding: spacing(1.5) spacing(3);
+  font-size: font-size(xs);
+  cursor: pointer;
+
+  &:focus-within {
+    @include focus-ring;
+  }
+}
+
+.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+// The real input stays in the label (so it is reachable by keyboard) but is not drawn.
+.fileInput {
+  @include visually-hidden;
+}
+
+.icon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}
+
+@media (pointer: coarse) {
+  .fileButton {
+    min-height: spacing(11);
+  }
+}

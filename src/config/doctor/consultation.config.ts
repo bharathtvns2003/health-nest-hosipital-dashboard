@@ -255,7 +255,9 @@ export const CONSULTATION_CONFIG = {
     INVESTIGATION_HAS_REPORTS: "That test already has a report, so it can't be removed.",
     INVALID_FILES: "Attach between 1 and 5 files.",
     INVALID_FILE_TYPE: "Only PDF, JPG or PNG files are accepted.",
-    RX_CONFLICT: "This visit has both an e-prescription and a handwritten one. Remove the medicines and try again.",
+    // The front desk uploaded this visit's paper prescription (front-desk contract §16): one prescription per visit.
+    PAPER_RX_UPLOADED: "The front desk already uploaded this visit's paper prescription, so no other prescription can be added. Complete the consultation.",
+    RX_CONFLICT: "The front desk uploaded this visit's paper prescription. Remove the typed medicines, then complete the consultation.",
     TIMEOUT: "Completing is taking longer than usual. Check the dashboard before trying again.",
     NETWORK: "Couldn't reach the server. Check your connection and try again.",
   },

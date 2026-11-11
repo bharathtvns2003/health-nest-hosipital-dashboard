@@ -1,8 +1,8 @@
 "use client";
 
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Pill } from "@/components/Pill/Pill";
 import { IconClock, IconHistory, IconStetho } from "@/components/icons";
 import { DOCTOR_COMMON_CONFIG } from "@/config/doctor/common.config";
 import { CONSULTATION_CONFIG } from "@/config/doctor/consultation.config";

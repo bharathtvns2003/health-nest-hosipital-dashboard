@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
-import { Avatar } from "@/components/doctor/Avatar/Avatar";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Avatar } from "@/components/Avatar/Avatar";
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
 import { IconChevron, IconSearch } from "@/components/icons";
 import { PATIENTS_CONFIG } from "@/config/doctor/patients.config";

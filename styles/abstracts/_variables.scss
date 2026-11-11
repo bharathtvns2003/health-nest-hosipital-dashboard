@@ -115,41 +115,41 @@ $color-secondary-subtle: var(--color-secondary-subtle);
 ///
 /// Value per module:
 /// - default: `#4ecda0`
-/// - admin: same as default
+/// - admin: `#17704f` (set in themes/_admin.scss)
 /// - doctor: `#1f7a66` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `#17704f` (set in themes/_frontdesk.scss)
 /// - nurse: same as default
 $color-success: var(--color-success, #4ecda0);
 /// Derived: $color-success at 15% opacity.
 /// Value per module:
 /// - default: `rgba(78, 205, 160, 0.15)`
-/// - admin: same as default
+/// - admin: `rgba(23, 112, 79, 0.15)` (derived from admin theme)
 /// - doctor: `#ecfdf5` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `rgba(23, 112, 79, 0.15)` (derived from frontdesk theme)
 /// - nurse: same as default
 $color-success-soft: var(--color-success-soft);
 ///
 /// Value per module:
 /// - default: `#e8a83a`
-/// - admin: same as default
+/// - admin: `#8d5300` (set in themes/_admin.scss)
 /// - doctor: `#b45309` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `#8d5300` (set in themes/_frontdesk.scss)
 /// - nurse: same as default
 $color-warning: var(--color-warning, #e8a83a);
 /// Derived: $color-warning at 15% opacity.
 /// Value per module:
 /// - default: `rgba(232, 168, 58, 0.15)`
-/// - admin: same as default
+/// - admin: `rgba(141, 83, 0, 0.15)` (derived from admin theme)
 /// - doctor: `#fffbeb` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `rgba(141, 83, 0, 0.15)` (derived from frontdesk theme)
 /// - nurse: same as default
 $color-warning-soft: var(--color-warning-soft);
 /// Also badges, critical, logout.
 /// Value per module:
 /// - default: `#e05c7a`
-/// - admin: same as default
+/// - admin: `#b8325a` (set in themes/_admin.scss)
 /// - doctor: `#dc2626` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `#b8325a` (set in themes/_frontdesk.scss)
 /// - nurse: same as default
 $color-danger: var(--color-danger, #e05c7a);
 ///
@@ -163,33 +163,33 @@ $color-on-danger: var(--color-on-danger, #ffffff);
 /// Derived: 12% darker than $color-danger.
 /// Value per module:
 /// - default: `#da3c60`
-/// - admin: same as default
+/// - admin: `#a22c4f` (derived from admin theme)
 /// - doctor: `#c42020` (derived from doctor theme)
-/// - frontdesk: same as default
+/// - frontdesk: `#a22c4f` (derived from frontdesk theme)
 /// - nurse: same as default
 $color-danger-hover: var(--color-danger-hover);
 /// Derived: $color-danger at 15% opacity.
 /// Value per module:
 /// - default: `rgba(224, 92, 122, 0.15)`
-/// - admin: same as default
+/// - admin: `rgba(184, 50, 90, 0.15)` (derived from admin theme)
 /// - doctor: `rgba(220, 38, 38, 0.15)` (derived from doctor theme)
-/// - frontdesk: same as default
+/// - frontdesk: `rgba(184, 50, 90, 0.15)` (derived from frontdesk theme)
 /// - nurse: same as default
 $color-danger-soft: var(--color-danger-soft);
 ///
 /// Value per module:
 /// - default: `#5b7fe8`
-/// - admin: same as default
+/// - admin: `#3451b8` (set in themes/_admin.scss)
 /// - doctor: `#2563eb` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `#3451b8` (set in themes/_frontdesk.scss)
 /// - nurse: same as default
 $color-info: var(--color-info, #5b7fe8);
 /// Derived: $color-info at 15% opacity.
 /// Value per module:
 /// - default: `rgba(91, 127, 232, 0.15)`
-/// - admin: same as default
+/// - admin: `rgba(52, 81, 184, 0.15)` (derived from admin theme)
 /// - doctor: `rgba(37, 99, 235, 0.15)` (derived from doctor theme)
-/// - frontdesk: same as default
+/// - frontdesk: `rgba(52, 81, 184, 0.15)` (derived from frontdesk theme)
 /// - nurse: same as default
 $color-info-soft: var(--color-info-soft);
 ///
@@ -303,25 +303,25 @@ $color-text-disabled: var(--color-text-disabled, #7a9c95);
 /// Derived automatically (text-primary @ 70%).
 /// Value per module:
 /// - default: `rgba(13, 31, 26, 0.7)`
-/// - admin: same as default
+/// - admin: `#3a534d` (set in themes/_admin.scss)
 /// - doctor: `#3a534d` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `#3a534d` (set in themes/_frontdesk.scss)
 /// - nurse: same as default
 $color-text-secondary: var(--color-text-secondary);
 /// Derived automatically (text-primary @ 50%).
 /// Value per module:
 /// - default: `rgba(13, 31, 26, 0.5)`
-/// - admin: same as default
+/// - admin: `#4f6661` (set in themes/_admin.scss)
 /// - doctor: `#5b716c` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `#4f6661` (set in themes/_frontdesk.scss)
 /// - nurse: same as default
 $color-text-tertiary: var(--color-text-tertiary);
 /// Derived automatically (text-primary @ 40%).
 /// Value per module:
 /// - default: `rgba(13, 31, 26, 0.4)`
-/// - admin: same as default
+/// - admin: `#586e69` (set in themes/_admin.scss)
 /// - doctor: `#849993` (set in themes/_doctor.scss)
-/// - frontdesk: same as default
+/// - frontdesk: `#586e69` (set in themes/_frontdesk.scss)
 /// - nurse: same as default
 $color-text-muted: var(--color-text-muted);
 

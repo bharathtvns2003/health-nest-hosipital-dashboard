@@ -1,4 +1,4 @@
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { Pill } from "@/components/Pill/Pill";
 import { IconSpark } from "@/components/icons";
 import { DASHBOARD_CONFIG } from "@/config/doctor/dashboard.config";
 import type { MitraReadiness } from "../../dashboard.types";

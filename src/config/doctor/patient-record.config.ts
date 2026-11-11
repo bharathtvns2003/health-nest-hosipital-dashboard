@@ -1,7 +1,7 @@
 // A patient's record as a doctor sees it (contract §7): allergies, vitals,
 // conditions, this doctor's prescriptions and tests. Shown on the visit summary
 // and on the patient record page.
-import type { PILL_TONES } from "./common.config";
+import type { PILL_TONES } from "@/config/ui.config";
 
 type PillTone = (typeof PILL_TONES)[number];
 
@@ -17,8 +17,11 @@ export const PRESCRIPTION_STATUSES = [
   "DELETED",
   "FAILED",
 ] as const;
-/** `PATIENT` stands for the API's null source (an upload by the patient). */
-export const PRESCRIPTION_SOURCES = ["DOCTOR_WRITTEN", "DOCTOR_UPLOADED", "PATIENT"] as const;
+/**
+ * `PATIENT` stands for the API's null source (an upload by the patient). DESK_PAST and DESK_PAPER
+ * are papers the front desk uploaded (front-desk contract §16).
+ */
+export const PRESCRIPTION_SOURCES = ["DOCTOR_WRITTEN", "DOCTOR_UPLOADED", "DESK_PAPER", "DESK_PAST", "PATIENT"] as const;
 export const INVESTIGATION_STATUSES = ["ORDERED", "RESULT_UPLOADED"] as const;
 export const MEAL_TIMINGS = ["PRE_MEAL", "POST_MEAL", "ANYTIME"] as const;
 
@@ -119,6 +122,8 @@ export const PATIENT_RECORD_CONFIG = {
   prescriptionSources: {
     DOCTOR_WRITTEN: "e-Prescription",
     DOCTOR_UPLOADED: "Handwritten scan",
+    DESK_PAPER: "Paper prescription · front desk",
+    DESK_PAST: "Earlier papers · front desk",
     PATIENT: "Uploaded by patient",
   },
   prescriptionStatuses: {
@@ -127,7 +132,7 @@ export const PATIENT_RECORD_CONFIG = {
     ACTIVE: { label: "Active", tone: "good" },
     COMPLETED: { label: "Completed", tone: "muted" },
     ARCHIVED: { label: "Archived", tone: "muted" },
-    DELETED: { label: "Deleted by patient", tone: "danger" },
+    DELETED: { label: "Deleted", tone: "danger" },
     FAILED: { label: "Upload failed", tone: "danger" },
   },
   prescription: {

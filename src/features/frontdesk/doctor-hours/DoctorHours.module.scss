@@ -1,0 +1,33 @@
+@use "abstracts" as *;
+
+.description {
+  margin-bottom: spacing(4);
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.message {
+  padding: spacing(10) 0;
+  text-align: center;
+  color: $color-text-tertiary;
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1.5);
+  max-width: spacing(90);
+  margin-bottom: spacing(4);
+}
+
+.label {
+  @include eyebrow;
+}
+
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(5);
+  margin-top: spacing(4);
+}

@@ -1,0 +1,83 @@
+@use "abstracts" as *;
+
+.description {
+  margin-bottom: spacing(4);
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: spacing(3);
+  margin-bottom: spacing(4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1.5);
+}
+
+.label {
+  @include eyebrow;
+}
+
+.input {
+  @include input;
+  padding: spacing(2) spacing(3);
+  font-size: font-size(sm);
+}
+
+.count {
+  padding-bottom: spacing(2);
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.message {
+  padding: spacing(10) 0;
+  text-align: center;
+  color: $color-text-tertiary;
+}
+
+.card {
+  overflow-x: auto;
+  border: $border-width solid $color-border-primary;
+  border-radius: $radius;
+  background: $color-bg-surface;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: font-size(sm);
+
+  th {
+    @include eyebrow;
+    padding: spacing(3) spacing(4);
+    background: $color-bg-surface-muted;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: spacing(3) spacing(4);
+    border-top: $border-width solid $color-border-primary;
+    vertical-align: top;
+    color: $color-text-secondary;
+  }
+}
+
+.caption {
+  @include visually-hidden;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.detail {
+  min-width: spacing(50);
+}

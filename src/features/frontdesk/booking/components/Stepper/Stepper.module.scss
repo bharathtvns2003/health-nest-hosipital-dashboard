@@ -1,0 +1,76 @@
+@use "abstracts" as *;
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing(2) spacing(5);
+  margin-bottom: spacing(5);
+  padding-bottom: spacing(4);
+  border-bottom: $border-width solid $color-border-primary;
+  list-style: none;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+}
+
+.stepCircle {
+  display: grid;
+  place-items: center;
+  width: spacing(7);
+  height: spacing(7);
+  border: $border-width-input solid $color-border-strong;
+  border-radius: radius(round);
+  font-size: font-size(xs);
+  font-weight: font-weight(bold);
+  color: $color-text-tertiary;
+}
+
+.stepCheck {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}
+
+.stepLabel {
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+}
+
+.stepButton {
+  display: flex;
+  align-items: center;
+  gap: spacing(2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:hover .stepLabel {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.active .stepCircle {
+  border-color: $color-primary;
+  background: $color-primary;
+  color: $color-on-primary;
+}
+
+.active .stepLabel {
+  color: $color-text-primary;
+}
+
+.done .stepCircle {
+  border-color: $color-secondary;
+  background: $color-secondary-soft;
+  color: $color-primary;
+}

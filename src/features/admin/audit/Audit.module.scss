@@ -1,0 +1,38 @@
+@use "abstracts" as *;
+
+.error {
+  margin-bottom: spacing(4);
+}
+
+.message {
+  padding: spacing(10) 0;
+  text-align: center;
+  color: $color-text-tertiary;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: spacing(4);
+  margin-top: spacing(5);
+}
+
+.pageLabel {
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.pageButton {
+  @include button-base;
+  @include button-variant(outline);
+  padding: spacing(1.5) spacing(4);
+  font-size: font-size(sm);
+}
+
+@media (pointer: coarse) {
+  .pageButton {
+    min-height: spacing(11);
+  }
+}

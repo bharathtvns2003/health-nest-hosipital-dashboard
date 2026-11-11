@@ -1,4 +1,4 @@
-import { Callout } from "@/components/doctor/Callout/Callout";
+import { Callout } from "@/components/Callout/Callout";
 import { IconAlert } from "@/components/icons";
 import { SUMMARY_CONFIG } from "@/config/doctor/summary.config";
 import type { MitraView } from "../../summary.types";

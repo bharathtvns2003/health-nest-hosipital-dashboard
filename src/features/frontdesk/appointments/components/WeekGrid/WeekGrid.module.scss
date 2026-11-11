@@ -1,0 +1,245 @@
+@use "sass:map";
+@use "abstracts" as *;
+
+.card {
+  overflow: auto;
+  border: $border-width solid $color-border-primary;
+  border-radius: $radius;
+  background: $color-bg-surface;
+}
+
+// Wide enough that a patient's name and the visit time fit on a chip.
+.grid {
+  min-width: spacing(240);
+}
+
+// ---- Phones: day tabs and a single day column ------------------------------
+
+.dayTabs {
+  display: flex;
+  gap: spacing(1);
+  padding: spacing(2);
+  overflow-x: auto;
+  border-bottom: $border-width solid $color-border-primary;
+  background: $color-bg-surface-muted;
+
+  @include respond-to(sm) {
+    display: none;
+  }
+}
+
+.dayTab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  gap: spacing(0.5);
+  min-width: spacing(12);
+  min-height: spacing(11);
+  padding: spacing(1.5) spacing(2);
+  border: 0;
+  border-radius: radius(md);
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.dayTabActive {
+  background: $color-primary;
+
+  .dayName,
+  .dayNumber {
+    color: $color-on-primary;
+  }
+}
+
+
+.headerRow,
+.hourRow {
+  display: grid;
+  grid-template-columns: spacing(16) repeat(7, minmax(0, 1fr));
+}
+
+.headerRow {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: $color-bg-surface-muted;
+}
+
+// The hour column stays put while the days scroll sideways on narrow screens.
+.gutter,
+.hour {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: $color-bg-surface;
+}
+
+.gutter {
+  background: $color-bg-surface-muted;
+  border-bottom: $border-width solid $color-border-primary;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: spacing(0.5);
+  padding: spacing(2.5) spacing(1);
+  border-bottom: $border-width solid $color-border-primary;
+  border-left: $border-width solid $color-border-primary;
+}
+
+.dayName {
+  @include eyebrow;
+}
+
+.dayNumber {
+  font-size: font-size(lg);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.today .dayName,
+.today .dayNumber {
+  color: $color-primary;
+}
+
+.hour {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: spacing(0.5);
+  padding: spacing(2);
+  font-size: font-size(xs);
+  color: $color-text-muted;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.nowLabel {
+  font-weight: font-weight(bold);
+  color: $color-primary;
+}
+
+.nowTag {
+  @include badge(primary);
+  padding: 0 spacing(1.5);
+  font-size: font-size("2xs");
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(1);
+  min-height: spacing(16);
+  padding: spacing(1);
+  border-bottom: $border-width solid $color-border-divider;
+  border-left: $border-width solid $color-border-primary;
+}
+
+// An hour with no visits in any day stays compact.
+.hourRow:has(.cell:not(.empty)) .cell {
+  min-height: spacing(16);
+}
+
+.hourRow:not(:has(.cell:not(.empty))) .cell {
+  min-height: spacing(9);
+}
+
+.now {
+  box-shadow: inset 0 $border-width-thick 0 $color-primary;
+  background: $color-primary-subtle;
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: spacing(1.5);
+  width: 100%;
+  padding: spacing(1.5);
+  border: 0;
+  border-left: $border-width-thick solid currentColor;
+  border-radius: radius(sm);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &[aria-pressed="true"] {
+    box-shadow: 0 0 0 $border-width-thick $color-primary;
+  }
+}
+
+.eventText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.eventName {
+  overflow-wrap: anywhere;
+  line-height: line-height(snug);
+  font-size: font-size(xs);
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.eventMeta {
+  overflow-wrap: anywhere;
+  font-size: font-size("2xs");
+  color: $color-text-tertiary;
+}
+
+.good {
+  background: $color-success-soft;
+  color: $color-success;
+}
+
+.warn {
+  background: $color-warning-soft;
+  color: $color-warning;
+}
+
+.info {
+  background: $color-info-soft;
+  color: $color-info;
+}
+
+.danger {
+  background: $color-danger-soft;
+  color: $color-danger;
+}
+
+.muted,
+.teal {
+  background: $color-bg-surface-muted;
+  color: $color-text-muted;
+}
+
+// Phones: one day column, chosen with the day tabs. Last in the file so it wins over
+// the column and cell rules above.
+@media (width < map.get($breakpoints, sm)) {
+  .grid {
+    min-width: 0;
+  }
+
+  .headerRow,
+  .hourRow {
+    grid-template-columns: spacing(16) minmax(0, 1fr);
+  }
+
+  // The day tabs already name the day.
+  .headerRow,
+  .phoneHidden {
+    display: none;
+  }
+}

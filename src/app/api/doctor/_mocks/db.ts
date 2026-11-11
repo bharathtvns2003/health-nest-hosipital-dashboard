@@ -2,11 +2,12 @@
 // backend's responses. Kept on globalThis so every route sees the same data;
 // lost when the dev server restarts.
 import type { QueueItem } from "@/features/doctor/dashboard/dashboard.types";
-import type { FacilityMembership } from "@/features/doctor/facility/facility.types";
+import type { FacilityMembership } from "@/features/auth/workspace/workspace.types";
 import type { Investigation, PatientSummary, Prescription } from "@/features/doctor/patient-record/patient-record.types";
 import type { PatientSearchResult } from "@/features/doctor/patients/patients.types";
 import type { StaffProfile } from "@/features/doctor/profile/profile.types";
-import type { AvailabilitySlot, Block, Override } from "@/features/doctor/schedule/schedule.types";
+import type { Block } from "@/features/doctor/schedule/schedule.types";
+import type { AvailabilitySlot, Override } from "@/utils/hours.utils";
 import type { Consultation, MedicineMaster } from "@/features/doctor/consultation/consultation.types";
 import type { AiSummary } from "@/features/doctor/summary/summary.types";
 import { addDaysISO, todayInIndia } from "@/utils/date.utils";

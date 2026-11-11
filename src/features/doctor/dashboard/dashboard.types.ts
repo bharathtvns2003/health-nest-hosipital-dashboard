@@ -1,4 +1,5 @@
-import { type APPOINTMENT_STATUSES, DOCTOR_COMMON_CONFIG } from "@/config/doctor/common.config";
+import { DOCTOR_COMMON_CONFIG } from "@/config/doctor/common.config";
+import type { APPOINTMENT_STATUSES } from "@/constants/enums";
 import type { KPI_IDS, MITRA_READINESS, QUEUE_ACTIONS } from "@/config/doctor/dashboard.config";
 import type { AsyncState, AsyncStatus } from "@/utils/store.utils";
 

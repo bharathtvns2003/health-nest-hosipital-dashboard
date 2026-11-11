@@ -11,7 +11,7 @@ export const PROFILE_CONFIG = {
     signOut: "Sign out",
     loading: "Loading…",
     facility: "Facility",
-    switchFacility: "Switch facility",
+    switchFacility: "Switch workspace",
     presence: "Presence status",
     fallbackSpecialty: "Doctor",
   },

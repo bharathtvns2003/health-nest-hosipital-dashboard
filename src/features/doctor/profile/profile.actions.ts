@@ -11,7 +11,6 @@ export const setPresence = createAsyncActions<{ staffId: string; status: Presenc
   "doctor/profile/setPresence",
 );
 
-export const signOut = createAsyncActions<void, void>("doctor/profile/signOut");
 
 /** Forget the loaded profile (a new sign-in, or a facility switch). */
 export const resetProfile = createAction("doctor/profile/reset");

@@ -1,11 +1,12 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
-import { BrandBackdrop } from "@/components/doctor/BrandBackdrop/BrandBackdrop";
-import { BrandLogo } from "@/components/doctor/BrandLogo/BrandLogo";
+import { BrandBackdrop } from "@/components/BrandBackdrop/BrandBackdrop";
+import { BrandLogo } from "@/components/BrandLogo/BrandLogo";
 import { IconChevron } from "@/components/icons";
-import { DOCTOR_BRAND, DOCTOR_COMMON_CONFIG } from "@/config/doctor/common.config";
+import { AUTH_ROUTES } from "@/config/auth/routes.config";
+import { BRAND } from "@/config/brand.config";
+import { DOCTOR_COMMON_CONFIG } from "@/config/doctor/common.config";
 import { LANDING_CONFIG } from "@/config/doctor/landing.config";
-import { DOCTOR_ROUTES } from "@/config/doctor/routes.config";
 import { fillTemplate } from "@/utils/string.utils";
 import styles from "./Landing.module.scss";
 
@@ -27,7 +28,7 @@ export function Landing() {
 
       <header className={styles.header}>
         <BrandLogo tone="light" />
-        <Link href={DOCTOR_ROUTES.signIn} className={styles.headerLink}>
+        <Link href={AUTH_ROUTES.signIn} className={styles.headerLink}>
           {config.signIn}
         </Link>
       </header>
@@ -43,9 +44,9 @@ export function Landing() {
         </span>
 
         <h1 className={styles.title}>
-          {DOCTOR_BRAND.taglineLead}
+          {BRAND.taglineLead}
           <br />
-          <span className={styles.accent}>{DOCTOR_BRAND.taglineAccent}</span>
+          <span className={styles.accent}>{BRAND.taglineAccent}</span>
         </h1>
 
         <p className={styles.copy}>
@@ -61,13 +62,13 @@ export function Landing() {
           ))}
         </p>
 
-        <Link href={DOCTOR_ROUTES.signIn} className={styles.cta}>
+        <Link href={AUTH_ROUTES.signIn} className={styles.cta}>
           {config.signIn} <IconChevron className={styles.ctaIcon} />
         </Link>
       </main>
 
       <footer className={styles.footer}>
-        {[fillTemplate(DOCTOR_BRAND.copyright, { company: DOCTOR_BRAND.company }), config.rights].join(
+        {[fillTemplate(BRAND.copyright, { company: BRAND.company }), config.rights].join(
           DOCTOR_COMMON_CONFIG.separator,
         )}
       </footer>

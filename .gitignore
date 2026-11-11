@@ -40,3 +40,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# Backend secrets (service-account key, AWS keys); never commit.
+Backend.env

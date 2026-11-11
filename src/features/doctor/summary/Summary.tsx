@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
-import { Callout } from "@/components/doctor/Callout/Callout";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
+import { Callout } from "@/components/Callout/Callout";
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { Pill } from "@/components/Pill/Pill";
 import { SectionCard } from "@/components/doctor/SectionCard/SectionCard";
 import { IconStetho } from "@/components/icons";
 import { DOCTOR_COMMON_CONFIG } from "@/config/doctor/common.config";

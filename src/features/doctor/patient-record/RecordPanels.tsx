@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { InvestigationList } from "@/components/doctor/InvestigationList/InvestigationList";
-import { Pill } from "@/components/doctor/Pill/Pill";
+import { Pill } from "@/components/Pill/Pill";
 import { PrescriptionTimeline } from "@/components/doctor/PrescriptionTimeline/PrescriptionTimeline";
 import { SectionCard } from "@/components/doctor/SectionCard/SectionCard";
 import { IconPlus } from "@/components/icons";

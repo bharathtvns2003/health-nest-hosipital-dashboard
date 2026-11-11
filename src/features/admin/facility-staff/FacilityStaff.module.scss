@@ -1,0 +1,46 @@
+@use "abstracts" as *;
+
+.primary {
+  @include button-base;
+  @include button-variant(primary);
+  border-radius: radius(pill);
+}
+
+.icon {
+  width: spacing(4);
+  height: spacing(4);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1.5);
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-primary;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.error {
+  margin-bottom: spacing(4);
+}
+
+.message {
+  padding: spacing(10) 0;
+  text-align: center;
+  color: $color-text-tertiary;
+}
+
+@media (pointer: coarse) {
+  .primary,
+  .back {
+    min-height: spacing(11);
+  }
+}

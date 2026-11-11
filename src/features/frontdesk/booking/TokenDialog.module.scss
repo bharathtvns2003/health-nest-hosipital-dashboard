@@ -1,0 +1,51 @@
+@use "abstracts" as *;
+
+.subtitle {
+  margin-top: spacing(-3);
+  margin-bottom: spacing(5);
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(3);
+  min-height: spacing(72);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: spacing(3);
+  margin-top: spacing(5);
+  padding-top: spacing(4);
+  border-top: $border-width solid $color-border-primary;
+}
+
+.back {
+  @include button-base;
+  @include button-variant(outline);
+}
+
+.next {
+  @include button-base;
+  @include button-variant(primary);
+}
+
+.link {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-primary;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}

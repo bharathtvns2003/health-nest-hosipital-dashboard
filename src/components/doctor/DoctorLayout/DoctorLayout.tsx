@@ -3,7 +3,7 @@ import { LogoMark } from "@/components/LogoMark/LogoMark";
 import { DOCTOR_SHELL_CONFIG } from "@/config/doctor/shell.config";
 import { ProfileCard } from "@/features/doctor/profile";
 import { DoctorNav } from "../DoctorNav/DoctorNav";
-import { SessionGuard } from "../SessionGuard/SessionGuard";
+import { SessionGuard } from "@/components/SessionGuard/SessionGuard";
 import styles from "./DoctorLayout.module.scss";
 
 /**
@@ -31,7 +31,7 @@ export function DoctorLayout({ children }: { children: ReactNode }) {
       </aside>
 
       <main className={styles.main}>
-        <SessionGuard>{children}</SessionGuard>
+        <SessionGuard allow={DOCTOR_SHELL_CONFIG.staffTypes}>{children}</SessionGuard>
       </main>
     </div>
   );

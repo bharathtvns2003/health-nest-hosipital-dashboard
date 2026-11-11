@@ -1,9 +1,9 @@
 "use client";
 
 import { useRef, useState, type DragEvent } from "react";
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { IconDoc, IconTrash, IconUpload } from "@/components/icons";
-import { FILE_UPLOAD_CONFIG } from "@/config/doctor/common.config";
+import { FILE_UPLOAD_CONFIG } from "@/config/upload.config";
 import { addFiles, toKilobytes } from "@/utils/file.utils";
 import { fillTemplate } from "@/utils/string.utils";
 import styles from "./FileDrop.module.scss";

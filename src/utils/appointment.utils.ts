@@ -1,4 +1,4 @@
-import type { APPOINTMENT_STATUSES } from "@/config/doctor/common.config";
+import type { APPOINTMENT_STATUSES } from "@/constants/enums";
 
 type AppointmentStatus = (typeof APPOINTMENT_STATUSES)[number];
 

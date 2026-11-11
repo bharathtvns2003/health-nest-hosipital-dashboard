@@ -1,5 +1,5 @@
 import { connection } from "next/server";
-import type { Override, OverrideRequest } from "@/features/doctor/schedule/schedule.types";
+import type { Override, OverrideRequest } from "@/utils/hours.utils";
 import { db, newId } from "@/app/api/doctor/_mocks/db";
 import { fail, ok, readJson } from "@/app/api/doctor/_mocks/http";
 

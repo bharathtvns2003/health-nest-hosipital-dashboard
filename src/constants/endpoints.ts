@@ -25,14 +25,23 @@ export const ENDPOINTS = {
   appointments: "/api/appointments",
   /** POST record vitals. */
   vitals: "/api/vitals",
+  /** GET: whether the signed-in account is a CareContext super admin (front-desk contract §15.1). */
+  platformMe: "/api/platform/me",
+  /** Every super admin console route starts here; none belongs to a facility. */
+  platformPrefix: "/api/platform/",
 } as const;
 
 /** Path suffixes appended to a staff profile: joinPath(ENDPOINTS.staff.profiles, staffId) + suffix. */
 export const STAFF_PROFILE_PATHS = {
   status: "/status",
+  /** GET { staffId, vitalsTemplate }: the vitals the doctor wants recorded (doctor contract §4). */
+  vitalsTemplate: "/vitals-template",
   availability: "/availability",
   overrides: "/overrides",
 } as const;
+
+/** Appended to ENDPOINTS.vitals: + "/{appointmentId}" for one visit's vitals, newest first. */
+export const VITALS_PATHS = { appointment: "/appointment" } as const;
 
 /** Path suffix appended to an appointment. */
 export const APPOINTMENT_PATHS = { cancel: "/cancel" } as const;

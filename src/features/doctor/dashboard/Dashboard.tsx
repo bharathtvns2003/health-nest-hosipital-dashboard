@@ -1,6 +1,6 @@
 "use client";
 
-import { ErrorMessage } from "@/components/doctor/ErrorMessage/ErrorMessage";
+import { ErrorMessage } from "@/components/ErrorMessage/ErrorMessage";
 import { DoctorHeader } from "@/components/doctor/DoctorHeader/DoctorHeader";
 import { KpiCard } from "@/components/doctor/KpiCard/KpiCard";
 import { DASHBOARD_CONFIG } from "@/config/doctor/dashboard.config";

@@ -1,0 +1,120 @@
+@use "sass:map";
+@use "abstracts" as *;
+
+.card {
+  overflow-x: auto;
+  border: $border-width solid $color-border-primary;
+  border-radius: $radius;
+  background: $color-bg-surface;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: font-size(base);
+
+  th {
+    @include eyebrow;
+    padding: spacing(3) spacing(4);
+    background: $color-bg-surface-muted;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: spacing(3) spacing(4);
+    border-top: $border-width solid $color-border-primary;
+    vertical-align: middle;
+  }
+}
+
+.caption {
+  @include visually-hidden;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+}
+
+.name {
+  font-weight: font-weight(bold);
+  color: $color-text-primary;
+}
+
+.unnamed {
+  font-style: italic;
+  color: $color-text-tertiary;
+}
+
+.sub {
+  margin-top: spacing(0.5);
+  font-size: font-size(xs);
+  color: $color-text-tertiary;
+}
+
+.muted {
+  color: $color-text-secondary;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: spacing(2);
+}
+
+.action,
+.danger {
+  @include button-base;
+  padding: spacing(1.5) spacing(3);
+  font-size: font-size(sm);
+}
+
+.action {
+  @include button-variant(outline);
+}
+
+.danger {
+  @include button-variant(outline);
+
+  &:hover:not(:disabled) {
+    border-color: $color-danger;
+    color: $color-danger;
+  }
+}
+
+// Phones: each super admin becomes a card instead of a table that scrolls sideways.
+@media (width < map.get($breakpoints, sm)) {
+  .table thead {
+    @include visually-hidden;
+  }
+
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+  }
+
+  .table tr {
+    padding: spacing(3) spacing(4);
+    border-top: $border-width solid $color-border-primary;
+  }
+
+  .table td {
+    padding: spacing(1) 0;
+    border-top: 0;
+  }
+
+  .actions {
+    justify-content: flex-start;
+    margin-top: spacing(2);
+  }
+}
+
+@media (pointer: coarse) {
+  .action,
+  .danger {
+    min-height: spacing(11);
+  }
+}

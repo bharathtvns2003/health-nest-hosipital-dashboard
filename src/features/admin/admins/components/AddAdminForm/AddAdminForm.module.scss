@@ -1,0 +1,37 @@
+@use "abstracts" as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(4);
+}
+
+.note {
+  font-size: font-size(base);
+  line-height: line-height(normal);
+  color: $color-text-secondary;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: spacing(3);
+}
+
+.cancel {
+  @include button-base;
+  @include button-variant(outline);
+}
+
+.submit {
+  @include button-base;
+  @include button-variant(primary);
+}
+
+@media (pointer: coarse) {
+  .cancel,
+  .submit {
+    min-height: spacing(11);
+  }
+}

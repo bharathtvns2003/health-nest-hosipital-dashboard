@@ -1,0 +1,33 @@
+@use "abstracts" as *;
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: end;
+  gap: spacing(3);
+  margin-bottom: spacing(5);
+  padding: spacing(4);
+  border: $border-width solid $color-border-primary;
+  border-radius: $radius;
+  background: $color-bg-surface;
+
+  @include respond-to(sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: repeat(2, minmax(0, 2fr)) repeat(2, minmax(0, 1fr)) auto;
+  }
+}
+
+.clear {
+  @include button-base;
+  @include button-variant(ghost);
+  font-size: font-size(sm);
+}
+
+@media (pointer: coarse) {
+  .clear {
+    min-height: spacing(11);
+  }
+}

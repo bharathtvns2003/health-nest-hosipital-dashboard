@@ -1,1 +1,0 @@
-export { Facility } from "./Facility";

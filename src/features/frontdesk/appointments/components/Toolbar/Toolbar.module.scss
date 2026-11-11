@@ -1,0 +1,139 @@
+@use "sass:map";
+@use "abstracts" as *;
+
+// Phones: view switch and Book on the first row, the doctor filter on its own row
+// (names are long), then days and status side by side.
+.bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: spacing(2);
+  margin-bottom: spacing(2);
+
+  @include respond-to(md) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: spacing(2.5);
+  }
+}
+
+.toggle {
+  grid-column: 1;
+  grid-row: 1;
+
+  @include respond-to(md) {
+    grid-column: auto;
+  }
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: spacing(3);
+  min-height: spacing(6);
+  margin-bottom: spacing(2);
+  font-size: font-size(sm);
+  color: $color-text-tertiary;
+}
+
+.clear {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-primary;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.toggle {
+  display: inline-flex;
+  justify-self: start;
+  padding: spacing(0.75);
+  border: $border-width solid $color-border-primary;
+  border-radius: radius(md);
+  background: $color-bg-surface;
+}
+
+.toggleButton {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing(1.5);
+  padding: spacing(1.5) spacing(3);
+  border: 0;
+  border-radius: radius(sm);
+  background: transparent;
+  font-family: inherit;
+  font-size: font-size(sm);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+.toggleActive {
+  background: $color-primary;
+  color: $color-on-primary;
+}
+
+.icon {
+  width: spacing(3.5);
+  height: spacing(3.5);
+}
+
+.book {
+  @include button-base;
+  @include button-variant(primary);
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  padding: spacing(2) spacing(4);
+  font-size: font-size(sm);
+  white-space: nowrap;
+
+  @include respond-to(md) {
+    margin-left: auto;
+  }
+
+  // On phones only the icon shows; the label stays for screen readers.
+  @media (width < map.get($breakpoints, sm)) {
+    padding: spacing(2.5);
+  }
+}
+
+.bookLabel {
+  @media (width < map.get($breakpoints, sm)) {
+    @include visually-hidden;
+  }
+}
+
+// The filter dropdowns (Select, chip variant); their look comes from Select.
+.chip {
+  min-width: 0;
+}
+
+// Touch screens: every control at least spacing(11) tall.
+@media (pointer: coarse) {
+  .toggleButton,
+  .book,
+  .clear {
+    min-height: spacing(11);
+  }
+}
+
+.chip:first-of-type {
+  grid-column: 1 / -1;
+
+  @include respond-to(md) {
+    grid-column: auto;
+  }
+}

@@ -1,0 +1,71 @@
+@use "abstracts" as *;
+
+.row {
+  display: grid;
+  // As many cards per row as fit: two on a phone, all five on a wide screen.
+  grid-template-columns: repeat(auto-fit, minmax(spacing(38), 1fr));
+  gap: spacing(4);
+  margin-bottom: spacing(5);
+}
+
+.card {
+  @include card;
+  padding: spacing(3.5);
+
+  @include respond-to(sm) {
+    padding: spacing(5);
+  }
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: spacing(3);
+}
+
+.label {
+  @include eyebrow;
+}
+
+.value {
+  margin-top: spacing(2);
+  font-size: font-size("3xl");
+  font-weight: font-weight(extrabold);
+  letter-spacing: letter-spacing(display);
+  color: $color-text-primary;
+}
+
+.trend {
+  margin-top: spacing(1);
+  font-size: font-size(xs);
+  font-weight: font-weight(semibold);
+  color: $color-text-tertiary;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: spacing(9);
+  height: spacing(9);
+  border-radius: radius(lg);
+}
+
+.iconSvg {
+  width: spacing(5);
+  height: spacing(5);
+}
+
+.icon-good {
+  background: $color-secondary-soft;
+  color: $color-primary;
+}
+
+.icon-warn {
+  background: $color-warning-soft;
+  color: $color-warning;
+}
+
+.icon-danger {
+  background: $color-danger-soft;
+  color: $color-danger;
+}

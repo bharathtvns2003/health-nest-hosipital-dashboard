@@ -39,5 +39,4 @@ export type ProfileState = {
   error: string | null;
   saveStatus: AsyncStatus;
   saveError: string | null;
-  signOutStatus: AsyncStatus;
 };

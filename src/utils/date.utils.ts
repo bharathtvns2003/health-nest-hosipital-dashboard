@@ -99,3 +99,18 @@ export function ageOn(dateOfBirth: string | null, today: string): number | null 
   const [ty, tm, td] = today.split("-").map(Number);
   return ty - by - (tm < bm || (tm === bm && td < bd) ? 1 : 0);
 }
+
+/** An API time of day ("14:30:00") formatted for display, e.g. "02:30 pm". */
+export function formatTimeOfDay(
+  time: string,
+  locale: string,
+  options: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit", hour12: true },
+): string {
+  const [hours, minutes] = time.split(":").map(Number);
+  return new Intl.DateTimeFormat(locale, options).format(new Date(2000, 0, 1, hours, minutes));
+}
+
+/** An instant formatted in IST, e.g. "Sun, 08 Nov, 10:30 am" for a header clock. */
+export function formatInIndia(date: Date, locale: string, options: Intl.DateTimeFormatOptions): string {
+  return new Intl.DateTimeFormat(locale, { ...options, timeZone: "Asia/Kolkata" }).format(date);
+}
